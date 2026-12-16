@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+
 from codekg.ingest.workspace import Workspace
 from codekg.models.delta import GraphDelta
 

@@ -1,9 +1,18 @@
 from pathlib import Path
+from typing import Annotated
+
 import typer
 from dotenv import load_dotenv
 
 from codekg.agent.orchestrator import enrich_graph_sync
+from codekg.evaluation.harbor_tasks import (
+    build_image,
+    load_tasks,
+    write_job,
+    write_tasks,
+)
 from codekg.extractors import default_extractors
+from codekg.graph.impact import ImpactAnalyzer
 from codekg.graph.index import export_skeleton_index
 from codekg.graph.merger import merge_deltas
 from codekg.ingest.workspace import load_workspace, sync_workspace
@@ -55,11 +64,10 @@ def extract(config: Path = Path("repos.yaml")) -> None:
 @app.command()
 def enrich(
     config: Path = Path("repos.yaml"),
-    tasks: str = typer.Option(
-        "subsystems,cross_plane",
-        help="Comma-separated tasks: subsystems,cross_plane,implicit",
-    ),
-    max_turns: int = typer.Option(25, help="Max turns per Claude Agent SDK task"),
+    tasks: Annotated[
+        str, typer.Option(help="Comma-separated tasks: conventions,subsystems,cross_plane,implicit")
+    ] = "conventions,subsystems,cross_plane",
+    max_turns: Annotated[int, typer.Option(help="Max turns per Claude Agent SDK task")] = 25,
 ) -> None:
     """Stage 3: Run Claude Agent SDK enrichment tasks and emit output/graph.json."""
     load_dotenv(config.parent / ".env")
@@ -76,7 +84,7 @@ def enrich(
     task_list = [t.strip() for t in tasks.split(",") if t.strip()]
     enriched_kg = enrich_graph_sync(
         kg=skeleton_kg,
-        workspace_dir=ws.root,
+        ws=ws,
         task_names=task_list,
         max_turns=max_turns,
     )
@@ -92,9 +100,10 @@ def enrich(
 @app.command()
 def report(
     config: Path = Path("repos.yaml"),
-    input_file: Path | None = typer.Option(
-        None, help="Path to graph JSON (defaults to output/graph.json or output/skeleton.json)"
-    ),
+    input_file: Annotated[
+        Path | None,
+        typer.Option(help="Path to graph JSON (defaults to output/graph.json or output/skeleton.json)"),
+    ] = None,
 ) -> None:
     """Stage 4: Render interactive HTML report from graph.json (or skeleton.json)."""
     ws = load_workspace(config)
@@ -111,12 +120,44 @@ def report(
 
 
 @app.command()
+def impact(
+    file: Annotated[str, typer.Argument(help="Edited file as <repo>/<path>")],
+    config: Path = Path("repos.yaml"),
+    diff: Annotated[Path | None, typer.Option(help="Unified diff of the edit; items it names are looked up")] = None,
+    graph: Annotated[Path | None, typer.Option(help="Graph JSON (defaults to output/graph.json)")] = None,
+) -> None:
+    """Show which modules, settings, tables, interfaces and deployments an edit to one file can affect."""
+    graph_path = graph or load_workspace(config).output_dir / "graph.json"
+    repo, path = file.split("/", 1)
+    kg = KnowledgeGraph.model_validate_json(graph_path.read_text(encoding="utf-8"))
+    typer.echo(ImpactAnalyzer(kg).brief(repo, path, diff.read_text(encoding="utf-8") if diff else ""))
+
+
+@app.command()
+def harbor(
+    config: Path = Path("repos.yaml"),
+    tasks_file: Annotated[Path, typer.Option(help="Tasks with checked answers")] = Path("eval/impact_tasks.json"),
+    graph: Annotated[Path | None, typer.Option(help="Graph JSON (defaults to output/graph.json)")] = None,
+    model: Annotated[str, typer.Option(help="Model that attempts the tasks")] = "anthropic/claude-sonnet-5-5",
+    claude_version: Annotated[str, typer.Option(help="Claude Code version baked into the image")] = "2.1.348",
+    samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1,
+) -> None:
+    """Write the tasks as Harbor datasets, with and without the graph's notes, and a job file that runs both."""
+    ws = load_workspace(config)
+    out = ws.output_dir / "harbor"
+    image = build_image(ws, config.parent / "eval" / "harbor" / "Dockerfile", claude_version)
+    datasets = write_tasks(load_tasks(tasks_file), graph or ws.output_dir / "graph.json", image, out / "tasks")
+    job = write_job(out, datasets, model, claude_version, samples)
+    typer.echo(f"Run: uvx harbor@0.28.0 run -c {job} --env-file .env")
+
+
+@app.command()
 def run(
     config: Path = Path("repos.yaml"),
-    skip_ingest: bool = typer.Option(False, help="Skip git clone/checkout"),
-    skip_enrich: bool = typer.Option(False, help="Skip Claude Agent SDK enrichment"),
-    tasks: str = typer.Option("subsystems,cross_plane"),
-    max_turns: int = typer.Option(25),
+    skip_ingest: Annotated[bool, typer.Option(help="Skip git clone/checkout")] = False,
+    skip_enrich: Annotated[bool, typer.Option(help="Skip Claude Agent SDK enrichment")] = False,
+    tasks: Annotated[str, typer.Option()] = "conventions,subsystems,cross_plane",
+    max_turns: Annotated[int, typer.Option()] = 25,
 ) -> None:
     """Run the full end-to-end pipeline: ingest -> extract -> enrich -> report."""
     if not skip_ingest:

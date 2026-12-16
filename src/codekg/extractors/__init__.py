@@ -1,5 +1,6 @@
 from codekg.extractors.base import BaseExtractor
 from codekg.extractors.ci import CiExtractor
+from codekg.extractors.config import ConfigExtractor
 from codekg.extractors.deploy import DeployExtractor
 from codekg.extractors.java_surface import JavaSurfaceExtractor
 from codekg.extractors.maven import MavenExtractor
@@ -11,6 +12,7 @@ def default_extractors() -> list[BaseExtractor]:
         MavenExtractor(),
         JavaSurfaceExtractor(),
         SqlExtractor(),
+        ConfigExtractor(),
         CiExtractor(),
         DeployExtractor(),
     ]
@@ -19,6 +21,7 @@ def default_extractors() -> list[BaseExtractor]:
 __all__ = [
     "BaseExtractor",
     "CiExtractor",
+    "ConfigExtractor",
     "DeployExtractor",
     "JavaSurfaceExtractor",
     "MavenExtractor",

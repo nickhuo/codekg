@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import yaml
 
 from codekg.extractors.base import BaseExtractor
@@ -33,16 +34,16 @@ class CiExtractor(BaseExtractor):
             wf_dir = repo_root / ".github" / "workflows"
             if wf_dir.is_dir():
                 for wf in sorted(wf_dir.glob("*.y*ml")):
-                    self._parse_github_action(ws, repo_name, repo_id, wf, nodes, edges)
+                    self.parse_github_action(ws, repo_name, repo_id, wf, nodes, edges)
 
             # 2. CircleCI
             circle_cfg = repo_root / ".circleci" / "config.yml"
             if circle_cfg.is_file():
-                self._parse_circleci(ws, repo_name, repo_id, circle_cfg, nodes, edges)
+                self.parse_circleci(ws, repo_name, repo_id, circle_cfg, nodes, edges)
 
         return GraphDelta(extractor=self.name, nodes=nodes, edges=edges)
 
-    def _parse_github_action(
+    def parse_github_action(
         self,
         ws: Workspace,
         repo_name: str,
@@ -89,7 +90,7 @@ class CiExtractor(BaseExtractor):
             )
         )
 
-    def _parse_circleci(
+    def parse_circleci(
         self,
         ws: Workspace,
         repo_name: str,

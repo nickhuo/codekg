@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import networkx as nx
 
 from codekg.models.schema import Edge, KnowledgeGraph, Node, Plane

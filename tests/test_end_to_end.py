@@ -2,7 +2,7 @@ import asyncio
 from pathlib import Path
 
 from codekg.agent.orchestrator import enrich_graph
-from codekg.agent.runner import AgentRunResult
+from codekg.agent.runner import AgentRunResult, OutputT
 from codekg.extractors import default_extractors
 from codekg.graph.index import GraphQuery, export_skeleton_index
 from codekg.graph.merger import merge_deltas
@@ -21,7 +21,7 @@ from codekg.models.schema import (
 from codekg.report.renderer import render_html_report
 
 
-def _build_fixture_workspace(tmp_path: Path) -> Workspace:
+def build_fixture_workspace(tmp_path: Path) -> Workspace:
     ws_root = tmp_path / ".workspace"
     out_dir = tmp_path / "output"
 
@@ -46,12 +46,20 @@ def _build_fixture_workspace(tmp_path: Path) -> Workspace:
     java_dir.mkdir(parents=True)
     (java_dir / "InvoiceResource.java").write_text(
         """package org.killbill.billing.invoice;
+import jakarta.ws.rs.Path;
 @Path("/1.0/kb/invoices")
 public class InvoiceResource {
     @Subscribe
     public void handle(final InvoiceCreationInternalEvent event) {}
     public void emit() { bus.post(new InvoiceNotificationEvent()); }
 }
+""",
+        encoding="utf-8",
+    )
+    (java_dir / "Events.java").write_text(
+        """package org.killbill.billing.invoice;
+public interface InvoiceCreationInternalEvent extends BusInternalEvent {}
+public class InvoiceNotificationEvent implements BusInternalEvent {}
 """,
         encoding="utf-8",
     )
@@ -101,7 +109,7 @@ services:
 
 
 def test_full_pipeline_extract_enrich_report(tmp_path: Path):
-    ws = _build_fixture_workspace(tmp_path)
+    ws = build_fixture_workspace(tmp_path)
 
     # Stage 2: Extract
     deltas = [ext.extract(ws) for ext in default_extractors()]
@@ -113,8 +121,7 @@ def test_full_pipeline_extract_enrich_report(tmp_path: Path):
     assert "mod:org.kill-bill.billing:killbill-invoice" in node_ids
     assert "art:war:org.kill-bill.billing:killbill-invoice" in node_ids
     assert "iface:jaxrs:InvoiceResource" in node_ids
-    assert "evt:bus:InvoiceCreationInternalEvent" in node_ids
-    assert "evt:bus:InvoiceNotificationEvent" in node_ids
+    assert not any(node_id.startswith("evt:") for node_id in node_ids)
     assert "ds:sql:invoices" in node_ids
     assert "ci:killbill:ci" in node_ids
     assert "svc:killbill-cloud:killbill" in node_ids
@@ -126,7 +133,10 @@ def test_full_pipeline_extract_enrich_report(tmp_path: Path):
     assert index_path.exists()
 
     # Stage 3: Enrich (mocked Claude Agent SDK runner)
-    async def fake_runner(task_name: str, workspace_dir: Path, prompt: str, max_turns: int):
+    async def fake_runner(
+        task_name: str, workspace_dir: Path, prompt: str, output_model: type[OutputT], max_turns: int
+    ) -> AgentRunResult[OutputT]:
+        assert output_model is GraphDelta
         assert "killbill-invoice" in prompt
         delta = GraphDelta(
             extractor=f"mock_{task_name}",
@@ -167,10 +177,12 @@ def test_full_pipeline_extract_enrich_report(tmp_path: Path):
                 )
             ],
         )
-        return AgentRunResult(task_name=task_name, delta=delta, cost_usd=0.012, usage={"input_tokens": 500})
+        return AgentRunResult(
+            task_name=task_name, output=output_model.model_validate(delta.model_dump()), cost_usd=0.012, usage={"input_tokens": 500}
+        )
 
     enriched = asyncio.run(
-        enrich_graph(kg, ws.root, task_names=["subsystems"], runner=fake_runner)
+        enrich_graph(kg, ws, task_names=["subsystems"], runner=fake_runner)
     )
     q = GraphQuery(enriched)
     assert "sub:billing_core" in q.nodes_by_id

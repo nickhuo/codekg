@@ -1,6 +1,7 @@
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
-import subprocess
+
 import yaml
 
 
@@ -42,7 +43,7 @@ def load_workspace(config_path: Path = Path("repos.yaml")) -> Workspace:
     )
 
 
-def _git(args: list[str], cwd: Path) -> str:
+def run_git(args: list[str], cwd: Path) -> str:
     res = subprocess.run(
         ["git", *args], cwd=cwd, check=True, capture_output=True, text=True
     )
@@ -59,10 +60,10 @@ def sync_workspace(ws: Workspace) -> None:
                 ["git", "clone", "--filter=blob:none", spec.url, str(target)],
                 check=True,
             )
-        current = _git(["rev-parse", "HEAD"], cwd=target)
+        current = run_git(["rev-parse", "HEAD"], cwd=target)
         if current != spec.commit:
-            _git(["fetch", "origin", spec.commit], cwd=target)
-            _git(["checkout", "--detach", spec.commit], cwd=target)
-        verified = _git(["rev-parse", "HEAD"], cwd=target)
+            run_git(["fetch", "origin", spec.commit], cwd=target)
+            run_git(["checkout", "--detach", spec.commit], cwd=target)
+        verified = run_git(["rev-parse", "HEAD"], cwd=target)
         if verified != spec.commit:
             raise RuntimeError(f"{spec.name}: expected {spec.commit}, got {verified}")

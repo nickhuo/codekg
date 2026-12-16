@@ -1,5 +1,5 @@
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 
 def xml_tag(el: ET.Element, name: str) -> str | None:

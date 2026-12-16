@@ -1,5 +1,5 @@
-from pathlib import Path
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 from codekg.extractors.base import BaseExtractor
 from codekg.extractors.maven_utils import parse_pom_coords, xml_children, xml_tag
@@ -43,11 +43,11 @@ class MavenExtractor(BaseExtractor):
             )
 
             for pom_path in ws.find_files(repo_name, "pom.xml"):
-                self._parse_pom(ws, repo_name, repo_id, pom_path, nodes, edges)
+                self.parse_pom(ws, repo_name, repo_id, pom_path, nodes, edges)
 
         return GraphDelta(extractor=self.name, nodes=nodes, edges=edges)
 
-    def _parse_pom(
+    def parse_pom(
         self,
         ws: Workspace,
         repo_name: str,

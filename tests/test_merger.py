@@ -12,7 +12,7 @@ from codekg.models.schema import (
 )
 
 
-def _node(nid: str, method: ExtractionMethod, summary: str | None = None) -> Node:
+def make_node(nid: str, method: ExtractionMethod, summary: str | None = None) -> Node:
     return Node(
         id=nid,
         type=NodeType.CODE_MODULE,
@@ -31,11 +31,11 @@ def _node(nid: str, method: ExtractionMethod, summary: str | None = None) -> Nod
 def test_deterministic_priority_and_hybrid_upgrade():
     d1 = GraphDelta(
         extractor="maven",
-        nodes=[_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
+        nodes=[make_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
     )
     d2 = GraphDelta(
         extractor="llm",
-        nodes=[_node("mod:kb:invoice", ExtractionMethod.LLM_INFERRED, summary="Handles billing")],
+        nodes=[make_node("mod:kb:invoice", ExtractionMethod.LLM_INFERRED, summary="Handles billing")],
     )
     kg = merge_deltas(repos={"killbill": "abc"}, deltas=[d1, d2])
     assert len(kg.nodes) == 1
@@ -48,7 +48,7 @@ def test_deterministic_priority_and_hybrid_upgrade():
 def test_dangling_edges_are_pruned():
     d1 = GraphDelta(
         extractor="maven",
-        nodes=[_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
+        nodes=[make_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
         edges=[
             Edge(
                 id="mod:kb:invoice--DEPENDS_ON-->mod:com.google:guava",
@@ -72,7 +72,7 @@ def test_dangling_edges_are_pruned():
 def test_node_patch_supplements_summary():
     d1 = GraphDelta(
         extractor="maven",
-        nodes=[_node("mod:kb:payment", ExtractionMethod.DETERMINISTIC)],
+        nodes=[make_node("mod:kb:payment", ExtractionMethod.DETERMINISTIC)],
     )
     d2 = GraphDelta(
         extractor="llm_subsystems",

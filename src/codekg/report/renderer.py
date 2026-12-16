@@ -1,6 +1,7 @@
-from collections import Counter
 import json
+from collections import Counter
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
 from codekg.models.schema import KnowledgeGraph

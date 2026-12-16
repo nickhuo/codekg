@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+
 import yaml
 
 from codekg.extractors.base import BaseExtractor
@@ -16,11 +17,11 @@ from codekg.models.schema import (
     Provenance,
 )
 
-_FROM_RE = re.compile(r'^\s*FROM\s+([^\s]+)', re.IGNORECASE | re.MULTILINE)
-_ENV_RE = re.compile(r'^\s*ENV\s+([A-Z][A-Z0-9_]+)(?:=|\s+)(.*)$', re.MULTILINE)
-_EXPOSE_RE = re.compile(r'^\s*EXPOSE\s+([0-9/tcpudp\s]+)$', re.IGNORECASE | re.MULTILINE)
+FROM_RE = re.compile(r'^\s*FROM\s+([^\s]+)', re.IGNORECASE | re.MULTILINE)
+ENV_RE = re.compile(r'^\s*ENV\s+([A-Z][A-Z0-9_]+)(?:=|\s+)(.*)$', re.MULTILINE)
+EXPOSE_RE = re.compile(r'^\s*EXPOSE\s+([0-9/tcpudp\s]+)$', re.IGNORECASE | re.MULTILINE)
 
-_KNOWN_INFRA_KEYWORDS = {
+KNOWN_INFRA_KEYWORDS = {
     "mysql": "mysql",
     "mariadb": "mariadb",
     "postgres": "postgresql",
@@ -34,21 +35,21 @@ _KNOWN_INFRA_KEYWORDS = {
 }
 
 
-def _infer_infra_kind(name: str, image: str = "") -> str | None:
+def infer_infra_kind(name: str, image: str = "") -> str | None:
     hay = f"{name} {image}".lower()
-    for kw, kind in _KNOWN_INFRA_KEYWORDS.items():
+    for kw, kind in KNOWN_INFRA_KEYWORDS.items():
         if kw in hay:
             return kind
     return None
 
 
-def _normalize_image_id(image: str) -> str:
+def normalize_image_id(image: str) -> str:
     clean = image.split(":")[0].strip()
     return f"art:docker:{clean}"
 
 
 class DeployExtractor(BaseExtractor):
-    """Extracts Dockerfiles, docker-compose services, Helm/K8s manifests, and key env vars."""
+    """Extracts Dockerfiles, docker-compose services, Helm/K8s manifests, and their env vars."""
 
     name = "deploy_manifest_extractor"
 
@@ -61,18 +62,18 @@ class DeployExtractor(BaseExtractor):
 
             # 1. Dockerfiles
             for df in ws.find_files(repo_name, "Dockerfile*"):
-                self._parse_dockerfile(ws, repo_name, repo_id, df, nodes, edges)
+                self.parse_dockerfile(ws, repo_name, repo_id, df, nodes, edges)
 
             # 2. docker-compose files
             compose_files = set(ws.find_files(repo_name, "*compose*.yml")) | set(
                 ws.find_files(repo_name, "*compose*.yaml")
             )
             for cf in sorted(compose_files):
-                self._parse_compose(ws, repo_name, repo_id, cf, nodes, edges)
+                self.parse_compose(ws, repo_name, repo_id, cf, nodes, edges)
 
             # 3. Helm Charts
             for chart_file in ws.find_files(repo_name, "Chart.yaml"):
-                self._parse_helm_chart(ws, repo_name, repo_id, chart_file, nodes, edges)
+                self.parse_helm_chart(ws, repo_name, repo_id, chart_file, nodes, edges)
 
             # 4. Kubernetes manifests (Deployment / StatefulSet / Service)
             for yml in sorted(
@@ -82,11 +83,11 @@ class DeployExtractor(BaseExtractor):
                     continue
                 if "/.github/" in f"/{ws.rel_path(repo_name, yml)}":
                     continue
-                self._parse_k8s_manifest(ws, repo_name, repo_id, yml, nodes, edges)
+                self.parse_k8s_manifest(ws, repo_name, repo_id, yml, nodes, edges)
 
         return GraphDelta(extractor=self.name, nodes=nodes, edges=edges)
 
-    def _parse_dockerfile(
+    def parse_dockerfile(
         self,
         ws: Workspace,
         repo_name: str,
@@ -111,8 +112,8 @@ class DeployExtractor(BaseExtractor):
         art_name = f"{repo_name}/{parent_name}" if parent_name != repo_name else repo_name
         art_id = f"art:docker:{art_name}"
 
-        base_images = _FROM_RE.findall(text)
-        exposed_ports = [p.strip() for m in _EXPOSE_RE.findall(text) for p in m.split()]
+        base_images = FROM_RE.findall(text)
+        exposed_ports = [p.strip() for m in EXPOSE_RE.findall(text) for p in m.split()]
 
         nodes.append(
             Node(
@@ -141,7 +142,7 @@ class DeployExtractor(BaseExtractor):
             )
         )
 
-        for match in _ENV_RE.finditer(text):
+        for match in ENV_RE.finditer(text):
             var_name = match.group(1)
             default_val = match.group(2).strip().strip('"')
             line_no = text.count("\n", 0, match.start()) + 1
@@ -173,7 +174,7 @@ class DeployExtractor(BaseExtractor):
                 )
             )
 
-    def _parse_compose(
+    def parse_compose(
         self,
         ws: Workspace,
         repo_name: str,
@@ -204,7 +205,7 @@ class DeployExtractor(BaseExtractor):
             if not isinstance(svc_cfg, dict):
                 continue
             image = str(svc_cfg.get("image") or "")
-            infra_kind = _infer_infra_kind(svc_name, image)
+            infra_kind = infer_infra_kind(svc_name, image)
             if infra_kind:
                 node_id = f"infra:{repo_name}:{svc_name}"
                 svc_id_map[svc_name] = node_id
@@ -245,7 +246,7 @@ class DeployExtractor(BaseExtractor):
             )
 
             if image and not infra_kind:
-                art_id = _normalize_image_id(image)
+                art_id = normalize_image_id(image)
                 nodes.append(
                     Node(
                         id=art_id,
@@ -272,7 +273,7 @@ class DeployExtractor(BaseExtractor):
             env = svc_cfg.get("environment") or {}
             env_keys: list[str] = []
             if isinstance(env, dict):
-                env_keys = [str(k) for k in env.keys()]
+                env_keys = [str(k) for k in env]
             elif isinstance(env, list):
                 env_keys = [str(item).split("=", 1)[0] for item in env]
 
@@ -301,7 +302,7 @@ class DeployExtractor(BaseExtractor):
                     )
                 )
 
-        # Second pass: depends_on / links -> CONNECTS_TO
+        # Second pass: depends_on -> DEPENDS_ON
         for svc_name, svc_cfg in services.items():
             if not isinstance(svc_cfg, dict) or svc_name not in svc_id_map:
                 continue
@@ -314,16 +315,16 @@ class DeployExtractor(BaseExtractor):
                     tgt_id = svc_id_map[dep]
                     edges.append(
                         Edge(
-                            id=f"{src_id}--{EdgeType.CONNECTS_TO.value}-->{tgt_id}",
+                            id=f"{src_id}--{EdgeType.DEPENDS_ON.value}-->{tgt_id}",
                             source=src_id,
                             target=tgt_id,
-                            type=EdgeType.CONNECTS_TO,
+                            type=EdgeType.DEPENDS_ON,
                             plane=Plane.DEPLOY,
                             provenance=prov,
                         )
                     )
 
-    def _parse_helm_chart(
+    def parse_helm_chart(
         self,
         ws: Workspace,
         repo_name: str,
@@ -372,7 +373,7 @@ class DeployExtractor(BaseExtractor):
             )
         )
 
-    def _parse_k8s_manifest(
+    def parse_k8s_manifest(
         self,
         ws: Workspace,
         repo_name: str,
@@ -446,7 +447,7 @@ class DeployExtractor(BaseExtractor):
                         continue
                     img = c.get("image")
                     if img:
-                        art_id = _normalize_image_id(str(img))
+                        art_id = normalize_image_id(str(img))
                         nodes.append(
                             Node(
                                 id=art_id,

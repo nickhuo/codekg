@@ -6,16 +6,17 @@ from codekg.models.schema import (
     KnowledgeGraph,
     Node,
     Provenance,
+    edge_violation,
 )
 
-_PRIORITY = {
+PRIORITY = {
     ExtractionMethod.DETERMINISTIC: 3,
     ExtractionMethod.HYBRID: 2,
     ExtractionMethod.LLM_INFERRED: 1,
 }
 
 
-def _merge_evidence(a: list[Evidence], b: list[Evidence]) -> list[Evidence]:
+def merge_evidence(a: list[Evidence], b: list[Evidence]) -> list[Evidence]:
     seen = {
         (e.repo, e.file_path, e.line_start, e.line_end): e for e in (*a, *b)
     }
@@ -25,20 +26,20 @@ def _merge_evidence(a: list[Evidence], b: list[Evidence]) -> list[Evidence]:
     )
 
 
-def _merge_provenance(a: Provenance, b: Provenance) -> Provenance:
+def merge_provenance(a: Provenance, b: Provenance) -> Provenance:
     method = a.method if a.method == b.method else ExtractionMethod.HYBRID
-    winner = a if _PRIORITY[a.method] >= _PRIORITY[b.method] else b
+    winner = a if PRIORITY[a.method] >= PRIORITY[b.method] else b
     return Provenance(
         method=method,
         extractor=winner.extractor,
-        evidence=_merge_evidence(a.evidence, b.evidence),
+        evidence=merge_evidence(a.evidence, b.evidence),
     )
 
 
-def _merge_node(existing: Node, incoming: Node) -> Node:
+def merge_node(existing: Node, incoming: Node) -> Node:
     high, low = (
         (existing, incoming)
-        if _PRIORITY[existing.provenance.method] >= _PRIORITY[incoming.provenance.method]
+        if PRIORITY[existing.provenance.method] >= PRIORITY[incoming.provenance.method]
         else (incoming, existing)
     )
     return Node(
@@ -49,14 +50,14 @@ def _merge_node(existing: Node, incoming: Node) -> Node:
         name=high.name,
         summary=high.summary or low.summary,
         properties={**low.properties, **high.properties},
-        provenance=_merge_provenance(existing.provenance, incoming.provenance),
+        provenance=merge_provenance(existing.provenance, incoming.provenance),
     )
 
 
-def _merge_edge(existing: Edge, incoming: Edge) -> Edge:
+def merge_edge(existing: Edge, incoming: Edge) -> Edge:
     high, low = (
         (existing, incoming)
-        if _PRIORITY[existing.provenance.method] >= _PRIORITY[incoming.provenance.method]
+        if PRIORITY[existing.provenance.method] >= PRIORITY[incoming.provenance.method]
         else (incoming, existing)
     )
     return Edge(
@@ -67,7 +68,7 @@ def _merge_edge(existing: Edge, incoming: Edge) -> Edge:
         plane=high.plane,
         description=high.description or low.description,
         properties={**low.properties, **high.properties},
-        provenance=_merge_provenance(existing.provenance, incoming.provenance),
+        provenance=merge_provenance(existing.provenance, incoming.provenance),
     )
 
 
@@ -83,7 +84,7 @@ def merge_deltas(
 
     for delta in deltas:
         for node in delta.nodes:
-            nodes[node.id] = _merge_node(nodes[node.id], node) if node.id in nodes else node
+            nodes[node.id] = merge_node(nodes[node.id], node) if node.id in nodes else node
         patches.extend(delta.node_patches)
 
     dropped_patches = 0
@@ -103,18 +104,24 @@ def merge_deltas(
                         else cur.provenance.method
                     ),
                     extractor=cur.provenance.extractor,
-                    evidence=_merge_evidence(cur.provenance.evidence, patch.evidence),
+                    evidence=merge_evidence(cur.provenance.evidence, patch.evidence),
                 ),
             }
         )
 
     dropped_edges = 0
+    rejected_edges: list[dict[str, str]] = list(metrics.get("rejected_edges", []))
     for delta in deltas:
         for edge in delta.edges:
             if edge.source not in nodes or edge.target not in nodes:
                 dropped_edges += 1
                 continue
-            edges[edge.id] = _merge_edge(edges[edge.id], edge) if edge.id in edges else edge
+            violation = edge_violation(edge, nodes[edge.source].type, nodes[edge.target].type)
+            if violation:
+                rejected_edges.append({"id": edge.id, "extractor": delta.extractor, "reason": violation})
+                continue
+            edges[edge.id] = merge_edge(edges[edge.id], edge) if edge.id in edges else edge
+    metrics["rejected_edges"] = rejected_edges
 
     metrics["dropped_dangling_edges"] = (
         metrics.get("dropped_dangling_edges", 0) + dropped_edges
