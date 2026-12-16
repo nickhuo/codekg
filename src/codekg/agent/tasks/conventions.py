@@ -13,7 +13,7 @@ You only have read-only tools (`Read`, `Grep`, `Glob`).
 ## What rules already cover
 Deterministic rules only understand framework and standard conventions: Maven modules and dependencies,
 JAX-RS `@Path` resources, `org.skife.config` `@Config` properties, bundled `.properties` files, JVM `-D` system
-properties in scripts, SQL DDL and SQL scripts, Dockerfiles, compose files, Kubernetes manifests and CI workflows.
+properties in scripts, SQL DDL and SQL scripts, Dockerfiles, compose files and CI workflows.
 They do not know anything this project defines for itself.
 
 ## Task

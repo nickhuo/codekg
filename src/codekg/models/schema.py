@@ -9,7 +9,7 @@ class Plane(str, Enum):
     DESIGN = "design"
     BUILD = "build"
     DEPLOY = "deploy"
-    CROSS_PLANE = "cross_plane"  # Only used for cross-plane edges
+    CROSS_PLANE = "cross_plane"
 
 
 class ExtractionMethod(str, Enum):

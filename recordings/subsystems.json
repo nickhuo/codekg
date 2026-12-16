@@ -1,0 +1,1710 @@
+{
+ "request_sha256": "7fb62d191dca1bb283c0a19dc8c7d2ea8aa2c18cecb7cd809a35c731e151673d",
+ "cost_usd": 0.4645244,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 17166,
+  "cache_read_input_tokens": 46782,
+  "output_tokens": 15890
+ },
+ "output": {
+  "extractor": "llm_subsystems_agent",
+  "nodes": [
+   {
+    "id": "sub:account_tenant_management",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Account & Tenant Management",
+    "summary": "Manages multi-tenant isolation and customer account data (account records, emails, tenant keys/config).",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "account/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "tenant/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Catalog & Subscription Lifecycle",
+    "summary": "Product catalog, subscription/entitlement lifecycle, usage tracking, blocking states and overdue (dunning) handling.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "catalog/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "subscription/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "entitlement/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:invoicing_payments",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Invoicing & Payments",
+    "summary": "Invoice generation, payment processing via plugins, and currency conversion.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "invoice/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "payment/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Billing API, Utilities & Server Assembly",
+    "summary": "Internal APIs, shared utilities, REST (JAX-RS) layer, integration tests and deployable WAR profiles of the Kill Bill billing server.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "pom.xml",
+       "line_start": 31,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "jaxrs/pom.xml",
+       "line_start": 29,
+       "line_end": null
+      },
+      {
+       "repo": "killbill",
+       "file_path": "profiles/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Platform Core Runtime",
+    "summary": "Kill Bill platform foundation: base services, lifecycle, OSGi container and API, server bootstrap and test harness.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "pom.xml",
+       "line_start": 31,
+       "line_end": null
+      },
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "OSGi Bundles & Observability Plugins",
+    "summary": "Default OSGi bundles shipped with the platform (metrics/observability exporters, logging, service discovery, KPM), shared bundle libraries and test bundles.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      },
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:plugin_package_management",
+    "type": "Subsystem",
+    "kind": "domain_group",
+    "plane": "design",
+    "name": "Plugin Package Management Tooling",
+    "summary": "KPM, the Kill Bill Package Manager used to install Kill Bill, Kaui and plugins.",
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-cloud",
+       "file_path": "kpm/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   }
+  ],
+  "edges": [
+   {
+    "id": "sub:account_tenant_management--CONTAINS-->mod:org.kill-bill.billing:killbill-account",
+    "source": "sub:account_tenant_management",
+    "target": "mod:org.kill-bill.billing:killbill-account",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "account/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:account_tenant_management--CONTAINS-->mod:org.kill-bill.billing:killbill-tenant",
+    "source": "sub:account_tenant_management",
+    "target": "mod:org.kill-bill.billing:killbill-tenant",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "tenant/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-catalog",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-catalog",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "catalog/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-subscription",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-subscription",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "subscription/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-entitlement",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-entitlement",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "entitlement/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-junction",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-junction",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "junction/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-usage",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-usage",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "usage/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:catalog_subscription_lifecycle--CONTAINS-->mod:org.kill-bill.billing:killbill-overdue",
+    "source": "sub:catalog_subscription_lifecycle",
+    "target": "mod:org.kill-bill.billing:killbill-overdue",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "overdue/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:invoicing_payments--CONTAINS-->mod:org.kill-bill.billing:killbill-invoice",
+    "source": "sub:invoicing_payments",
+    "target": "mod:org.kill-bill.billing:killbill-invoice",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "invoice/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:invoicing_payments--CONTAINS-->mod:org.kill-bill.billing:killbill-payment",
+    "source": "sub:invoicing_payments",
+    "target": "mod:org.kill-bill.billing:killbill-payment",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "payment/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:invoicing_payments--CONTAINS-->mod:org.kill-bill.billing:killbill-currency",
+    "source": "sub:invoicing_payments",
+    "target": "mod:org.kill-bill.billing:killbill-currency",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "currency/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-internal-api",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-internal-api",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "api/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-util",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-util",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "util/pom.xml",
+       "line_start": 29,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-jaxrs",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-jaxrs",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "jaxrs/pom.xml",
+       "line_start": 29,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-beatrix",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-beatrix",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "beatrix/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-profiles",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-profiles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "profiles/pom.xml",
+       "line_start": 27,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-profiles-killbill",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-profiles-killbill",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "profiles/killbill/pom.xml",
+       "line_start": 29,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:billing_api_and_assembly--CONTAINS-->mod:org.kill-bill.billing:killbill-profiles-killpay",
+    "source": "sub:billing_api_and_assembly",
+    "target": "mod:org.kill-bill.billing:killbill-profiles-killpay",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill",
+       "file_path": "profiles/killpay/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-api",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-api",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "platform-api/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-base",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-base",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "base/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-lifecycle",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "lifecycle/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-api",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-api",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-api/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-server",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-server",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "server/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:platform_core--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-test",
+    "source": "sub:platform_core",
+    "target": "mod:org.kill-bill.billing:killbill-platform-test",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "platform-test/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-all-bundles",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-all-bundles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-defaultbundles",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-defaultbundles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/defaultbundles/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-eureka",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-eureka",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/eureka/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-graphite",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-graphite",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/graphite/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-influxdb",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-influxdb",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/influxdb/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/kpm/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-killbill",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-killbill",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/libs/killbill/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-slf4j-osgi",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-slf4j-osgi",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/libs/slf4j-osgi/pom.xml",
+       "line_start": 29,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-logger",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-logger",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/logger/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-metrics",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-metrics",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/metrics/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-prometheus",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-prometheus",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/bundles/prometheus/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-beatrix",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-beatrix",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/tests/beatrix/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-payment",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-payment",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/tests/payment/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-lib-bundles",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-lib-bundles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/libs/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:osgi_bundles--CONTAINS-->mod:org.kill-bill.billing:killbill-platform-osgi-test-bundles",
+    "source": "sub:osgi_bundles",
+    "target": "mod:org.kill-bill.billing:killbill-platform-osgi-test-bundles",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-platform",
+       "file_path": "osgi-bundles/tests/pom.xml",
+       "line_start": 30,
+       "line_end": null
+      }
+     ]
+    }
+   },
+   {
+    "id": "sub:plugin_package_management--CONTAINS-->mod:org.kill-bill.billing.installer:kpm",
+    "source": "sub:plugin_package_management",
+    "target": "mod:org.kill-bill.billing.installer:kpm",
+    "type": "CONTAINS",
+    "plane": "design",
+    "description": null,
+    "properties": {},
+    "provenance": {
+     "method": "llm_inferred",
+     "extractor": "llm_subsystems_agent",
+     "evidence": [
+      {
+       "repo": "killbill-cloud",
+       "file_path": "kpm/pom.xml",
+       "line_start": 28,
+       "line_end": null
+      }
+     ]
+    }
+   }
+  ],
+  "node_patches": [
+   {
+    "target_id": "mod:org.kill-bill.billing.installer:kpm",
+    "summary": "KPM, the Kill Bill Package Manager, which downloads and installs Kill Bill, Kaui and plugin artifacts.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "kpm/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill",
+    "summary": "Root Maven aggregator for the Kill Bill billing library, which manages recurring subscriptions and their billing.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "pom.xml",
+      "line_start": 31,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-account",
+    "summary": "Manages customer accounts, including account data, emails and account-level settings.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-beatrix",
+    "summary": "Integration layer that wires all billing modules together for end-to-end tests and the external event bus.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-catalog",
+    "summary": "Loads and validates the product catalog: products, plans, phases, prices and billing rules.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "catalog/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-currency",
+    "summary": "Converts currencies by looking up exchange rates from currency plugins.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "currency/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-entitlement",
+    "summary": "Entitlement API that controls the subscription lifecycle (create, change, cancel, pause) and access to services.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "entitlement/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-internal-api",
+    "summary": "Internal Java APIs and shared contracts that the Kill Bill core modules use to talk to each other.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "api/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-invoice",
+    "summary": "Generates invoices from billing events, including invoice items, adjustments and invoice-plugin hooks.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "invoice/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-jaxrs",
+    "summary": "JAX-RS REST API layer that exposes Kill Bill billing and payment features over HTTP.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "jaxrs/pom.xml",
+      "line_start": 29,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-junction",
+    "summary": "Junction module that combines subscription and blocking states into the billing events the invoice module consumes.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "junction/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-overdue",
+    "summary": "Overdue (dunning) engine that applies blocking states to accounts with unpaid balances.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "overdue/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-payment",
+    "summary": "Payment subsystem that runs payment transactions, payment methods and retries through payment plugins.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "payment/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform",
+    "summary": "Root aggregator for the Kill Bill platform, the foundation for building billing and payment infrastructure.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "pom.xml",
+      "line_start": 31,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-api",
+    "summary": "Platform-level API contracts (lifecycle, service and plugin interfaces) shared across the platform.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "platform-api/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-base",
+    "summary": "Base platform infrastructure such as configuration, database access and core Guice modules.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "base/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
+    "summary": "Service lifecycle management that starts and stops Kill Bill services in an ordered sequence.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "lifecycle/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi",
+    "summary": "Embedded OSGi container that loads, registers and manages Kill Bill plugins.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-all-bundles",
+    "summary": "Aggregator POM for all OSGi bundle modules (bundles, libs, tests, default bundles).",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-api",
+    "summary": "OSGi-facing API that plugins use to reach Kill Bill services from inside the container.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-api/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles",
+    "summary": "Parent POM for the system OSGi bundles that ship with the platform.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-defaultbundles",
+    "summary": "Packages the default set of OSGi bundles that are installed with every Kill Bill deployment.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/defaultbundles/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-eureka",
+    "summary": "OSGi bundle that registers Kill Bill with Netflix Eureka for service discovery.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/eureka/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-graphite",
+    "summary": "OSGi bundle that reports Kill Bill metrics to Graphite.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/graphite/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-influxdb",
+    "summary": "OSGi bundle that reports Kill Bill metrics to InfluxDB.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/influxdb/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+    "summary": "OSGi bundle that embeds KPM so plugins can be installed and managed at runtime from within Kill Bill.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-killbill",
+    "summary": "Shared library bundle with base classes and helpers for writing Kill Bill OSGi plugins.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/libs/killbill/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-lib-slf4j-osgi",
+    "summary": "Library bundle that connects SLF4J logging to the OSGi LogService for plugins.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/libs/slf4j-osgi/pom.xml",
+      "line_start": 29,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-logger",
+    "summary": "OSGi LogService bundle that sends plugin log output to the Kill Bill logging backend.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/logger/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-metrics",
+    "summary": "OSGi bundle that exposes the platform metrics registry to plugins and reporters.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/metrics/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-prometheus",
+    "summary": "OSGi bundle that exposes Kill Bill metrics on a Prometheus scrape endpoint.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/prometheus/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-beatrix",
+    "summary": "Test OSGi plugin bundle used by the beatrix integration tests to exercise plugin hooks.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/tests/beatrix/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-test-payment",
+    "summary": "Test payment-plugin OSGi bundle used to verify the payment plugin integration.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/tests/payment/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-lib-bundles",
+    "summary": "Parent POM for the shared OSGi library bundles that plugins use.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/libs/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-osgi-test-bundles",
+    "summary": "Parent POM for the test OSGi bundles used in integration testing.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/tests/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-server",
+    "summary": "Base web server (WAR) that boots the platform: servlet setup, Guice wiring, lifecycle and OSGi.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "server/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-platform-test",
+    "summary": "Shared test harness for the platform, including embedded database and test utilities.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "platform-test/pom.xml",
+      "line_start": 30,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-profiles",
+    "summary": "Parent POM for the deployable Kill Bill server profiles.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "profiles/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-profiles-killbill",
+    "summary": "Full Kill Bill server profile that packages every billing and payment module into the main WAR.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "profiles/killbill/pom.xml",
+      "line_start": 29,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-profiles-killpay",
+    "summary": "Payments-only (KillPay) server profile that packages a WAR without subscription billing.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "profiles/killpay/pom.xml",
+      "line_start": 28,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-subscription",
+    "summary": "Subscription engine that manages subscription bundles, base/add-on plans and their timed transitions.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "subscription/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-tenant",
+    "summary": "Multi-tenancy module that manages tenants, API credentials and per-tenant configuration such as catalogs.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "tenant/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-usage",
+    "summary": "Records and retrieves usage data for usage-based (metered) billing.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "usage/pom.xml",
+      "line_start": 27,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "target_id": "mod:org.kill-bill.billing:killbill-util",
+    "summary": "Shared core utilities used by all billing modules: DAO and entity base classes, caching, event bus, notification queues, audit and tags.",
+    "properties_add": {},
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "util/pom.xml",
+      "line_start": 29,
+      "line_end": null
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,57 +1,59 @@
-# Kill Bill Codebase Knowledge Graph (`codekg`)
+# codekg
 
-An end-to-end **Deterministic + Agentic (Claude Agent SDK)** engine that extracts a layered Knowledge Graph (`design` / `build` / `deploy`) from multi-repository codebases.
+Builds one knowledge graph from several repositories: code modules, interfaces, events, tables, settings, images and
+services, with the file and line behind every relation. The configured example is Kill Bill (`repos.yaml`).
 
-## Quickstart
+## Reproduce the graph
 
-```bash
-# 1. Install dependencies with uv
-uv sync --extra dev
+Needs `uv` and `git`.
 
-# 2. Run unit & end-to-end fixture tests
+```sh
+uv sync
 uv run pytest
-
-# 3. Stage 1: Clone and checkout pinned commits
-uv run codekg ingest
-
-# 4. Stage 2: Deterministic extraction -> output/skeleton.json & .workspace/skeleton_index.md
-uv run codekg extract
-
-# 5. Stage 3: Claude Agent SDK semantic enrichment -> output/graph.json
-#    (reads ANTHROPIC_API_KEY from the environment, or from .env next to repos.yaml)
-uv run codekg enrich
-
-# 6. Stage 4: Render interactive HTML report -> output/report.html
-uv run codekg report
-
-# Or run the full pipeline end-to-end:
 uv run codekg run
-
-# Show what an edit to one file can affect across repositories
-uv run codekg impact <repo>/<path> --diff change.diff
-
-# Write the evaluation as Harbor tasks (see docs/evaluation.md to run them)
-uv run codekg harbor
 ```
 
-Edge types and their allowed endpoints: [docs/edge-types.md](docs/edge-types.md).
+`codekg run` writes `output/graph.json` and `output/report.html` without calling a model. It prints the graph's
+sha256, which must be:
+
+```
+4932221f006d995956781e13d2390145fc536688ef07d90701258c0c367b9393
+```
+
+| Input | Pinned by |
+|---|---|
+| Source repositories | commits in `repos.yaml`; a command stops if a checkout differs or has local changes |
+| Agent output | files in `recordings/`, each tied to a hash of its model, effort and prompt |
+| Python packages, Harbor | `uv.lock` |
+| Evaluation image | base image digest in `eval/harbor/Dockerfile`, Claude Code version in `harbor_tasks.py` |
+
+If a change to the rules or prompts alters what the agent is asked, replay stops and names the task. Then run
+`uv run codekg enrich --live`. It asks the model again only for tasks whose request changed and updates `recordings/`.
+Live runs use a Claude subscription: your Claude Code login, or `CLAUDE_CODE_OAUTH_TOKEN` in `.env`.
+
+## Use the graph
+
+```sh
+uv run codekg impact <repo>/<path> --diff change.diff
+```
+
+Lists the modules, settings, tables, interfaces and deployments an edit to one file can affect.
+
+## How it works
+
+| Stage | Command | Code |
+|---|---|---|
+| Check out pinned commits | `codekg ingest` | `ingest/` |
+| Apply rules for framework and standard formats | `codekg extract` | `extractors/` |
+| Add what only an agent can judge | `codekg enrich` | `agent/`, `conventions/` |
+| Write the HTML report | `codekg report` | `report/` |
+
+- Rules match only framework and standard formats (Maven, JAX-RS, `@Config`, SQL, compose, Dockerfile, CI), never a
+  project's own names.
+- The agent has read-only tools and runs three tasks. `conventions` describes the project's own patterns, such as its
+  event bus and how environment variables map to settings, and code applies that description to every file.
+  `subsystems` summarizes and groups modules. `cross_plane` links code to images and services.
+- `graph/merger.py` combines both. Rules win over the agent, and edges that break
+  [the edge rules](docs/edge-types.md) are rejected and listed in `run_metrics`.
+
 Evaluation and results: [docs/evaluation.md](docs/evaluation.md).
-
-## Pipeline Architecture
-
-1. **Stage 1 — Ingestion (`src/codekg/ingest/`)**: Clones and checks out exact pinned commits defined in `repos.yaml`.
-2. **Stage 2 — Deterministic Extractors (`src/codekg/extractors/`)**: rules match only framework and standard conventions, never a project's own names.
-   - `MavenExtractor`: `pom.xml` -> `Repository`, `CodeModule`, `Artifact` (WAR), `CONTAINS`, `DEPENDS_ON`, `BUILDS`.
-   - `JavaSurfaceExtractor`: classes annotated with JAX-RS `@Path` (`jakarta.ws.rs` or `javax.ws.rs`), constants resolved to full paths -> `Interface`, `PROVIDES`.
-   - `SqlExtractor`: `CREATE TABLE` DDL -> `DataStore`, `CONTAINS`; SQL maintenance scripts -> `ACCESSES` with read/write mode.
-   - `ConfigExtractor`: `org.skife.config` `@Config` getters -> `ConfigItem` + `ACCESSES` (read); bundled `src/main/resources/*.properties` -> `CONFIGURES` with value; JVM `-Dprop=${VAR}` in scripts -> env var `CONFIGURES` property.
-   - `CiExtractor`: `.github/workflows/*.yml`, `.circleci/config.yml` -> `BuildPipeline`, `CONTAINS`.
-   - `DeployExtractor`: `Dockerfile*`, `docker-compose*.yml`, Helm/K8s manifests -> `Artifact`, `RuntimeService`, `ConfigItem`, `InfraDependency`, `BUILDS`, `RUNS`, `CONFIGURES`, `DEPENDS_ON`.
-   - The merger checks every edge against the rules in `codekg.models.schema.EDGE_RULES` and records rejected edges in `run_metrics.rejected_edges`.
-3. **Stage 3 — Agentic Enrichment (`src/codekg/agent/`)**:
-   - Uses Claude Agent SDK with strictly read-only tools (`Read`, `Grep`, `Glob`) and Pydantic structured output.
-   - `conventions` runs first: the agent describes the project's own conventions (event buses, env var to property naming, data access templates) as a `ProjectConventions` spec, and `src/codekg/conventions/apply.py` applies that spec to every file. Each convention's match count or rejection reason is stored in `run_metrics.conventions`.
-   - Then `subsystems` (summaries + `Subsystem` clustering) and `cross_plane` (code-to-deploy bridging) return `GraphDelta`s; `implicit` (Guice/OSGi relations) is optional.
-4. **Stage 4 — Visualization & Verification (`src/codekg/report/`, `src/codekg/verify/`)**:
-   - Interactive Cytoscape.js HTML report with plane filtering, search, node inspector, and run cost/metrics summary.
-   - `verify/` is reserved for independent source-grounding verification in the next iteration.

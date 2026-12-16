@@ -1,27 +1,16 @@
 import re
 from dataclasses import dataclass, field
-from pathlib import Path
 
-from codekg.extractors.base import BaseExtractor
 from codekg.extractors.java_source import line_of
-from codekg.extractors.maven_utils import resolve_owning_module_id
+from codekg.extractors.maven import ModuleOwners
 from codekg.ingest.workspace import Workspace
-from codekg.models.delta import GraphDelta
-from codekg.models.schema import (
-    Edge,
-    EdgeType,
-    Evidence,
-    ExtractionMethod,
-    Node,
-    NodeType,
-    Plane,
-    Provenance,
-)
+from codekg.models.delta import DeltaBuilder, GraphDelta
+from codekg.models.schema import EdgeType, Evidence, NodeType, Plane
 
 CREATE_TABLE_RE = re.compile(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?[`"]?([a-zA-Z0-9_]+)[`"]?', re.IGNORECASE)
 SCRIPT_WRITE_RE = re.compile(r"\b(?:delete\s+from|insert\s+into|update)\s+`?(\w+)", re.IGNORECASE)
 SCRIPT_READ_RE = re.compile(r"\b(?:from|join)\s+`?(\w+)", re.IGNORECASE)
-SKIPPED_PATH_PARTS = ("/test/", "/spec/")
+SKIPPED_PATH_PARTS = ("/test/", "/spec/", "migration")
 
 
 @dataclass
@@ -30,89 +19,58 @@ class Access:
     evidence: list[Evidence] = field(default_factory=list)
 
 
-class SqlExtractor(BaseExtractor):
-    name = "sql_ddl_extractor"
+class TableAccesses:
+    def __init__(self) -> None:
+        self.by_module_and_table: dict[tuple[str, str], Access] = {}
 
-    def extract(self, ws: Workspace) -> GraphDelta:
-        nodes: list[Node] = []
-        edges: list[Edge] = []
-        accesses: dict[tuple[str, str], Access] = {}
-        scripts: list[tuple[str, str, str, str]] = []
+    def record(self, module_id: str, table: str, modes: set[str], evidence: Evidence) -> None:
+        access = self.by_module_and_table.setdefault((module_id, table), Access())
+        access.modes |= modes
+        access.evidence.append(evidence)
 
-        for repo_name in ws.repos:
-            repo_root = ws.repo_path(repo_name)
-            pom_cache: dict[Path, str | None] = {}
-            for sql_file in ws.find_files(repo_name, "*.sql"):
-                rel = ws.rel_path(repo_name, sql_file)
-                if any(part in f"/{rel}" for part in SKIPPED_PATH_PARTS) or "migration" in rel.lower():
-                    continue
-                content = sql_file.read_text(encoding="utf-8", errors="ignore")
-                owner_id = resolve_owning_module_id(repo_root, sql_file, pom_cache) or f"repo:{repo_name}"
-                tables = list(CREATE_TABLE_RE.finditer(content))
-                if not tables:
-                    scripts.append((repo_name, rel, owner_id, content))
-                for match in tables:
-                    table_name = match.group(1).lower()
-                    evidence = Evidence(repo=repo_name, file_path=rel, line_start=line_of(content, match.start()))
-                    nodes.append(self.table_node(table_name, {"repo": repo_name, "ddl_file": rel}, evidence))
-                    edges.append(self.edge(owner_id, f"ds:sql:{table_name}", EdgeType.CONTAINS, {}, [evidence]))
-        known_tables = {n.name for n in nodes}
-        for repo_name, rel, owner_id, content in scripts:
-            if owner_id.startswith("repo:"):
-                continue
-            text_without_writes = SCRIPT_WRITE_RE.sub(lambda m: "written_" + m.group(1), content)
-            for match in SCRIPT_WRITE_RE.finditer(content):
-                self.record(accesses, owner_id, match.group(1).lower(), "write", repo_name, rel, line_of(content, match.start()), known_tables)
-            for match in SCRIPT_READ_RE.finditer(text_without_writes):
-                line = line_of(text_without_writes, match.start())
-                self.record(accesses, owner_id, match.group(1).lower(), "read", repo_name, rel, line, known_tables)
-
-        for (module_id, table_name), access in accesses.items():
+    def write_edges(self, builder: DeltaBuilder) -> None:
+        for (module_id, table), access in self.by_module_and_table.items():
             mode = "read_write" if len(access.modes) > 1 else next(iter(access.modes))
-            edges.append(self.edge(module_id, f"ds:sql:{table_name}", EdgeType.ACCESSES, {"mode": mode}, access.evidence))
-        return GraphDelta(extractor=self.name, nodes=nodes, edges=edges)
+            builder.edge(module_id, EdgeType.ACCESSES, f"ds:sql:{table}", Plane.DESIGN, access.evidence, {"mode": mode})
 
-    def table_node(self, table_name: str, properties: dict[str, str], evidence: Evidence) -> Node:
-        return Node(
-            id=f"ds:sql:{table_name}",
-            type=NodeType.DATA_STORE,
-            kind="sql_table",
-            plane=Plane.DESIGN,
-            name=table_name,
-            properties=properties,
-            provenance=Provenance(method=ExtractionMethod.DETERMINISTIC, extractor=self.name, evidence=[evidence]),
-        )
 
-    def edge(
-        self, source: str, target: str, edge_type: EdgeType, properties: dict[str, str], evidence: list[Evidence]
-    ) -> Edge:
-        return Edge(
-            id=f"{source}--{edge_type.value}-->{target}",
-            source=source,
-            target=target,
-            type=edge_type,
-            plane=Plane.DESIGN,
-            properties=properties,
-            provenance=Provenance(
-                method=ExtractionMethod.DETERMINISTIC,
-                extractor=self.name,
-                evidence=sorted(evidence, key=lambda e: (e.file_path, e.line_start or 0))[:5],
-            ),
-        )
+def extract_sql(ws: Workspace) -> GraphDelta:
+    builder = DeltaBuilder("sql_ddl_extractor")
+    owners = ModuleOwners(ws)
+    tables: set[str] = set()
+    scripts: list[tuple[str, str, str, str]] = []
+    for repo in ws.repos:
+        for sql_file in ws.find_files(repo, "*.sql"):
+            rel = ws.rel_path(repo, sql_file)
+            if any(part in f"/{rel}".lower() for part in SKIPPED_PATH_PARTS):
+                continue
+            content = sql_file.read_text(encoding="utf-8", errors="ignore")
+            module_id = owners.owner(repo, sql_file)
+            definitions = list(CREATE_TABLE_RE.finditer(content))
+            if not definitions and module_id:
+                scripts.append((repo, rel, module_id, content))
+            for match in definitions:
+                table = match.group(1).lower()
+                tables.add(table)
+                evidence = Evidence(repo=repo, file_path=rel, line_start=line_of(content, match.start()))
+                table_id = table_node(builder, table, evidence, {"repo": repo, "ddl_file": rel})
+                builder.edge(module_id or f"repo:{repo}", EdgeType.CONTAINS, table_id, Plane.DESIGN, [evidence])
 
-    def record(
-        self,
-        accesses: dict[tuple[str, str], Access],
-        module_id: str,
-        table_name: str,
-        mode: str,
-        repo: str,
-        rel: str,
-        line: int,
-        known_tables: set[str],
-    ) -> None:
-        if table_name not in known_tables:
-            return
-        access = accesses.setdefault((module_id, table_name), Access())
-        access.modes.add(mode)
-        access.evidence.append(Evidence(repo=repo, file_path=rel, line_start=line))
+    accesses = TableAccesses()
+    for repo, rel, module_id, content in scripts:
+        writes = list(SCRIPT_WRITE_RE.finditer(content))
+        write_starts = {match.start(1) for match in writes}
+        reads = [match for match in SCRIPT_READ_RE.finditer(content) if match.start(1) not in write_starts]
+        for mode, matches in (("write", writes), ("read", reads)):
+            for match in matches:
+                if match.group(1).lower() in tables:
+                    evidence = Evidence(repo=repo, file_path=rel, line_start=line_of(content, match.start()))
+                    accesses.record(module_id, match.group(1).lower(), {mode}, evidence)
+    accesses.write_edges(builder)
+    return builder.delta
+
+
+def table_node(builder: DeltaBuilder, table: str, evidence: Evidence, properties: dict[str, str]) -> str:
+    return builder.node(
+        f"ds:sql:{table}", NodeType.DATA_STORE, "sql_table", Plane.DESIGN, table, evidence, properties
+    )

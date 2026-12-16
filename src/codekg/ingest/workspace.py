@@ -22,18 +22,13 @@ class Workspace:
         return self.root / repo_name
 
     def find_files(self, repo_name: str, pattern: str) -> list[Path]:
-        base = self.repo_path(repo_name)
-        if not base.exists():
-            return []
-        return sorted(
-            p for p in base.rglob(pattern) if p.is_file() and ".git" not in p.parts
-        )
+        return sorted(p for p in self.repo_path(repo_name).rglob(pattern) if p.is_file() and ".git" not in p.parts)
 
     def rel_path(self, repo_name: str, file_path: Path) -> str:
         return file_path.relative_to(self.repo_path(repo_name)).as_posix()
 
 
-def load_workspace(config_path: Path = Path("repos.yaml")) -> Workspace:
+def load_workspace(config_path: Path) -> Workspace:
     data = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     repos = {r["name"]: RepoSpec(**r) for r in data["repos"]}
     return Workspace(
@@ -51,19 +46,24 @@ def run_git(args: list[str], cwd: Path) -> str:
 
 
 def sync_workspace(ws: Workspace) -> None:
-    """Clone repositories and check out exact pinned commits."""
     ws.root.mkdir(parents=True, exist_ok=True)
     for spec in ws.repos.values():
         target = ws.repo_path(spec.name)
         if not target.exists():
-            subprocess.run(
-                ["git", "clone", "--filter=blob:none", spec.url, str(target)],
-                check=True,
-            )
-        current = run_git(["rev-parse", "HEAD"], cwd=target)
-        if current != spec.commit:
+            run_git(["clone", "--filter=blob:none", "--no-checkout", spec.url, spec.name], cwd=ws.root)
+        if run_git(["rev-parse", "HEAD"], cwd=target) != spec.commit or not (target / ".git/index").exists():
             run_git(["fetch", "origin", spec.commit], cwd=target)
             run_git(["checkout", "--detach", spec.commit], cwd=target)
-        verified = run_git(["rev-parse", "HEAD"], cwd=target)
-        if verified != spec.commit:
-            raise RuntimeError(f"{spec.name}: expected {spec.commit}, got {verified}")
+    check_pins(ws)
+
+
+def check_pins(ws: Workspace) -> None:
+    for spec in ws.repos.values():
+        target = ws.repo_path(spec.name)
+        if not target.exists():
+            raise RuntimeError(f"{target} is missing. Run `codekg ingest`.")
+        commit = run_git(["rev-parse", "HEAD"], cwd=target)
+        if commit != spec.commit:
+            raise RuntimeError(f"{spec.name} is at {commit}, not the pinned {spec.commit}. Run `codekg ingest`.")
+        if run_git(["status", "--porcelain"], cwd=target):
+            raise RuntimeError(f"{spec.name} has local changes, so results would not be reproducible.")

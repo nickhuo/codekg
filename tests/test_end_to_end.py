@@ -1,197 +1,128 @@
 import asyncio
 from pathlib import Path
 
+import pytest
+from pydantic import BaseModel
+
+from codekg.agent import runner as agent_runner
 from codekg.agent.orchestrator import enrich_graph
-from codekg.agent.runner import AgentRunResult, OutputT
-from codekg.extractors import default_extractors
-from codekg.graph.index import GraphQuery, export_skeleton_index
-from codekg.graph.merger import merge_deltas
+from codekg.agent.runner import AgentRun, recorded_runner
+from codekg.conventions.spec import EventBus, ProjectConventions
+from codekg.extractors.skeleton import extract_skeleton
 from codekg.ingest.workspace import RepoSpec, Workspace
-from codekg.models.delta import GraphDelta, NodePatch
+from codekg.models.delta import DeltaBuilder, NodePatch
 from codekg.models.schema import (
-    Edge,
     EdgeType,
     Evidence,
     ExtractionMethod,
-    Node,
     NodeType,
     Plane,
-    Provenance,
 )
 from codekg.report.renderer import render_html_report
 
-
-def build_fixture_workspace(tmp_path: Path) -> Workspace:
-    ws_root = tmp_path / ".workspace"
-    out_dir = tmp_path / "output"
-
-    # Repo 1: killbill (Maven + JAX-RS + Event + SQL + GitHub Action)
-    kb = ws_root / "killbill"
-    (kb / "invoice").mkdir(parents=True)
-    (kb / "invoice/pom.xml").write_text(
-        """<project xmlns="http://maven.apache.org/POM/4.0.0">
-  <groupId>org.kill-bill.billing</groupId>
-  <artifactId>killbill-invoice</artifactId>
-  <packaging>war</packaging>
-  <dependencies>
-    <dependency>
-      <groupId>com.google.guava</groupId>
-      <artifactId>guava</artifactId>
-    </dependency>
-  </dependencies>
+INVOICE = "mod:org.example:invoice"
+CITED = Evidence(repo="app", file_path="invoice/pom.xml")
+FILES = {
+    "app/invoice/pom.xml": """<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <groupId>org.example</groupId><artifactId>invoice</artifactId><packaging>war</packaging>
+  <dependencies><dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId></dependency></dependencies>
 </project>""",
-        encoding="utf-8",
-    )
-    java_dir = kb / "invoice/src/main/java/org/killbill/billing/invoice"
-    java_dir.mkdir(parents=True)
-    (java_dir / "InvoiceResource.java").write_text(
-        """package org.killbill.billing.invoice;
-import jakarta.ws.rs.Path;
-@Path("/1.0/kb/invoices")
+    "app/invoice/src/main/java/InvoiceResource.java": """import jakarta.ws.rs.Path;
+@Path("/1.0/invoices")
 public class InvoiceResource {
-    @Subscribe
-    public void handle(final InvoiceCreationInternalEvent event) {}
-    public void emit() { bus.post(new InvoiceNotificationEvent()); }
-}
-""",
-        encoding="utf-8",
-    )
-    (java_dir / "Events.java").write_text(
-        """package org.killbill.billing.invoice;
-public interface InvoiceCreationInternalEvent extends BusInternalEvent {}
-public class InvoiceNotificationEvent implements BusInternalEvent {}
-""",
-        encoding="utf-8",
-    )
-    sql_dir = kb / "invoice/src/main/resources/org/killbill/billing/invoice"
-    sql_dir.mkdir(parents=True)
-    (sql_dir / "ddl.sql").write_text(
-        "CREATE TABLE invoices (record_id serial primary key);\n",
-        encoding="utf-8",
-    )
-    gh_dir = kb / ".github/workflows"
-    gh_dir.mkdir(parents=True)
-    (gh_dir / "ci.yml").write_text(
-        "name: Build\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n",
-        encoding="utf-8",
-    )
-
-    # Repo 2: killbill-cloud (Dockerfile + docker-compose)
-    cloud = ws_root / "killbill-cloud"
-    (cloud / "docker/templates/killbill").mkdir(parents=True)
-    (cloud / "docker/templates/killbill/Dockerfile").write_text(
-        "FROM tomcat:9\nENV KILLBILL_DAO_URL jdbc:mysql://db:3306/killbill\nEXPOSE 8080\n",
-        encoding="utf-8",
-    )
-    (cloud / "docker/docker-compose.yml").write_text(
-        """version: "3"
-services:
-  killbill:
-    image: killbill/killbill:latest
-    depends_on:
-      - db
-    environment:
-      - KILLBILL_DAO_URL=jdbc:mysql://db:3306/killbill
+    public void emit() { bus.post(new InvoiceCreated()); }
+}""",
+    "app/invoice/src/main/java/InvoiceCreated.java": "public class InvoiceCreated implements BusEvent {}",
+    "app/invoice/src/main/resources/ddl.sql": "CREATE TABLE invoices (record_id serial primary key);",
+    "app/.github/workflows/ci.yml": "name: Build\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n",
+    "cloud/docker/app/Dockerfile": "FROM tomcat:9\nENV APP_DAO_URL jdbc:mysql://db:3306/app\nEXPOSE 8080\n",
+    "cloud/docker/docker-compose.yml": """services:
+  app:
+    image: example/app:latest
+    depends_on: [db]
+    environment: [APP_DAO_URL=jdbc:mysql://db:3306/app]
   db:
     image: mariadb:10.5
 """,
-        encoding="utf-8",
+}
+
+
+def build_workspace(tmp_path: Path) -> Workspace:
+    for rel, text in FILES.items():
+        path = tmp_path / "workspace" / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    repos = {name: RepoSpec(name, f"https://example.com/{name}.git", "abc") for name in ("app", "cloud")}
+    return Workspace(root=tmp_path / "workspace", output_dir=tmp_path, repos=repos)
+
+
+def answers() -> dict[str, object]:
+    bus = EventBus(
+        name="internal",
+        subscribe_annotation="org.example.Subscribe",
+        publish_methods=["post"],
+        event_root_types=["BusEvent"],
+        subscribers_receive_subtypes=True,
+        evidence=[CITED],
     )
+    subsystems = DeltaBuilder("agent", ExtractionMethod.LLM_INFERRED)
+    subsystems.node("sub:billing", NodeType.SUBSYSTEM, "domain_group", Plane.DESIGN, "Billing Core", CITED)
+    subsystems.edge("sub:billing", EdgeType.CONTAINS, INVOICE, Plane.DESIGN, [CITED])
+    subsystems.delta.node_patches.append(NodePatch(target_id=INVOICE, summary="Creates invoices.", evidence=[CITED]))
+    return {
+        "conventions": ProjectConventions(event_buses=[bus]),
+        "subsystems": subsystems.delta,
+        "cross_plane": DeltaBuilder("agent", ExtractionMethod.LLM_INFERRED).delta,
+    }
 
-    return Workspace(
-        root=ws_root,
-        output_dir=out_dir,
-        repos={
-            "killbill": RepoSpec("killbill", "https://example.com/kb.git", "aaa111"),
-            "killbill-cloud": RepoSpec("killbill-cloud", "https://example.com/cloud.git", "bbb222"),
-        },
-    )
+
+def test_skeleton_covers_code_build_and_deployment(tmp_path: Path) -> None:
+    kg = extract_skeleton(build_workspace(tmp_path))
+    assert {n.id for n in kg.nodes} == {
+        "repo:app",
+        "repo:cloud",
+        INVOICE,
+        "art:war:org.example:invoice",
+        "iface:jaxrs:InvoiceResource",
+        "ds:sql:invoices",
+        "ci:app:ci",
+        "art:docker:cloud/app",
+        "art:docker:example/app",
+        "svc:cloud:app",
+        "infra:cloud:db",
+        "cfg:APP_DAO_URL",
+    }
+    assert "svc:cloud:app--DEPENDS_ON-->infra:cloud:db" in {e.id for e in kg.edges}
 
 
-def test_full_pipeline_extract_enrich_report(tmp_path: Path):
-    ws = build_fixture_workspace(tmp_path)
+def test_recorded_enrichment_replays_the_same_graph_without_the_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    ws = build_workspace(tmp_path)
+    skeleton = extract_skeleton(ws)
+    asked: list[str] = []
 
-    # Stage 2: Extract
-    deltas = [ext.extract(ws) for ext in default_extractors()]
-    kg = merge_deltas(
-        repos={k: v.commit for k, v in ws.repos.items()},
-        deltas=deltas,
-    )
-    node_ids = {n.id for n in kg.nodes}
-    assert "mod:org.kill-bill.billing:killbill-invoice" in node_ids
-    assert "art:war:org.kill-bill.billing:killbill-invoice" in node_ids
-    assert "iface:jaxrs:InvoiceResource" in node_ids
-    assert not any(node_id.startswith("evt:") for node_id in node_ids)
-    assert "ds:sql:invoices" in node_ids
-    assert "ci:killbill:ci" in node_ids
-    assert "svc:killbill-cloud:killbill" in node_ids
-    assert "infra:killbill-cloud:db" in node_ids
-    assert "cfg:KILLBILL_DAO_URL" in node_ids
-
-    index_path = ws.root / "skeleton_index.md"
-    export_skeleton_index(kg, index_path)
-    assert index_path.exists()
-
-    # Stage 3: Enrich (mocked Claude Agent SDK runner)
-    async def fake_runner(
-        task_name: str, workspace_dir: Path, prompt: str, output_model: type[OutputT], max_turns: int
-    ) -> AgentRunResult[OutputT]:
-        assert output_model is GraphDelta
-        assert "killbill-invoice" in prompt
-        delta = GraphDelta(
-            extractor=f"mock_{task_name}",
-            nodes=[
-                Node(
-                    id="sub:billing_core",
-                    type=NodeType.SUBSYSTEM,
-                    kind="domain_group",
-                    plane=Plane.DESIGN,
-                    name="Billing Core",
-                    summary="Core invoicing domain",
-                    provenance=Provenance(
-                        method=ExtractionMethod.LLM_INFERRED,
-                        extractor="mock_subsystems",
-                        evidence=[Evidence(repo="killbill", file_path="invoice/pom.xml")],
-                    ),
-                )
-            ],
-            edges=[
-                Edge(
-                    id="sub:billing_core--CONTAINS-->mod:org.kill-bill.billing:killbill-invoice",
-                    source="sub:billing_core",
-                    target="mod:org.kill-bill.billing:killbill-invoice",
-                    type=EdgeType.CONTAINS,
-                    plane=Plane.DESIGN,
-                    provenance=Provenance(
-                        method=ExtractionMethod.LLM_INFERRED,
-                        extractor="mock_subsystems",
-                        evidence=[Evidence(repo="killbill", file_path="invoice/pom.xml")],
-                    ),
-                )
-            ],
-            node_patches=[
-                NodePatch(
-                    target_id="mod:org.kill-bill.billing:killbill-invoice",
-                    summary="Generates and manages customer invoices.",
-                    evidence=[Evidence(repo="killbill", file_path="invoice/pom.xml")],
-                )
-            ],
-        )
-        return AgentRunResult(
-            task_name=task_name, output=output_model.model_validate(delta.model_dump()), cost_usd=0.012, usage={"input_tokens": 500}
+    async def fake_model[OutputT: BaseModel](
+        task_name: str, workspace_dir: Path, prompt: str, output_model: type[OutputT], request_sha256: str
+    ) -> AgentRun[OutputT]:
+        asked.append(task_name)
+        return AgentRun[output_model](
+            request_sha256=request_sha256, cost_usd=0.5, usage={"input_tokens": 5}, output=answers()[task_name]
         )
 
-    enriched = asyncio.run(
-        enrich_graph(kg, ws, task_names=["subsystems"], runner=fake_runner)
-    )
-    q = GraphQuery(enriched)
-    assert "sub:billing_core" in q.nodes_by_id
-    assert q.nodes_by_id["mod:org.kill-bill.billing:killbill-invoice"].summary == "Generates and manages customer invoices."
-    assert enriched.run_metrics["llm_cost_usd"] == 0.012
+    monkeypatch.setattr(agent_runner, "ask_model", fake_model)
+    recordings = tmp_path / "recordings"
+    with pytest.raises(RuntimeError, match="--live"):
+        asyncio.run(enrich_graph(skeleton, ws, recorded_runner(recordings, live=False)))
+    live = asyncio.run(enrich_graph(skeleton, ws, recorded_runner(recordings, live=True)))
+    replayed = asyncio.run(enrich_graph(skeleton, ws, recorded_runner(recordings, live=False)))
 
-    # Stage 4: Report
-    report_path = render_html_report(enriched, ws.output_dir / "report.html")
-    html = report_path.read_text(encoding="utf-8")
-    assert "cytoscape" in html
-    assert "Billing Core" in html
-    assert "killbill-invoice" in html
+    assert asked == ["conventions", "subsystems", "cross_plane"]
+    assert replayed.model_dump_json() == live.model_dump_json()
+    nodes = {n.id: n for n in live.nodes}
+    assert nodes[INVOICE].summary == "Creates invoices."
+    assert f"{INVOICE}--PROVIDES-->evt:bus:InvoiceCreated" in {e.id for e in live.edges}
+    assert live.run_metrics["llm_cost_usd"] == 1.5
+
+    render_html_report(live, tmp_path / "report.html")
+    assert "Billing Core" in (tmp_path / "report.html").read_text(encoding="utf-8")

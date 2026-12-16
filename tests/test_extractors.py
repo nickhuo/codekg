@@ -7,21 +7,16 @@ from codekg.conventions.spec import (
     ProjectConventions,
     TableTemplate,
 )
-from codekg.extractors import default_extractors
+from codekg.extractors.skeleton import extract_skeleton
 from codekg.graph.merger import merge_deltas
 from codekg.ingest.workspace import RepoSpec, Workspace
-from codekg.models.delta import GraphDelta
 from codekg.models.schema import (
     EDGE_RULES,
     Edge,
     EdgeType,
     Evidence,
-    ExtractionMethod,
     KnowledgeGraph,
-    Node,
     NodeType,
-    Plane,
-    Provenance,
 )
 
 POM = """<project><groupId>org.kill-bill.billing</groupId><artifactId>{name}</artifactId></project>"""
@@ -47,7 +42,7 @@ def build_graph(
         path.write_text(text, encoding="utf-8")
     repos = {name: RepoSpec(name, "https://example.com", "abc") for name in {rel.split("/")[0] for rel in files}}
     ws = Workspace(root=tmp_path / ".workspace", output_dir=tmp_path / "output", repos=repos)
-    kg = merge_deltas(repos={k: "abc" for k in repos}, deltas=[e.extract(ws) for e in default_extractors()])
+    kg = extract_skeleton(ws)
     if conventions is None:
         return kg
     delta, outcomes = apply_conventions(conventions, ws)
@@ -241,43 +236,6 @@ def test_rules_alone_find_no_project_events_and_bad_conventions_are_reported(tmp
         "file_glob matches no file",
     ]
     assert not any(n.type == NodeType.EVENT for n in kg.nodes)
-
-
-def node(node_id: str, node_type: NodeType) -> Node:
-    return Node(
-        id=node_id,
-        type=node_type,
-        plane=Plane.DESIGN,
-        name=node_id,
-        provenance=Provenance(method=ExtractionMethod.DETERMINISTIC, extractor="t", evidence=[Evidence(repo="r", file_path="f")]),
-    )
-
-
-def llm_edge(source: str, target: str, edge_type: EdgeType, properties: dict[str, str], description: str | None = None) -> Edge:
-    return Edge(
-        id=f"{source}--{edge_type.value}-->{target}",
-        source=source,
-        target=target,
-        type=edge_type,
-        plane=Plane.DESIGN,
-        description=description,
-        properties=properties,
-        provenance=Provenance(method=ExtractionMethod.LLM_INFERRED, extractor="llm", evidence=[Evidence(repo="r", file_path="f")]),
-    )
-
-
-def test_merger_rejects_edges_that_break_the_rules() -> None:
-    nodes = [node("mod:a", NodeType.CODE_MODULE), node("ds:t", NodeType.DATA_STORE), node("cfg:p", NodeType.CONFIG_ITEM)]
-    edges = [
-        llm_edge("mod:a", "ds:t", EdgeType.ACCESSES, {"mode": "write"}),
-        llm_edge("mod:a", "cfg:p", EdgeType.ACCESSES, {}),
-        llm_edge("ds:t", "mod:a", EdgeType.PROVIDES, {}),
-        llm_edge("mod:a", "cfg:p", EdgeType.RELATES_TO, {}),
-        llm_edge("cfg:p", "ds:t", EdgeType.RELATES_TO, {}, description="DDL file name is derived from the property"),
-    ]
-    kg = merge_deltas(repos={}, deltas=[GraphDelta(extractor="llm", nodes=nodes, edges=edges)])
-    assert sorted(e.id for e in kg.edges) == ["cfg:p--RELATES_TO-->ds:t", "mod:a--ACCESSES-->ds:t"]
-    assert len(kg.run_metrics["rejected_edges"]) == 3
 
 
 def test_definition_page_covers_every_edge_type() -> None:

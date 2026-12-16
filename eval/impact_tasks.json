@@ -1,7 +1,6 @@
 [
  {
   "id": "billing_server_notifications_retries",
-  "setting": "org.killbill.billing.server.notifications.retries",
   "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/NotificationConfig.java",
   "seed_diff": "--- a/util/src/main/java/org/killbill/billing/util/config/definition/NotificationConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/NotificationConfig.java\n@@ -28,14 +28,4 @@\n \n public interface NotificationConfig extends KillbillConfig {\n \n-    @Config(\"org.killbill.billing.server.notifications.retries\")\n-    @Default(\"15m,30m,2h,12h,1d\")\n-    @Description(\"Delay before which unresolved push notifications should be retried\")\n-    List<TimeSpan> getPushNotificationsRetries();\n-\n-    @Config(\"org.killbill.billing.server.notifications.retries\")\n-    @Default(\"15m,30m,2h,12h,1d\")\n-    @Description(\"Delay before which unresolved push notifications should be retried\")\n-    List<TimeSpan> getPushNotificationsRetries(@Param(\"dummy\") final InternalTenantContext tenantContext);\n-\n }",
   "affected_files": [
@@ -12,7 +11,6 @@
  },
  {
   "id": "cache_config_redis",
-  "setting": "org.killbill.cache.config.redis",
   "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/RedisCacheConfig.java",
   "seed_diff": "--- a/util/src/main/java/org/killbill/billing/util/config/definition/RedisCacheConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/RedisCacheConfig.java\n@@ -24,11 +24,6 @@\n \n public interface RedisCacheConfig extends KillbillConfig {\n \n-    @Config(\"org.killbill.cache.config.redis\")\n-    @Default(\"false\")\n-    @Description(\"Whether Redis integration for caching is enabled\")\n-    public boolean isRedisCachingEnabled();\n-\n     @Config(\"org.killbill.cache.config.redis.url\")\n     @Default(\"redis://127.0.0.1:6379\")\n     @Description(\"Redis URL\")\n",
   "affected_files": [
@@ -25,7 +23,6 @@
  },
  {
   "id": "invoice_disable_usage_zero_amount",
-  "setting": "org.killbill.invoice.disable.usage.zero.amount",
   "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java",
   "seed_diff": "--- a/util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java\n@@ -81,16 +81,6 @@\n     boolean isSanitySafetyBoundEnabled(@Param(\"dummy\") final InternalTenantContext tenantContext);\n \n \n-    @Config(\"org.killbill.invoice.disable.usage.zero.amount\")\n-    @Default(\"false\")\n-    @Description(\"Whether we disable writing $0 usage amounts\")\n-    boolean isUsageZeroAmountDisabled();\n-\n-    @Config(\"org.killbill.invoice.disable.usage.zero.amount\")\n-    @Default(\"false\")\n-    @Description(\"Whether we disable writing $0 usage amounts\")\n-    boolean isUsageZeroAmountDisabled(@Param(\"dummy\") final InternalTenantContext tenantContext);\n-\n     @Config(\"org.killbill.invoice.usage.missing.lenient\")\n     @Default(\"false\")\n     @Description(\"Whether we fail invoice when we discover missing past usage records\")\n",
   "affected_files": [
@@ -37,7 +34,6 @@
  },
  {
   "id": "payment_failure_retry_max_attempts",
-  "setting": "org.killbill.payment.failure.retry.max.attempts",
   "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java",
   "seed_diff": "--- a/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java\n@@ -79,16 +79,6 @@\n     List<TimeSpan> getPendingTransactionsRetries(@Param(\"dummy\") final InternalTenantContext tenantContext);\n \n \n-    @Config(\"org.killbill.payment.failure.retry.max.attempts\")\n-    @Default(\"8\")\n-    @Description(\"Specify the max number of attempts before retrying a payment that failed due to a plugin failure (gateway is down, transient error, ...)\")\n-    int getPluginFailureRetryMaxAttempts();\n-\n-    @Config(\"org.killbill.payment.failure.retry.max.attempts\")\n-    @Default(\"8\")\n-    @Description(\"Specify the max number of attempts before retrying a payment that failed due to a plugin failure (gateway is down, transient error, ...)\")\n-    int getPluginFailureRetryMaxAttempts(@Param(\"dummy\") final InternalTenantContext tenantContext);\n-\n     @Config(\"org.killbill.payment.invoice.plugin\")\n     @Default(\"\")\n     @Description(\"Default payment control plugin names\")\n",
   "affected_files": [
@@ -48,7 +44,6 @@
  },
  {
   "id": "payment_janitor_pending_retries",
-  "setting": "org.killbill.payment.janitor.pending.retries",
   "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java",
   "seed_diff": "--- a/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java\n@@ -68,16 +68,6 @@\n     @Description(\"Delay before which unresolved transactions should be retried\")\n     List<TimeSpan> getUnknownTransactionsRetries(@Param(\"dummy\") final InternalTenantContext tenantContext);\n \n-    @Config(\"org.killbill.payment.janitor.pending.retries\")\n-    @Default(\"1h, 1d\")\n-    @Description(\"Delay before which unresolved transactions should be retried\")\n-    List<TimeSpan> getPendingTransactionsRetries();\n-\n-    @Config(\"org.killbill.payment.janitor.pending.retries\")\n-    @Default(\"1h, 1d\")\n-    @Description(\"Delay before which unresolved transactions should be retried\")\n-    List<TimeSpan> getPendingTransactionsRetries(@Param(\"dummy\") final InternalTenantContext tenantContext);\n-\n \n     @Config(\"org.killbill.payment.failure.retry.max.attempts\")\n     @Default(\"8\")\n",
   "affected_files": [

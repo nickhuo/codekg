@@ -60,6 +60,5 @@ class ProjectConventions(BaseModel):
 
 class ConventionOutcome(BaseModel):
     kind: str
-    index: int
     matches: int
     error: str | None = None

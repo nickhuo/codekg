@@ -13,6 +13,7 @@ from codekg.graph.impact import ImpactAnalyzer
 from codekg.ingest.workspace import Workspace
 from codekg.models.schema import KnowledgeGraph
 
+CLAUDE_CODE_VERSION = "2.1.348"
 TASK_TOML = """schema_version = "1.4"
 
 [task]
@@ -63,7 +64,6 @@ python3 /tests/harbor_score.py /workspace/answer.json /tests/truth.json /logs/ve
 
 class ImpactTask(BaseModel):
     id: str
-    setting: str
     seed_file: str
     seed_diff: str
     affected_files: list[str]
@@ -73,8 +73,12 @@ def load_tasks(path: Path) -> list[ImpactTask]:
     return TypeAdapter(list[ImpactTask]).validate_json(path.read_text(encoding="utf-8"))
 
 
-def build_image(ws: Workspace, dockerfile: Path, claude_version: str) -> str:
-    image = f"codekg-eval:{claude_version}"
+def save_tasks(tasks: list[ImpactTask], path: Path) -> None:
+    path.write_text(json.dumps([task.model_dump() for task in tasks], indent=1) + "\n", encoding="utf-8")
+
+
+def build_image(ws: Workspace, dockerfile: Path) -> str:
+    image = f"codekg-eval:{CLAUDE_CODE_VERSION}"
     with tempfile.TemporaryDirectory() as folder:
         context = Path(folder)
         shutil.copy(dockerfile, context / "Dockerfile")
@@ -87,15 +91,15 @@ def build_image(ws: Workspace, dockerfile: Path, claude_version: str) -> str:
             with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
                 tar.extractall(context / "repos" / spec.name, filter="data")
         subprocess.run(
-            ["docker", "build", "-q", "-t", image, "--build-arg", f"CLAUDE_CODE_VERSION={claude_version}", "."],
+            ["docker", "build", "-q", "-t", image, "--build-arg", f"CLAUDE_CODE_VERSION={CLAUDE_CODE_VERSION}", "."],
             check=True,
             cwd=context,
         )
     return image
 
 
-def write_tasks(tasks: list[ImpactTask], graph_path: Path, image: str, out: Path) -> list[Path]:
-    analyzer = ImpactAnalyzer(KnowledgeGraph.model_validate_json(graph_path.read_text(encoding="utf-8")))
+def write_tasks(tasks: list[ImpactTask], kg: KnowledgeGraph, image: str, out: Path) -> list[Path]:
+    analyzer = ImpactAnalyzer(kg)
     shutil.rmtree(out, ignore_errors=True)
     for arm in ("source", "graph"):
         for task in tasks:
@@ -122,7 +126,7 @@ def write_tasks(tasks: list[ImpactTask], graph_path: Path, image: str, out: Path
     return [out / "source", out / "graph"]
 
 
-def write_job(out: Path, datasets: list[Path], model: str, claude_version: str, samples: int) -> Path:
+def write_job(out: Path, datasets: list[Path], samples: int) -> None:
     job = {
         "jobs_dir": str((out / "jobs").resolve()),
         "n_samples": samples,
@@ -131,9 +135,9 @@ def write_job(out: Path, datasets: list[Path], model: str, claude_version: str, 
         "agents": [
             {
                 "name": "claude-code",
-                "model_name": model,
+                "model_name": "anthropic/claude-sonnet-5-5",
                 "kwargs": {
-                    "version": claude_version,
+                    "version": CLAUDE_CODE_VERSION,
                     "reasoning_effort": "medium",
                     "max_turns": 40,
                     "max_budget_usd": "2.0",
@@ -143,6 +147,4 @@ def write_job(out: Path, datasets: list[Path], model: str, claude_version: str, 
             }
         ],
     }
-    path = out / "job.yaml"
-    path.write_text(yaml.safe_dump(job, sort_keys=False), encoding="utf-8")
-    return path
+    (out / "job.yaml").write_text(yaml.safe_dump(job, sort_keys=False), encoding="utf-8")

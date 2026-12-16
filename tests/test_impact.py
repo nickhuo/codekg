@@ -1,60 +1,30 @@
 from codekg.graph.impact import ImpactAnalyzer
-from codekg.models.schema import (
-    Edge,
-    EdgeType,
-    Evidence,
-    ExtractionMethod,
-    KnowledgeGraph,
-    Node,
-    NodeType,
-    Plane,
-    Provenance,
-)
-
-
-def provenance(repo: str, path: str) -> Provenance:
-    return Provenance(
-        method=ExtractionMethod.DETERMINISTIC, extractor="t", evidence=[Evidence(repo=repo, file_path=path, line_start=3)]
-    )
-
-
-def node(node_id: str, node_type: NodeType, name: str, repo: str, path: str) -> Node:
-    return Node(id=node_id, type=node_type, plane=Plane.DESIGN, name=name, provenance=provenance(repo, path))
-
-
-def edge(source: str, edge_type: EdgeType, target: str, repo: str, path: str) -> Edge:
-    return Edge(
-        id=f"{source}--{edge_type.value}-->{target}",
-        source=source,
-        target=target,
-        type=edge_type,
-        plane=Plane.DESIGN,
-        properties={"mode": "read"} if edge_type == EdgeType.ACCESSES else {},
-        provenance=provenance(repo, path),
-    )
+from codekg.graph.merger import merge_deltas
+from codekg.models.delta import DeltaBuilder
+from codekg.models.schema import EdgeType, Evidence, NodeType, Plane
 
 
 def analyzer() -> ImpactAnalyzer:
-    return ImpactAnalyzer(
-        KnowledgeGraph(
-            nodes=[
-                node("mod:base", NodeType.CODE_MODULE, "base", "platform", "base/pom.xml"),
-                node("mod:core", NodeType.CODE_MODULE, "core", "app", "core/pom.xml"),
-                node("mod:web", NodeType.CODE_MODULE, "web", "app", "web/pom.xml"),
-                node("cfg:app.db.url", NodeType.CONFIG_ITEM, "app.db.url", "app", "core/src/DbConfig.java"),
-                node("cfg:APP_DB_URL", NodeType.CONFIG_ITEM, "APP_DB_URL", "deploy", "start.sh"),
-                node("ds:bundles", NodeType.DATA_STORE, "bundles", "app", "core/ddl.sql"),
-                node("art:web", NodeType.ARTIFACT, "web.war", "app", "web/pom.xml"),
-            ],
-            edges=[
-                edge("mod:core", EdgeType.DEPENDS_ON, "mod:base", "app", "core/pom.xml"),
-                edge("mod:web", EdgeType.DEPENDS_ON, "mod:core", "app", "web/pom.xml"),
-                edge("mod:web", EdgeType.BUILDS, "art:web", "app", "web/pom.xml"),
-                edge("cfg:APP_DB_URL", EdgeType.CONFIGURES, "cfg:app.db.url", "deploy", "start.sh"),
-                edge("mod:core", EdgeType.CONTAINS, "ds:bundles", "app", "core/ddl.sql"),
-            ],
-        )
-    )
+    builder = DeltaBuilder("test")
+    for node_id, node_type, name, repo, path in (
+        ("mod:base", NodeType.CODE_MODULE, "base", "platform", "base/pom.xml"),
+        ("mod:core", NodeType.CODE_MODULE, "core", "app", "core/pom.xml"),
+        ("mod:web", NodeType.CODE_MODULE, "web", "app", "web/pom.xml"),
+        ("cfg:app.db.url", NodeType.CONFIG_ITEM, "app.db.url", "app", "core/src/DbConfig.java"),
+        ("cfg:APP_DB_URL", NodeType.CONFIG_ITEM, "APP_DB_URL", "deploy", "start.sh"),
+        ("ds:bundles", NodeType.DATA_STORE, "bundles", "app", "core/ddl.sql"),
+        ("art:web", NodeType.ARTIFACT, "web.war", "app", "web/pom.xml"),
+    ):
+        builder.node(node_id, node_type, "test", Plane.DESIGN, name, Evidence(repo=repo, file_path=path))
+    for source, edge_type, target, repo, path in (
+        ("mod:core", EdgeType.DEPENDS_ON, "mod:base", "app", "core/pom.xml"),
+        ("mod:web", EdgeType.DEPENDS_ON, "mod:core", "app", "web/pom.xml"),
+        ("mod:web", EdgeType.BUILDS, "art:web", "app", "web/pom.xml"),
+        ("cfg:APP_DB_URL", EdgeType.CONFIGURES, "cfg:app.db.url", "deploy", "start.sh"),
+        ("mod:core", EdgeType.CONTAINS, "ds:bundles", "app", "core/ddl.sql"),
+    ):
+        builder.edge(source, edge_type, target, Plane.DESIGN, [Evidence(repo=repo, file_path=path)])
+    return ImpactAnalyzer(merge_deltas(repos={}, deltas=[builder.delta]))
 
 
 def test_brief_crosses_repositories_and_reaches_the_deployable() -> None:

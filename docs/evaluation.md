@@ -18,13 +18,18 @@ the edited file, built from `output/graph.json`.
 ## Run
 
 ```sh
+uv run codekg run
+uv run codekg tasks
 uv run codekg harbor
-uvx harbor@0.28.0 run -c output/harbor/job.yaml --env-file .env
-uvx harbor@0.28.0 view output/harbor/jobs
+uv run --group eval harbor run -c output/harbor/job.yaml --env-file .env
+uv run --group eval harbor view output/harbor/jobs
 ```
 
+`codekg tasks` redraws the tasks from the pinned commits. It must leave `eval/impact_tasks.json` unchanged.
+
 Docker must be running. The job uses a Claude subscription: create a token with `claude setup-token` and put it in
-`.env` as `CLAUDE_CODE_OAUTH_TOKEN`.
+`.env` as `CLAUDE_CODE_OAUTH_TOKEN`. Tasks, image and scoring are fixed, but the model's answers vary between runs, so
+compare means over `codekg harbor --samples 3` or more.
 
 The reward is the F1 of the files named. `other_repo_recall` covers only files outside the edited repository. The
 agent can reach only `api.anthropic.com`, has no shell or web tools, and the answer file is uploaded after it finishes.

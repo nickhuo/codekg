@@ -1,148 +1,96 @@
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from codekg.extractors.base import BaseExtractor
-from codekg.extractors.maven_utils import parse_pom_coords, xml_children, xml_tag
 from codekg.ingest.workspace import Workspace
-from codekg.models.delta import GraphDelta
-from codekg.models.schema import (
-    Edge,
-    EdgeType,
-    Evidence,
-    ExtractionMethod,
-    Node,
-    NodeType,
-    Plane,
-    Provenance,
-)
+from codekg.models.delta import DeltaBuilder, GraphDelta
+from codekg.models.schema import EdgeType, Evidence, NodeType, Plane
 
 
-class MavenExtractor(BaseExtractor):
-    name = "maven_pom_extractor"
+def xml_children(element: ET.Element, path: str) -> list[ET.Element]:
+    namespace = element.tag.split("}")[0] + "}" if element.tag.startswith("{") else ""
+    return element.findall("/".join(f"{namespace}{part}" for part in path.split("/")))
 
-    def extract(self, ws: Workspace) -> GraphDelta:
-        nodes: list[Node] = []
-        edges: list[Edge] = []
 
-        for repo_name, spec in ws.repos.items():
-            repo_id = f"repo:{repo_name}"
-            nodes.append(
-                Node(
-                    id=repo_id,
-                    type=NodeType.REPOSITORY,
-                    kind="git_repo",
-                    plane=Plane.DESIGN,
-                    name=repo_name,
-                    properties={"url": spec.url, "commit": spec.commit},
-                    provenance=Provenance(
-                        method=ExtractionMethod.DETERMINISTIC,
-                        extractor=self.name,
-                        evidence=[Evidence(repo=repo_name, file_path=".")],
-                    ),
-                )
-            )
+def xml_text(element: ET.Element, path: str) -> str | None:
+    found = xml_children(element, path)
+    return found[0].text.strip() if found and found[0].text else None
 
-            for pom_path in ws.find_files(repo_name, "pom.xml"):
-                self.parse_pom(ws, repo_name, repo_id, pom_path, nodes, edges)
 
-        return GraphDelta(extractor=self.name, nodes=nodes, edges=edges)
+def module_coordinates(pom: ET.Element) -> tuple[str, str] | None:
+    group_id = xml_text(pom, "groupId") or xml_text(pom, "parent/groupId")
+    artifact_id = xml_text(pom, "artifactId")
+    return (group_id, artifact_id) if group_id and artifact_id else None
 
-    def parse_pom(
-        self,
-        ws: Workspace,
-        repo_name: str,
-        repo_id: str,
-        pom_path: Path,
-        nodes: list[Node],
-        edges: list[Edge],
-    ) -> None:
-        coords = parse_pom_coords(pom_path)
-        if coords is None:
-            return
-        group_id, artifact_id, packaging = coords
 
-        try:
-            root = ET.parse(pom_path).getroot()
-        except ET.ParseError:
-            return
+class ModuleOwners:
+    def __init__(self, ws: Workspace) -> None:
+        self.ws = ws
+        self.owner_of_folder: dict[Path, str | None] = {}
 
-        rel = ws.rel_path(repo_name, pom_path)
-        ev = Evidence(repo=repo_name, file_path=rel)
-        prov = Provenance(
-            method=ExtractionMethod.DETERMINISTIC, extractor=self.name, evidence=[ev]
+    def owner(self, repo: str, file_path: Path) -> str | None:
+        return self.folder_owner(self.ws.repo_path(repo), file_path.parent)
+
+    def folder_owner(self, repo_root: Path, folder: Path) -> str | None:
+        if folder not in self.owner_of_folder:
+            pom = folder / "pom.xml"
+            if pom.is_file():
+                coordinates = module_coordinates(ET.parse(pom).getroot())
+                owner = f"mod:{coordinates[0]}:{coordinates[1]}" if coordinates else None
+            elif folder == repo_root:
+                owner = None
+            else:
+                owner = self.folder_owner(repo_root, folder.parent)
+            self.owner_of_folder[folder] = owner
+        return self.owner_of_folder[folder]
+
+
+def extract_maven(ws: Workspace) -> GraphDelta:
+    builder = DeltaBuilder("maven_pom_extractor")
+    for repo, spec in ws.repos.items():
+        repo_id = builder.node(
+            f"repo:{repo}",
+            NodeType.REPOSITORY,
+            "git_repo",
+            Plane.DESIGN,
+            repo,
+            Evidence(repo=repo, file_path="."),
+            {"url": spec.url, "commit": spec.commit},
         )
-
-        mod_id = f"mod:{group_id}:{artifact_id}"
-        nodes.append(
-            Node(
-                id=mod_id,
-                type=NodeType.CODE_MODULE,
-                kind="maven_module",
-                plane=Plane.DESIGN,
-                name=artifact_id,
-                properties={
-                    "group_id": group_id,
-                    "artifact_id": artifact_id,
-                    "packaging": packaging,
-                    "repo": repo_name,
-                },
-                provenance=prov,
-            )
-        )
-        edges.append(
-            Edge(
-                id=f"{repo_id}--{EdgeType.CONTAINS.value}-->{mod_id}",
-                source=repo_id,
-                target=mod_id,
-                type=EdgeType.CONTAINS,
-                plane=Plane.DESIGN,
-                provenance=prov,
-            )
-        )
-
-        if packaging == "war":
-            art_id = f"art:war:{group_id}:{artifact_id}"
-            nodes.append(
-                Node(
-                    id=art_id,
-                    type=NodeType.ARTIFACT,
-                    kind="war",
-                    plane=Plane.BUILD,
-                    name=f"{artifact_id}.war",
-                    properties={"group_id": group_id, "artifact_id": artifact_id},
-                    provenance=prov,
-                )
-            )
-            edges.append(
-                Edge(
-                    id=f"{mod_id}--{EdgeType.BUILDS.value}-->{art_id}",
-                    source=mod_id,
-                    target=art_id,
-                    type=EdgeType.BUILDS,
-                    plane=Plane.CROSS_PLANE,
-                    provenance=prov,
-                )
-            )
-
-        for dep in xml_children(root, "dependencies/dependency"):
-            dep_gid = xml_tag(dep, "groupId")
-            dep_aid = xml_tag(dep, "artifactId")
-            scope = xml_tag(dep, "scope") or "compile"
-            if not dep_gid or not dep_aid or scope == "test":
+        for pom_path in ws.find_files(repo, "pom.xml"):
+            pom = ET.parse(pom_path).getroot()
+            coordinates = module_coordinates(pom)
+            if coordinates is None:
                 continue
-            if dep_gid == "${project.groupId}":
-                dep_gid = group_id
-            target_id = f"mod:{dep_gid}:{dep_aid}"
-            if target_id == mod_id:
-                continue
-            edges.append(
-                Edge(
-                    id=f"{mod_id}--{EdgeType.DEPENDS_ON.value}-->{target_id}",
-                    source=mod_id,
-                    target=target_id,
-                    type=EdgeType.DEPENDS_ON,
-                    plane=Plane.DESIGN,
-                    properties={"scope": scope},
-                    provenance=prov,
-                )
+            group_id, artifact_id = coordinates
+            packaging = xml_text(pom, "packaging") or "jar"
+            evidence = Evidence(repo=repo, file_path=ws.rel_path(repo, pom_path))
+            module_id = builder.node(
+                f"mod:{group_id}:{artifact_id}",
+                NodeType.CODE_MODULE,
+                "maven_module",
+                Plane.DESIGN,
+                artifact_id,
+                evidence,
+                {"group_id": group_id, "artifact_id": artifact_id, "packaging": packaging, "repo": repo},
             )
+            builder.edge(repo_id, EdgeType.CONTAINS, module_id, Plane.DESIGN, [evidence])
+            if packaging == "war":
+                war_id = builder.node(
+                    f"art:war:{group_id}:{artifact_id}",
+                    NodeType.ARTIFACT,
+                    "war",
+                    Plane.BUILD,
+                    f"{artifact_id}.war",
+                    evidence,
+                    {"group_id": group_id, "artifact_id": artifact_id},
+                )
+                builder.edge(module_id, EdgeType.BUILDS, war_id, Plane.CROSS_PLANE, [evidence])
+            for dependency in xml_children(pom, "dependencies/dependency"):
+                dependency_group = xml_text(dependency, "groupId")
+                if dependency_group == "${project.groupId}":
+                    dependency_group = group_id
+                target_id = f"mod:{dependency_group}:{xml_text(dependency, 'artifactId')}"
+                scope = xml_text(dependency, "scope") or "compile"
+                if scope != "test" and target_id != module_id:
+                    builder.edge(module_id, EdgeType.DEPENDS_ON, target_id, Plane.DESIGN, [evidence], {"scope": scope})
+    return builder.delta

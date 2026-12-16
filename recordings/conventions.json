@@ -1,0 +1,142 @@
+{
+ "request_sha256": "6f0d0ab385c94f499b9e8d85f172b86eb803f9df77d09ff1ccc79c1b456b80f1",
+ "cost_usd": 0.6529428,
+ "usage": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 55878,
+  "cache_read_input_tokens": 382574,
+  "output_tokens": 6465
+ },
+ "output": {
+  "event_buses": [
+   {
+    "name": "internal",
+    "subscribe_annotation": "org.killbill.commons.eventbus.Subscribe",
+    "publish_methods": [
+     "post",
+     "postFromTransaction"
+    ],
+    "event_root_types": [
+     "BusInternalEvent"
+    ],
+    "subscribers_receive_subtypes": true,
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "api/src/main/java/org/killbill/billing/events/BusInternalEvent.java",
+      "line_start": 23,
+      "line_end": 23
+     },
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
+      "line_start": 106,
+      "line_end": 115
+     },
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+      "line_start": 147,
+      "line_end": 147
+     }
+    ]
+   },
+   {
+    "name": "external",
+    "subscribe_annotation": "org.killbill.commons.eventbus.Subscribe",
+    "publish_methods": [
+     "post",
+     "postFromTransaction"
+    ],
+    "event_root_types": [
+     "ExtBusEvent"
+    ],
+    "subscribers_receive_subtypes": true,
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/DefaultBusExternalEvent.java",
+      "line_start": 32,
+      "line_end": 32
+     },
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
+      "line_start": 97,
+      "line_end": 115
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi/src/main/java/org/killbill/billing/osgi/OSGIListener.java",
+      "line_start": 78,
+      "line_end": 80
+     }
+    ]
+   }
+  ],
+  "env_mappings": [
+   {
+    "file_glob": "**/setenv2.sh",
+    "line_pattern": "^\\s*export\\s+KB_(?P<key>\\w+)=\\$\\{?(?P<env>[A-Za-z_][A-Za-z0-9_]*)",
+    "key_transform": "underscore_to_dot",
+    "key_prefix": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/setenv2.sh",
+      "line_start": 15,
+      "line_end": 15
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+      "line_start": 437,
+      "line_end": 440
+     }
+    ]
+   },
+   {
+    "file_glob": "**/Dockerfile*",
+    "line_pattern": "^ENV\\s+(?P<env>KB_(?P<key>\\w+))=",
+    "key_transform": "underscore_to_dot",
+    "key_prefix": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/Dockerfile.template",
+      "line_start": 13,
+      "line_end": 13
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+      "line_start": 63,
+      "line_end": 63
+     }
+    ]
+   }
+  ],
+  "table_templates": [
+   {
+    "file_glob": "**/src/**/*.sql.stg",
+    "table_pattern": "^tableName\\(\\)\\s*::=\\s*\"(?P<table>\\w+)\"",
+    "history_table_pattern": "^historyTableName\\(\\)\\s*::=\\s*\"(?P<table>\\w+)\"",
+    "full_access_pattern": "^import\\s+\"org/killbill/billing/util/entity/dao/EntitySqlDao\\.sql\\.stg\"",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/resources/org/killbill/billing/account/dao/AccountSqlDao.sql.stg",
+      "line_start": 1,
+      "line_end": 5
+     },
+     {
+      "repo": "killbill",
+      "file_path": "util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg",
+      "line_start": 3,
+      "line_end": 10
+     }
+    ]
+   }
+  ]
+ }
+}

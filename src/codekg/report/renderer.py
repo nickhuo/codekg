@@ -7,8 +7,7 @@ from jinja2 import Environment, FileSystemLoader
 from codekg.models.schema import KnowledgeGraph
 
 
-def render_html_report(kg: KnowledgeGraph, out_path: Path) -> Path:
-    """Render a self-contained interactive HTML report using Cytoscape.js."""
+def render_html_report(kg: KnowledgeGraph, out_path: Path) -> None:
     template_dir = Path(__file__).parent
     env = Environment(loader=FileSystemLoader(str(template_dir)), autoescape=True)
     template = env.get_template("template.html")
@@ -61,6 +60,4 @@ def render_html_report(kg: KnowledgeGraph, out_path: Path) -> Path:
         run_metrics=kg.run_metrics,
         elements_json=json.dumps(cy_elements),
     )
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html, encoding="utf-8")
-    return out_path

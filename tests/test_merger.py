@@ -1,89 +1,59 @@
 from codekg.graph.merger import merge_deltas
-from codekg.models.delta import GraphDelta, NodePatch
+from codekg.models.delta import DeltaBuilder, GraphDelta, NodePatch
 from codekg.models.schema import (
-    Edge,
     EdgeType,
     Evidence,
     ExtractionMethod,
-    Node,
     NodeType,
     Plane,
-    Provenance,
 )
 
-
-def make_node(nid: str, method: ExtractionMethod, summary: str | None = None) -> Node:
-    return Node(
-        id=nid,
-        type=NodeType.CODE_MODULE,
-        kind="maven_module",
-        plane=Plane.DESIGN,
-        name=nid.split(":")[-1],
-        summary=summary,
-        provenance=Provenance(
-            method=method,
-            extractor="test_" + method.value,
-            evidence=[Evidence(repo="killbill", file_path=f"{nid}/pom.xml")],
-        ),
-    )
+CITED = Evidence(repo="killbill", file_path="pom.xml")
 
 
-def test_deterministic_priority_and_hybrid_upgrade():
-    d1 = GraphDelta(
-        extractor="maven",
-        nodes=[make_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
-    )
-    d2 = GraphDelta(
-        extractor="llm",
-        nodes=[make_node("mod:kb:invoice", ExtractionMethod.LLM_INFERRED, summary="Handles billing")],
-    )
-    kg = merge_deltas(repos={"killbill": "abc"}, deltas=[d1, d2])
-    assert len(kg.nodes) == 1
-    n = kg.nodes[0]
-    assert n.summary == "Handles billing"
-    assert n.provenance.method == ExtractionMethod.HYBRID
-    assert n.provenance.extractor == "test_deterministic"
+def delta_with(nodes: dict[str, NodeType], extractor: str = "rules", method: ExtractionMethod = ExtractionMethod.DETERMINISTIC) -> DeltaBuilder:
+    builder = DeltaBuilder(extractor, method)
+    for node_id, node_type in nodes.items():
+        builder.node(node_id, node_type, "test", Plane.DESIGN, node_id, CITED)
+    return builder
 
 
-def test_dangling_edges_are_pruned():
-    d1 = GraphDelta(
-        extractor="maven",
-        nodes=[make_node("mod:kb:invoice", ExtractionMethod.DETERMINISTIC)],
-        edges=[
-            Edge(
-                id="mod:kb:invoice--DEPENDS_ON-->mod:com.google:guava",
-                source="mod:kb:invoice",
-                target="mod:com.google:guava",
-                type=EdgeType.DEPENDS_ON,
-                plane=Plane.DESIGN,
-                provenance=Provenance(
-                    method=ExtractionMethod.DETERMINISTIC,
-                    extractor="maven",
-                    evidence=[Evidence(repo="killbill", file_path="invoice/pom.xml")],
-                ),
-            )
-        ],
-    )
-    kg = merge_deltas(repos={"killbill": "abc"}, deltas=[d1])
-    assert len(kg.edges) == 0
+def test_rules_win_over_the_agent_but_keep_its_summary() -> None:
+    rules = delta_with({"mod:invoice": NodeType.CODE_MODULE}).delta
+    agent = delta_with({"mod:invoice": NodeType.CODE_MODULE}, "agent", ExtractionMethod.LLM_INFERRED).delta
+    agent.nodes[0].summary = "Handles billing"
+    [node] = merge_deltas(repos={}, deltas=[rules, agent]).nodes
+    assert node.summary == "Handles billing"
+    assert node.provenance.method == ExtractionMethod.HYBRID
+    assert node.provenance.extractor == "rules"
+
+
+def test_edges_to_unknown_nodes_are_dropped_and_counted() -> None:
+    builder = delta_with({"mod:invoice": NodeType.CODE_MODULE})
+    builder.edge("mod:invoice", EdgeType.DEPENDS_ON, "mod:guava", Plane.DESIGN, [CITED])
+    kg = merge_deltas(repos={}, deltas=[builder.delta])
+    assert kg.edges == []
     assert kg.run_metrics["dropped_dangling_edges"] == 1
 
 
-def test_node_patch_supplements_summary():
-    d1 = GraphDelta(
-        extractor="maven",
-        nodes=[make_node("mod:kb:payment", ExtractionMethod.DETERMINISTIC)],
+def test_patch_adds_a_summary() -> None:
+    patch = NodePatch(target_id="mod:payment", summary="Processes payments.", evidence=[CITED])
+    rules = delta_with({"mod:payment": NodeType.CODE_MODULE}).delta
+    [node] = merge_deltas(repos={}, deltas=[rules, GraphDelta(extractor="agent", node_patches=[patch])]).nodes
+    assert node.summary == "Processes payments."
+    assert node.provenance.method == ExtractionMethod.HYBRID
+
+
+def test_edges_that_break_the_rules_are_rejected() -> None:
+    builder = delta_with(
+        {"mod:a": NodeType.CODE_MODULE, "ds:t": NodeType.DATA_STORE, "cfg:p": NodeType.CONFIG_ITEM}
     )
-    d2 = GraphDelta(
-        extractor="llm_subsystems",
-        node_patches=[
-            NodePatch(
-                target_id="mod:kb:payment",
-                summary="Processes payments via OSGi plugins.",
-                evidence=[Evidence(repo="killbill", file_path="payment/README.md")],
-            )
-        ],
-    )
-    kg = merge_deltas(repos={"killbill": "abc"}, deltas=[d1, d2])
-    assert kg.nodes[0].summary == "Processes payments via OSGi plugins."
-    assert kg.nodes[0].provenance.method == ExtractionMethod.HYBRID
+    builder.edge("mod:a", EdgeType.ACCESSES, "ds:t", Plane.DESIGN, [CITED], {"mode": "write"})
+    builder.edge("mod:a", EdgeType.ACCESSES, "cfg:p", Plane.DESIGN, [CITED])
+    builder.edge("ds:t", EdgeType.PROVIDES, "mod:a", Plane.DESIGN, [CITED])
+    builder.edge("mod:a", EdgeType.RELATES_TO, "cfg:p", Plane.DESIGN, [CITED])
+    builder.edge("cfg:p", EdgeType.RELATES_TO, "ds:t", Plane.DESIGN, [CITED])
+    builder.delta.edges[-1].description = "DDL file name is derived from the property"
+    kg = merge_deltas(repos={}, deltas=[builder.delta])
+    assert sorted(e.id for e in kg.edges) == ["cfg:p--RELATES_TO-->ds:t", "mod:a--ACCESSES-->ds:t"]
+    assert len(kg.run_metrics["rejected_edges"]) == 3
