@@ -35,12 +35,14 @@ The reward is the F1 of the files named. `other_repo_recall` covers only files o
 agent can reach only `api.anthropic.com`, has no shell or web tools, and the answer file is uploaded after it finishes.
 Check the scorer for free with `harbor run -p output/harbor/tasks/graph -a oracle` (must score 1) and `-a nop` (0).
 
-## Result, 2026-12-16, one attempt per task and arm
+## Result, 2026-12-16
+
+One attempt per task and arm. A second run gave the same scores.
 
 | Arm | F1 | Files found | Other-repository file found | Cost |
 |---|---|---|---|---|
-| source | 0.94 | 17/18 | 4/5 | $0.17 |
-| source + graph notes | 0.98 | 18/18 | 5/5 | $0.26 |
+| source | 0.94 | 17/18 | 4/5 | $0.09 |
+| source + graph notes | 0.98 | 18/18 | 5/5 | $0.25 |
 
 The whole difference is one file in one task, so this does not show that the graph helps. In all five tasks the
 other-repository file is the same script, `setenv2.sh`.
