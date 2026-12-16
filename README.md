@@ -17,7 +17,7 @@ uv run codekg run
 sha256, which must be:
 
 ```
-4932221f006d995956781e13d2390145fc536688ef07d90701258c0c367b9393
+5944bf8fa9fd4bd1aa96e6e46dc7b64a6c49dab213e156a7a1a04ade99a8f227
 ```
 
 | Input | Pinned by |
@@ -53,6 +53,7 @@ Lists the modules, settings, tables, interfaces and deployments an edit to one f
 - The agent has read-only tools and runs three tasks. `conventions` describes the project's own patterns, such as its
   event bus and how environment variables map to settings, and code applies that description to every file.
   `subsystems` summarizes and groups modules. `cross_plane` links code to images and services.
+- Convention globs skip directories named `test`, `tests` or `spec`.
 - `graph/merger.py` combines both. Rules win over the agent, and edges that break
   [the edge rules](docs/edge-types.md) are rejected and listed in `run_metrics`.
 

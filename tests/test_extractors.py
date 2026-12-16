@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from codekg.conventions.apply import apply_conventions
 from codekg.conventions.spec import (
     EnvMapping,
@@ -206,6 +208,37 @@ def test_table_definition_templates_and_scripts(tmp_path: Path) -> None:
     assert edge(kg, "mod:org.kill-bill.billing:killbill-util--ACCESSES-->ds:sql:blocking_states").properties == {"mode": "write"}
     assert next(n for n in kg.nodes if n.id == "ds:sql:blocking_states").properties["history_table"] == "blocking_state_history"
     assert not any(n.id == "ds:sql:spec_only" for n in kg.nodes)
+
+
+@pytest.mark.parametrize("test_directory", ["src/test/resources", "tests", "spec"])
+def test_table_templates_skip_test_directories(tmp_path: Path, test_directory: str) -> None:
+    kg = build_graph(
+        tmp_path,
+        {
+            "app/pom.xml": POM.format(name="app"),
+            "app/src/main/resources/ddl.sql": "CREATE TABLE accounts (id int);\nCREATE TABLE account_history (id int);\n",
+            "app/src/main/resources/Account.sql.stg": 'tableName() ::= "accounts"\nhistoryTableName() ::= "account_history"\n',
+            f"app/{test_directory}/Example.sql.stg": 'tableName() ::= "test_only"\nhistoryTableName() ::= "test_only_history"\n',
+        },
+        ProjectConventions(
+            table_templates=[
+                TableTemplate(
+                    file_glob="**/*.sql.stg",
+                    table_pattern=r'^tableName\(\)\s*::=\s*"(?P<table>\w+)"',
+                    history_table_pattern=r'^historyTableName\(\)\s*::=\s*"(?P<table>\w+)"',
+                    evidence=[Evidence(repo="app", file_path="src/main/resources/Account.sql.stg")],
+                )
+            ]
+        ),
+    )
+    assert edge(kg, "mod:org.kill-bill.billing:app--ACCESSES-->ds:sql:accounts").properties == {"mode": "read"}
+    assert not any(n.id == "ds:sql:test_only" for n in kg.nodes)
+    assert all(
+        e.file_path != f"{test_directory}/Example.sql.stg"
+        for item in [*kg.nodes, *kg.edges]
+        for e in item.provenance.evidence
+    )
+    assert kg.run_metrics["conventions"] == [{"kind": "table_template", "matches": 1, "error": None}]
 
 
 def test_rules_alone_find_no_project_events_and_bad_conventions_are_reported(tmp_path: Path) -> None:

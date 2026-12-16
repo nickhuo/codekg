@@ -140,7 +140,12 @@ def compile_pattern(pattern: str, groups: set[str]) -> re.Pattern[str]:
 
 
 def matching_files(ws: Workspace, file_glob: str) -> list[tuple[str, Path]]:
-    files = [(repo, path) for repo in ws.repos for path in sorted(ws.repo_path(repo).glob(file_glob)) if path.is_file()]
+    files = [
+        (repo, path)
+        for repo in ws.repos
+        for path in sorted(ws.repo_path(repo).glob(file_glob))
+        if path.is_file() and not {"test", "tests", "spec"}.intersection(path.relative_to(ws.repo_path(repo)).parts[:-1])
+    ]
     if not files:
         raise UnusableConvention("file_glob matches no file")
     return files
