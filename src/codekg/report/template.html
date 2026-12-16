@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codebase Knowledge Graph Report</title>
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
+    header { padding: 12px 20px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 18px; color: #f8fafc; }
+    .stats { display: flex; gap: 12px; font-size: 13px; color: #cbd5e1; }
+    .badge { background: #334155; padding: 4px 10px; border-radius: 999px; }
+    .controls { padding: 10px 20px; background: #162032; border-bottom: 1px solid #334155; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .controls input, .controls select, .controls button { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+    .controls button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
+    .controls button:hover { background: #1d4ed8; }
+    main { flex: 1; display: flex; min-height: 0; }
+    #cy { flex: 1; height: 100%; }
+    #inspector { width: 340px; background: #1e293b; border-left: 1px solid #334155; padding: 16px; overflow-y: auto; font-size: 13px; }
+    #inspector h2 { margin: 0 0 8px 0; font-size: 15px; color: #f8fafc; word-break: break-all; }
+    .kv { margin-bottom: 8px; }
+    .kv strong { color: #94a3b8; display: block; font-size: 11px; text-transform: uppercase; }
+    pre { background: #0f172a; padding: 8px; border-radius: 6px; overflow-x: auto; font-size: 11px; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Codebase Knowledge Graph (v{{ schema_version }})</h1>
+    <div class="stats">
+      <span class="badge">Nodes: {{ node_count }}</span>
+      <span class="badge">Edges: {{ edge_count }}</span>
+      {% for p, c in plane_counts.items() %}
+      <span class="badge">{{ p }}: {{ c }}</span>
+      {% endfor %}
+      {% if run_metrics.get('llm_cost_usd') is not none %}
+      <span class="badge">LLM Cost: ${{ run_metrics.get('llm_cost_usd') }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Search node ID or name..." />
+    <select id="planeFilter">
+      <option value="all">All Planes</option>
+      <option value="design">design</option>
+      <option value="build">build</option>
+      <option value="deploy">deploy</option>
+    </select>
+    <button id="relayout">Re-layout</button>
+    <button id="fit">Fit View</button>
+  </div>
+
+  <main>
+    <div id="cy"></div>
+    <aside id="inspector">
+      <h2>Inspector</h2>
+      <p style="color:#94a3b8;">Click any node or edge to inspect its provenance, summary, and properties.</p>
+      <div class="kv">
+        <strong>Pinned Repos</strong>
+        <pre>{{ repos | tojson(indent=2) }}</pre>
+      </div>
+      <div class="kv">
+        <strong>Run Metrics</strong>
+        <pre>{{ run_metrics | tojson(indent=2) }}</pre>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const elements = {{ elements_json | safe }};
+    const planeColors = {
+      design: '#3b82f6',
+      build: '#f59e0b',
+      deploy: '#10b981',
+      cross_plane: '#a855f7'
+    };
+
+    const cy = cytoscape({
+      container: document.getElementById('cy'),
+      elements,
+      style: [
+        {
+          selector: 'node',
+          style: {
+            'label': 'data(label)',
+            'color': '#f8fafc',
+            'font-size': '10px',
+            'text-valign': 'bottom',
+            'text-margin-y': '4px',
+            'background-color': ele => planeColors[ele.data('plane')] || '#64748b',
+            'width': 24,
+            'height': 24
+          }
+        },
+        {
+          selector: 'edge',
+          style: {
+            'width': 1.5,
+            'line-color': ele => planeColors[ele.data('plane')] || '#475569',
+            'target-arrow-color': ele => planeColors[ele.data('plane')] || '#475569',
+            'target-arrow-shape': 'triangle',
+            'curve-style': 'bezier',
+            'label': 'data(label)',
+            'font-size': '8px',
+            'color': '#94a3b8',
+            'text-rotation': 'autorotate'
+          }
+        },
+        {
+          selector: '.dimmed',
+          style: { 'opacity': 0.12 }
+        }
+      ],
+      layout: { name: 'cose', animate: false }
+    });
+
+    const inspector = document.getElementById('inspector');
+    cy.on('tap', 'node', evt => {
+      const d = evt.target.data();
+      inspector.innerHTML = `
+        <h2>${d.label}</h2>
+        <div class="kv"><strong>ID</strong>${d.id}</div>
+        <div class="kv"><strong>Plane / Type / Kind</strong>${d.plane} / ${d.type} / ${d.kind || '-'}</div>
+        <div class="kv"><strong>Provenance</strong>${d.method} (${d.extractor})</div>
+        <div class="kv"><strong>Summary</strong>${d.summary || '<em>None</em>'}</div>
+        <div class="kv"><strong>Evidence</strong><pre>${JSON.stringify(d.evidence, null, 2)}</pre></div>
+        <div class="kv"><strong>Properties</strong><pre>${JSON.stringify(d.properties, null, 2)}</pre></div>
+      `;
+    });
+
+    cy.on('tap', 'edge', evt => {
+      const d = evt.target.data();
+      inspector.innerHTML = `
+        <h2>${d.label}</h2>
+        <div class="kv"><strong>Edge ID</strong>${d.id}</div>
+        <div class="kv"><strong>Plane / Method</strong>${d.plane} / ${d.method}</div>
+        <div class="kv"><strong>Description</strong>${d.description || '<em>None</em>'}</div>
+      `;
+    });
+
+    function applyFilters() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      const plane = document.getElementById('planeFilter').value;
+      cy.elements().removeClass('dimmed');
+      cy.nodes().forEach(n => {
+        const matchPlane = plane === 'all' || n.data('plane') === plane;
+        const matchQuery = !q || n.data('id').toLowerCase().includes(q) || n.data('label').toLowerCase().includes(q);
+        if (!matchPlane || !matchQuery) n.addClass('dimmed');
+      });
+      cy.edges().forEach(e => {
+        if (e.source().hasClass('dimmed') || e.target().hasClass('dimmed')) {
+          e.addClass('dimmed');
+        }
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', applyFilters);
+    document.getElementById('planeFilter').addEventListener('change', applyFilters);
+    document.getElementById('relayout').addEventListener('click', () => cy.layout({ name: 'cose', animate: false }).run());
+    document.getElementById('fit').addEventListener('click', () => cy.fit());
+  </script>
+</body>
+</html>

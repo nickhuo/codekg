@@ -1,0 +1,13 @@
+workspace_dir: ".workspace"
+output_dir: "output"
+
+repos:
+  - name: "killbill"
+    url: "https://github.com/killbill/killbill.git"
+    commit: "8881b6617a7ef2d0bd5e1dd354d37405eb1362d6"
+  - name: "killbill-platform"
+    url: "https://github.com/killbill/killbill-platform.git"
+    commit: "b93e34b901b97b0c28ec8f5ecb72228d5c17bd2d"
+  - name: "killbill-cloud"
+    url: "https://github.com/killbill/killbill-cloud.git"
+    commit: "e0e3a4190134aac91cb88284228c86d9ba8fa28b"
