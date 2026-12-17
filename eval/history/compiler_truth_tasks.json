@@ -1,0 +1,19 @@
+[
+ {
+  "id": "killbill_1894",
+  "seed_file": "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java",
+  "required_files": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ]
+ },
+ {
+  "id": "killbill_1973",
+  "seed_file": "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+  "required_files": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java"
+  ]
+ }
+]

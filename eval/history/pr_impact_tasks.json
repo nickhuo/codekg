@@ -1,0 +1,2348 @@
+[
+ {
+  "id": "killbill_2333",
+  "category": "config",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/2333",
+  "issue_title": "#0000 - Add AWS Cognito realm (and fix Bearer authentication on /1.0/kb)",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/2333"
+  ],
+  "snapshot": {
+   "killbill": "dbbd78b3309151e5981724cb819804c04392094d",
+   "killbill-cloud": "cb864155c1eb330461e0fb322efc0e69f26af4b0",
+   "killbill-platform": "b93e34b901b97b0c28ec8f5ecb72228d5c17bd2d"
+  },
+  "required_modules": [
+   "killbill:killbill-profiles-killbill"
+  ],
+  "required_files": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 25
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/test/java/org/apache/shiro/guice/web/TestShiroWebModuleWith435.java",
+    "status": "added",
+    "role": "test",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 50
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "spotbugs-exclude.xml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill:killbill",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 47
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 14
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 26
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillCognitoRealm.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 427
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 11
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/security/api/TestDefaultSecurityApi.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 23
+   },
+   {
+    "pull_request": "killbill/killbill#2333",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/security/shiro/realm/TestKillBillCognitoRealm.java",
+    "status": "added",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 508
+   }
+  ],
+  "seed_file": "killbill/util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java",
+  "seed_module": "killbill:killbill-util",
+  "seed_diff": "diff --git a/util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java b/util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java\nindex 08554efb0..3e35a91a4 100644\n--- a/util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java\n+++ b/util/src/main/java/org/killbill/billing/util/config/definition/SecurityConfig.java\n@@ -179,4 +179,51 @@ public interface SecurityConfig extends KillbillConfig {\n     @Default(\"60s\")\n     @Description(\"Auth0 JWT allowed clock skew\")\n     public TimeSpan getShiroAuth0AllowedClockSkew();\n+\n+    // Cognito realm\n+\n+    @Config(\"org.killbill.security.cognito.issuer\")\n+    @DefaultNull\n+    @Description(\"Cognito user pool issuer, e.g. https://cognito-idp.<region>.amazonaws.com/<poolId>; the signing keys are read from <issuer>/.well-known/jwks.json\")\n+    public String getShiroCognitoIssuer();\n+\n+    @Config(\"org.killbill.security.cognito.audiences\")\n+    @DefaultNull\n+    @Description(\"Comma-separated list of accepted Cognito app client ids (ID token aud claim)\")\n+    public String getShiroCognitoAudiences();\n+\n+    @Config(\"org.killbill.security.cognito.principalClaim\")\n+    @Default(\"email\")\n+    @Description(\"ID token claim used as the principal name (always prefixed with cognito:)\")\n+    public String getShiroCognitoPrincipalClaim();\n+\n+    @Config(\"org.killbill.security.cognito.roleClaim\")\n+    @Default(\"custom:role\")\n+    @Description(\"ID token claim holding the user role (e.g. a custom user attribute); the role permissions are read from roles_permissions\")\n+    public String getShiroCognitoRoleClaim();\n+\n+    @Config(\"org.killbill.security.cognito.connectTimeout\")\n+    @Default(\"5s\")\n+    @Description(\"Cognito JWKS client connect timeout\")\n+    public TimeSpan getShiroCognitoConnectTimeout();\n+\n+    @Config(\"org.killbill.security.cognito.readTimeout\")\n+    @Default(\"10s\")\n+    @Description(\"Cognito JWKS client read timeout\")\n+    public TimeSpan getShiroCognitoReadTimeout();\n+\n+    @Config(\"org.killbill.security.cognito.jwksMinRefreshInterval\")\n+    @Default(\"60s\")\n+    @Description(\"Minimum delay between two JWKS download attempts (unknown key id, expired cache or failed download)\")\n+    public TimeSpan getShiroCognitoJwksMinRefreshInterval();\n+\n+    @Config(\"org.killbill.security.cognito.jwksMaxAge\")\n+    @Default(\"1h\")\n+    @Description(\"Maximum age of the cached JWKS: older keys are downloaded again, so a key removed from the user pool stops being trusted\")\n+    public TimeSpan getShiroCognitoJwksMaxAge();\n+\n+    @Config(\"org.killbill.security.cognito.allowedClockSkew\")\n+    @Default(\"60s\")\n+    @Description(\"Cognito JWT allowed clock skew\")\n+    public TimeSpan getShiroCognitoAllowedClockSkew();\n }"
+ },
+ {
+  "id": "killbill_2158",
+  "category": "data_access",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/2158",
+  "issue_title": "Fix pagination apis",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/2158"
+  ],
+  "snapshot": {
+   "killbill": "da853dca3334df82dd9795914116514cc9656668",
+   "killbill-cloud": "9201a0594f294ff59910c38e23a7cbee4081ef3d",
+   "killbill-platform": "77bd5185f281583fdb2eede6542a0dc28c87cd04"
+  },
+  "required_modules": [
+   "killbill:killbill-account",
+   "killbill:killbill-invoice",
+   "killbill:killbill-payment",
+   "killbill:killbill-subscription"
+  ],
+  "required_files": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "account/src/main/resources/org/killbill/billing/account/ddl.sql",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-account",
+    "exists_at_pin": true,
+    "changed_lines": 3
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "account/src/main/resources/org/killbill/billing/account/migration/V20250917094123__accounts_index.sql",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-account",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "account/src/test/java/org/killbill/billing/account/api/user/TestDefaultAccountUserApi.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-account",
+    "exists_at_pin": true,
+    "changed_lines": 25
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "invoice/src/main/resources/org/killbill/billing/invoice/migration/V20250917094123__invoice_index.sql",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": false,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/api/user/TestDefaultInvoiceUserApi.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 27
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-payment",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "payment/src/main/resources/org/killbill/billing/payment/migration/V20250917094123__payments_payment_methods_index.sql",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-payment",
+    "exists_at_pin": false,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "subscription/src/main/resources/org/killbill/billing/subscription/migration/V20250917094123__bundles_index.sql",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": false,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/main/resources/migration/V20250917094123__tags_custom_fields_index.sql",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": false,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/main/resources/org/killbill/billing/util/ddl.sql",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2158",
+    "repo": "killbill",
+    "path": "util/src/test/resources/org/killbill/billing/util/ddl_test.sql",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   }
+  ],
+  "seed_file": "killbill/util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg",
+  "seed_module": "killbill:killbill-util",
+  "seed_diff": "diff --git a/util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg b/util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg\nindex d5bc4d707..9842025f6 100644\n--- a/util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg\n+++ b/util/src/main/resources/org/killbill/billing/util/entity/dao/EntitySqlDao.sql.stg\n@@ -134,6 +134,8 @@ allHistoryTableValues() ::= <<\n CHECK_TENANT(prefix) ::= \"<prefix>tenant_record_id = :tenantRecordId\"\n AND_CHECK_TENANT(prefix) ::= \"and <CHECK_TENANT(prefix)>\"\n \n+indexHint() ::= <</*! FORCE INDEX (idx_<tableName()>_tenant_record) */>>\n+\n getAll() ::= <<\n select\n <allTableFields(\"t.\")>\n@@ -162,7 +164,8 @@ order by t.<orderBy> <ordering>\n \n getRecordIdAtOffset(offset) ::= <<\n select <recordIdField(\"\")>\n-from <tableName()>\n+from <tableName()> <indexHint()>\n+where <CHECK_TENANT(\"\")>\n order by <recordIdField(\"\")> ASC\n limit 1 offset :offset\n ;\n@@ -170,8 +173,9 @@ limit 1 offset :offset\n \n getRecordIdAtOffsetWithAccountRecordId(offset) ::= <<\n select <recordIdField(\"\")>\n-from <tableName()>\n+from <tableName()> <indexHint()>\n where <accountRecordIdField(\"\")> = :accountRecordId\n+<AND_CHECK_TENANT(\"\")>\n order by <recordIdField(\"\")> ASC\n limit 1 offset :offset\n ;"
+ },
+ {
+  "id": "killbill_2055",
+  "category": "cross_module",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/2055",
+  "issue_title": "invoice: allow custom invoice sequences",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/2055"
+  ],
+  "snapshot": {
+   "killbill": "cca17277b83be433cf94bc575f8e45f44b26decf",
+   "killbill-cloud": "62641ec3eea00c6b73f13471cd9a94acce386b0c",
+   "killbill-platform": "1c50f56d7851c5619a10b09fd18aff1d2f13d170"
+  },
+  "required_modules": [
+   "killbill:killbill-account",
+   "killbill:killbill-payment",
+   "killbill:killbill-subscription",
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "build_only_modules": [
+   "killbill:killbill-internal-api"
+  ],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": ".github/workflows/ci.yml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill:killbill",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-account",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "api/pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill:killbill-internal-api",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "api/src/main/java/org/killbill/billing/customfield/CustomFieldInternalApi.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-internal-api",
+    "exists_at_pin": true,
+    "changed_lines": 39
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestIntegrationBase.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestIntegrationWithAutoInvoiceDraft.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestWithInvoicePlugin.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 127
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 19
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 14
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 39
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 206
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 86
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/dao/TestInvoiceDao.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 20
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/dao/TestInvoiceDaoHelper.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 39
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/optimizer/TestInvoiceOptimizerExp.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-payment",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 3
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/customfield/DefaultCustomFieldInternalApi.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 85
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/customfield/IntegerCustomField.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 115
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 19
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 11
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 16
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 13
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/DBTestingHelper.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 5
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/UtilTestSuiteWithEmbeddedDB.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 3
+   },
+   {
+    "pull_request": "killbill/killbill#2055",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/customfield/TestDefaultCustomFieldInternalApi.java",
+    "status": "added",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 58
+   }
+  ],
+  "seed_file": "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java",
+  "seed_module": "killbill:killbill-invoice",
+  "seed_diff": "diff --git a/invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java b/invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java\nindex 36431ee2d..244b60461 100644\n--- a/invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java\n+++ b/invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java\n@@ -51,6 +51,7 @@ import org.killbill.billing.account.api.Account;\n import org.killbill.billing.callcontext.InternalCallContext;\n import org.killbill.billing.callcontext.InternalTenantContext;\n import org.killbill.billing.catalog.api.Currency;\n+import org.killbill.billing.customfield.CustomFieldInternalApi;\n import org.killbill.billing.entity.EntityPersistenceException;\n import org.killbill.billing.invoice.InvoiceDispatcher.FutureAccountNotifications;\n import org.killbill.billing.invoice.InvoicePluginDispatcher;\n@@ -82,12 +83,16 @@ import org.killbill.billing.util.cache.CacheController;\n import org.killbill.billing.util.cache.CacheControllerDispatcher;\n import org.killbill.billing.util.callcontext.InternalCallContextFactory;\n import org.killbill.billing.util.config.definition.InvoiceConfig;\n+import org.killbill.billing.util.customfield.CustomField;\n+import org.killbill.billing.util.customfield.IntegerCustomField;\n import org.killbill.billing.util.dao.NonEntityDao;\n import org.killbill.billing.util.dao.TableName;\n import org.killbill.billing.util.entity.Pagination;\n import org.killbill.billing.util.entity.dao.DefaultPaginationSqlDaoHelper;\n+import org.killbill.billing.util.entity.dao.DefaultPaginationSqlDaoHelper.Ordering;\n import org.killbill.billing.util.entity.dao.DefaultPaginationSqlDaoHelper.PaginationIteratorBuilder;\n import org.killbill.billing.util.entity.dao.EntityDaoBase;\n+import org.killbill.billing.util.entity.dao.EntitySqlDao;\n import org.killbill.billing.util.entity.dao.EntitySqlDaoTransactionWrapper;\n import org.killbill.billing.util.entity.dao.EntitySqlDaoTransactionalJdbiWrapper;\n import org.killbill.billing.util.entity.dao.EntitySqlDaoWrapperFactory;\n@@ -101,11 +106,13 @@ import org.killbill.clock.Clock;\n import org.killbill.commons.utils.Preconditions;\n import org.killbill.commons.utils.annotation.VisibleForTesting;\n import org.killbill.commons.utils.collect.Iterables;\n+import org.killbill.commons.utils.collect.Iterators;\n import org.killbill.commons.utils.collect.Sets;\n import org.skife.jdbi.v2.IDBI;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n \n+import static org.killbill.billing.invoice.InvoiceDispatcher.INVOICE_SEQUENCE_NUMBER;\n import static org.killbill.billing.util.entity.dao.SearchQuery.SEARCH_QUERY_MARKER;\n import static org.killbill.billing.util.glue.IDBISetup.MAIN_RO_IDBI_NAMED;\n \n@@ -135,13 +142,13 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n     private final CacheController<String, UUID> objectIdCacheController;\n     private final NonEntityDao nonEntityDao;\n     private final ParentInvoiceCommitmentPoster parentInvoiceCommitmentPoster;\n+    private final CustomFieldInternalApi customFieldInternalApi;\n     private final TagInternalApi tagInternalApi;\n     private final AuditDao auditDao;\n \n-\n-\n     @Inject\n-    public DefaultInvoiceDao(final TagInternalApi tagInternalApi,\n+    public DefaultInvoiceDao(final CustomFieldInternalApi customFieldInternalApi,\n+                             final TagInternalApi tagInternalApi,\n                              final IDBI dbi,\n                              @Named(MAIN_RO_IDBI_NAMED) final IDBI roDbi,\n                              final NextBillingDatePoster nextBillingDatePoster,\n@@ -156,6 +163,7 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n                              final AuditDao auditDao,\n                              final InternalCallContextFactory internalCallContextFactory) {\n         super(nonEntityDao, cacheControllerDispatcher, new EntitySqlDaoTransactionalJdbiWrapper(dbi, roDbi, clock, cacheControllerDispatcher, nonEntityDao, internalCallContextFactory), InvoiceSqlDao.class);\n+        this.customFieldInternalApi = customFieldInternalApi;\n         this.tagInternalApi = tagInternalApi;\n         this.nextBillingDatePoster = nextBillingDatePoster;\n         this.eventBus = eventBus;\n@@ -176,6 +184,7 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n \n     @Override\n     public List<InvoiceModelDao> getInvoicesByAccount(final Boolean includeVoidedInvoices, final Boolean includeInvoiceComponents, final InternalTenantContext context) {\n+        final List<CustomField> invoiceCustomFields = getInvoiceCustomFields(context);\n         final List<Tag> invoicesTags = getInvoicesTags(context);\n \n         return transactionalSqlDao.execute(true, entitySqlDaoWrapperFactory -> {\n@@ -188,7 +197,9 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n                                                                             .collect(Collectors.toUnmodifiableList());\n \n             if (includeInvoiceComponents) {\n-                invoiceDaoHelper.populateChildren(invoices, invoicesTags, false, entitySqlDaoWrapperFactory, context);\n+                invoiceDaoHelper.populateChildren(invoices, invoiceCustomFields, invoicesTags, false, entitySqlDaoWrapperFactory, context);\n+            } else {\n+                invoiceDaoHelper.populateInvoiceModelDao(invoices, invoiceCustomFields, invoicesTags);\n             }\n \n             return invoices;\n@@ -197,19 +208,23 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n \n     @Override\n     public List<InvoiceModelDao> getAllInvoicesByAccount(final Boolean includeVoidedInvoices, final Boolean includeInvoiceComponents, final InternalTenantContext context) {\n+        final List<CustomField> invoiceCustomFields = getInvoiceCustomFields(context);\n         final List<Tag> invoicesTags = getInvoicesTags(context);\n-        return transactionalSqlDao.execute(true, entitySqlDaoWrapperFactory -> invoiceDaoHelper.getAllInvoicesByAccountFromTransaction(includeVoidedInvoices, includeInvoiceComponents, invoicesTags, entitySqlDaoWrapperFactory, context));\n+        return transactionalSqlDao.execute(true, entitySqlDaoWrapperFactory -> invoiceDaoHelper.getAllInvoicesByAccountFromTransaction(includeVoidedInvoices, includeInvoiceComponents, invoiceCustomFields, invoicesTags, entitySqlDaoWrapperFactory, context));\n     }\n \n     @Override\n     public List<InvoiceModelDao> getInvoicesByAccount(final Boolean includeVoidedInvoices, final LocalDate fromDate, final LocalDate upToDate, final Boolean includeInvoiceComponents, final InternalTenantContext context) {\n+        final List<CustomField> invoiceCustomFields = getInvoiceCustomFields(context);\n         final List<Tag> invoicesTags = getInvoicesTags(context);\n \n         return transactionalSqlDao.execute(true, entitySqlDaoWrapperFactory -> {\n             final InvoiceSqlDao invoiceDao = entitySqlDaoWrapperFactory.become(InvoiceSqlDao.class);\n             final List<InvoiceModelDao> invoices = getAllNonMigratedInvoicesByAccountAfterDate(includeVoidedInvoices, invoiceDao, fromDate, upToDate, context);\n             if (includeInvoiceComponents) {\n-                invoiceDaoHelper.populateChildren(invoices, invoicesTags, false, entitySqlDaoWrapperFactory, context);\n+                invoiceDaoHelper.populateChildren(invoices, invoiceCustomFields, invoicesTags, false, entitySqlDaoWrapperFactory, context);\n+            } else {\n+                invoiceDaoHelper.populateInvoiceModelDao(invoices, invoiceCustomFields, invoicesTags);\n             }\n \n             return invoices;\n@@ -233,14 +248,79 @@ public class DefaultInvoiceDao extends EntityDaoBase<InvoiceModelDao, Invoice, I\n                 .collect(Collectors.toUnmodifiableList());\n     }\n \n+    @Override\n+    public InvoiceModelDao getByRecordId(final Long recordId, final InternalTenantContext context) {\n+        throw new UnsupportedOperationException(\"#getByRecordId isn't used\");\n+    }\n+\n     @Override\n     public InvoiceModelDao getById(final UUID invoiceId, final InternalTenantContext context) throws InvoiceApiException {\n         return getById(invoiceId, false, context);\n     }\n \n     @Override\n-    public InvoiceModelDao getById(final UUID invoiceId, final boolean includeRepairStatus, final InternalTenantContext context) throws InvoiceApiException {\n+    public Pagination<InvoiceModelDao> getAll(final InternalTenantContext context) {\n+        throw new UnsupportedOperationException(\"#getAll isn't used\");\n+    }\n+\n+    @Override\n+    public Pagination<InvoiceModelDao> get(final Long offset, final Long limit, final InternalTenantContext context) {\n+        return paginationHelper.getPagination(InvoiceSqlDao.class,\n+                                              new PaginationIteratorBuilder<InvoiceModelDao, Invoice, EntitySqlDao<InvoiceModelDao, Invoice>>() {\n+                                                  @Override\n+                                                  public Long getCount(final EntitySqlDao<InvoiceModelDao, Invoice> sqlDao, final InternalTenantContext context) {\n+                                                      // Only need to compute it once, because no search filter has been applied (see DefaultPaginationSqlDaoHelper)\n+                                                      return null;\n+                                                  }\n+\n+                                                  @Override\n+                                                  public Iterator<InvoiceModelDao> build(final EntitySqlDao<InvoiceModelDao, Invoice> sqlDao, final Long offset, final Long limit, final Ordering ordering, final InternalTenantContext context) {\n+                                                      final Iterator<InvoiceModelDao> invoiceModelDaoIterator = sqlDao.get(offset, limit, getNaturalOrderingColumns(), ordering.toString(), context);\n+                                                      return Iterators.transform(invoiceModelDaoIterator,\n+                                                                                 invoiceModelDao -> {\n+                                                                                     final List<CustomField> invoiceCustomFields = getInvoiceCustomFields(invoiceModelDao.getId(), context);\n+                                                                                     final List<Tag> invoiceTags = getInvoiceTags(invoiceModelDao.getId(), context);\n+                                                                                     invoiceDaoHelper.populateInvoiceModelDao(invoiceModelDao, invoiceCustomFields, invoiceTags);\n+                                                                                     return invoiceModelDao;\n+                                                                                 });\n+                                                  }\n+                                              },\n+                                              offset,\n+                                              limit,\n+                                              context);\n+    }\n+\n+    @Override\n+    public Pagination<InvoiceModelDao> getByAccountRecordId(final Long offset, final Long limit, final InternalTenantContext context) {\n+        final List<CustomField> invoiceCustomFields = getInvoiceCustomFields(context);\n         final List<Tag> invoicesTags = getInvoicesTags(context);\n+        return paginationHelper.getPaginationWithAccountRecordId(InvoiceSqlDao.class,\n+                                                                 new PaginationIteratorBuilder<InvoiceModelDao, Invoice, InvoiceSqlDao>() {\n+                                                                     @Override\n+                                                                     public Long getCount(final InvoiceSqlDao sqlDao, final InternalTenantContext context) {\n+                        "
+ },
+ {
+  "id": "killbill_1973",
+  "category": "config",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/1973",
+  "issue_title": "Deleted the org.killbill.template.invoiceFormatterFactoryClass property",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/1973"
+  ],
+  "snapshot": {
+   "killbill": "7242dd83ee9c465612c8d1d08d7cc94cd33769d6",
+   "killbill-cloud": "05b8447850be6c2f547acef2817d4d31b81a11cd",
+   "killbill-platform": "6b857e16a5aad5089d05cd68e4de3acbc33cc378"
+  },
+  "required_modules": [
+   "killbill:killbill-invoice"
+  ],
+  "required_files": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#1973",
+    "repo": "killbill",
+    "path": "api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-internal-api",
+    "exists_at_pin": true,
+    "changed_lines": 5
+   },
+   {
+    "pull_request": "killbill/killbill#1973",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 3
+   }
+  ],
+  "seed_file": "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+  "seed_module": "killbill:killbill-internal-api",
+  "seed_diff": "diff --git a/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java b/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java\nindex d8cee682d..fb74d73f2 100644\n--- a/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java\n+++ b/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java\n@@ -54,11 +54,6 @@ public interface TranslatorConfig {\n     @Description(\"Path to the invoice template for accounts with MANUAL_PAY tag\")\n     String getManualPayTemplateName();\n \n-    @Config(\"org.killbill.template.invoiceFormatterFactoryClass\")\n-    @Default(\"org.killbill.billing.invoice.template.formatters.DefaultInvoiceFormatterFactory\")\n-    @Description(\"Invoice formatter class\")\n-    Class<? extends InvoiceFormatterFactory> getInvoiceFormatterFactoryClass();\n-\n     @Config(\"org.killbill.template.invoiceFormatterFactoryPluginName\")\n     @DefaultNull\n     @Description(\"Invoice formatter factory plugin name\")"
+ },
+ {
+  "id": "killbill_1894",
+  "category": "cross_module",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/issues/1889",
+  "issue_title": "Add resiliency around global account lock",
+  "issue_body": "In all the async paths where Kb tries to grab the global Account lock, we should have some rescheduling logic for when the operation fails. This includes:\r\n* Invoice bus handlers\r\n* Payment bus handlers\r\n* Overdue bus handlers\r\n\r\nThe following issues would be addressed by this change:\r\n* https://github.com/killbill/killbill/issues/1863\r\n* https://github.com/killbill/killbill/issues/1555\r\n",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/1894"
+  ],
+  "snapshot": {
+   "killbill": "d492ba0c104a1cab5cd825d7b591ca691533af96",
+   "killbill-cloud": "e2c8072e6d9938f63200f8fe31a52019b6583ed8",
+   "killbill-platform": "4fa797eaa30c82d0821c85daddf4a2e647794379"
+  },
+  "required_modules": [
+   "killbill:killbill-invoice",
+   "killbill:killbill-payment",
+   "killbill:killbill-profiles-killbill",
+   "killbill:killbill-subscription",
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/wrapper/OverdueWrapper.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/wrapper/OverdueWrapperFactory.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/config/MultiTenantSubscriptionConfig.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/definition/KillbillConfig.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/definition/MultiTenantEventConfig.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/tenant/MultiTenantConfigBase.java"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestLockingFailure.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 74
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "catalog/src/test/java/org/killbill/billing/catalog/TestCatalogService.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-catalog",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 20
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/config/MultiTenantOverdueConfig.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 48
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 14
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 43
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 20
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/wrapper/OverdueWrapper.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 11
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/wrapper/OverdueWrapperFactory.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 17
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "overdue/src/test/java/org/killbill/billing/overdue/notification/TestOverdueCheckNotifier.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-payment",
+    "exists_at_pin": true,
+    "changed_lines": 19
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "subscription/src/main/java/org/killbill/billing/subscription/config/MultiTenantSubscriptionConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 13
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/KillbillConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 9
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/LockAwareConfig.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 40
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/MultiTenantEventConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/OverdueConfig.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 22
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/definition/PaymentConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 12
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/tenant/MultiTenantConfigBase.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 10
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/config/tenant/MultiTenantLockAwareConfigBase.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 49
+   },
+   {
+    "pull_request": "killbill/killbill#1894",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/config/TestTimeSpanConverter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 30
+   }
+  ],
+  "seed_file": "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java",
+  "seed_module": "killbill:killbill-overdue",
+  "seed_diff": "diff --git a/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java b/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java\nindex 5f40cfb29..dd98179ff 100644\n--- a/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java\n+++ b/overdue/src/main/java/org/killbill/billing/overdue/notification/DefaultOverdueNotifierBase.java\n@@ -22,6 +22,9 @@ package org.killbill.billing.overdue.notification;\n import java.util.UUID;\n \n import org.joda.time.DateTime;\n+import org.killbill.clock.Clock;\n+import org.killbill.queue.retry.RetryableHandler;\n+import org.killbill.queue.retry.RetryableService;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n \n@@ -39,7 +42,7 @@ import org.killbill.billing.util.callcontext.CallOrigin;\n import org.killbill.billing.util.callcontext.InternalCallContextFactory;\n import org.killbill.billing.util.callcontext.UserType;\n \n-public abstract class DefaultOverdueNotifierBase implements OverdueNotifier {\n+public abstract class DefaultOverdueNotifierBase extends RetryableService implements OverdueNotifier {\n \n \n     private static final Logger log = LoggerFactory.getLogger(DefaultOverdueNotifierBase.class);\n@@ -50,56 +53,66 @@ public abstract class DefaultOverdueNotifierBase implements OverdueNotifier {\n     protected final OverdueDispatcher dispatcher;\n     protected NotificationQueue overdueQueue;\n \n+    private final Clock clock;\n+\n+    private final String queueName;\n+\n     public abstract String getQueueName();\n \n     public abstract void handleReadyNotification(final NotificationEvent notificationKey, final DateTime eventDate, final UUID userToken, final Long accountRecordId, final Long tenantRecordId);\n \n-    public DefaultOverdueNotifierBase(final NotificationQueueService notificationQueueService,\n+    public DefaultOverdueNotifierBase(final String queueName,\n+                                      final NotificationQueueService notificationQueueService,\n                                       final OverdueProperties config,\n+                                      final Clock clock,\n                                       final InternalCallContextFactory internalCallContextFactory,\n                                       final OverdueDispatcher dispatcher) {\n+        super(notificationQueueService);\n+        this.queueName = queueName;\n         this.notificationQueueService = notificationQueueService;\n         this.config = config;\n         this.dispatcher = dispatcher;\n+        this.clock = clock;\n         this.internalCallContextFactory = internalCallContextFactory;\n     }\n \n     @Override\n-    public void initialize() {\n+    public void initialize() throws NotificationQueueAlreadyExists {\n \n         final OverdueNotifier myself = this;\n \n-        final NotificationQueueHandler notificationQueueHandler = new NotificationQueueHandler() {\n+        final NotificationQueueHandler originalHandler = new NotificationQueueHandler() {\n             @Override\n             public void handleReadyNotification(final NotificationEvent notificationKey, final DateTime eventDate, final UUID userToken, final Long accountRecordId, final Long tenantRecordId) {\n                 myself.handleReadyNotification(notificationKey, eventDate, userToken, accountRecordId, tenantRecordId);\n             }\n         };\n \n-        try {\n-            overdueQueue = notificationQueueService.createNotificationQueue(DefaultOverdueService.OVERDUE_SERVICE_NAME,\n-                                                                            getQueueName(),\n-                                                                            notificationQueueHandler);\n-        } catch (NotificationQueueAlreadyExists e) {\n-            throw new RuntimeException(e);\n-        }\n+        final RetryableHandler retryQueueHandler = new RetryableHandler(clock, this, originalHandler);\n+        overdueQueue = notificationQueueService.createNotificationQueue(DefaultOverdueService.OVERDUE_SERVICE_NAME,\n+                                                                        getQueueName(),\n+                                                                        retryQueueHandler);\n+        super.initialize(queueName, originalHandler);\n     }\n \n     @Override\n     public void start() {\n+        super.start();\n         overdueQueue.startQueue();\n     }\n \n     @Override\n-    public void stop() {\n+    public void stop() throws NoSuchNotificationQueue {\n         if (overdueQueue != null) {\n-            if (!overdueQueue.stopQueue()) {\n-                log.warn(\"Timed out while shutting down {} queue: IN_PROCESSING entries might be left behind\", overdueQueue.getFullQName());\n-            }\n             try {\n+                if (!overdueQueue.stopQueue()) {\n+                    log.warn(\"Timed out while shutting down {} queue: IN_PROCESSING entries might be left behind\", overdueQueue.getFullQName());\n+                }\n                 notificationQueueService.deleteNotificationQueue(overdueQueue.getServiceName(), overdueQueue.getQueueName());\n             } catch (NoSuchNotificationQueue e) {\n                 log.error(\"Error deleting a queue by its own name - this should never happen\", e);\n+            } finally {\n+                super.stop();\n             }\n         }\n     }"
+ },
+ {
+  "id": "killbill_1884",
+  "category": "data_access",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/1884",
+  "issue_title": "sql: work around race condition in stringtemplate",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/1884"
+  ],
+  "snapshot": {
+   "killbill": "629790dbf33695f20e85ce42e219b1e47ab34efc",
+   "killbill-cloud": "37f7557655b82ba8fcee8d23bc66a646a58900cf",
+   "killbill-platform": "1eb0de0e10104149134d0800f5e725ed0880802b"
+  },
+  "required_modules": [
+   "killbill:killbill-invoice",
+   "killbill:killbill-subscription"
+  ],
+  "required_files": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-entitlement",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1884",
+    "repo": "killbill",
+    "path": "subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   }
+  ],
+  "seed_file": "killbill/entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg",
+  "seed_module": "killbill:killbill-entitlement",
+  "seed_diff": "diff --git a/entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg b/entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg\nindex 4023315ea..ae08666a3 100644\n--- a/entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg\n+++ b/entitlement/src/main/resources/org/killbill/billing/entitlement/dao/BlockingStateSqlDao.sql.stg\n@@ -150,7 +150,7 @@ and service = :service\n ;\n >>\n \n-getByBlockingIds() ::= <<\n+getByBlockingIds(ids) ::= <<\n select\n <allTableFields(\"\")>\n from\n@@ -162,7 +162,7 @@ where blockable_id in (<ids>)\n ;\n >>\n \n-getByBlockingIdsIncludingDeleted() ::= <<\n+getByBlockingIdsIncludingDeleted(ids) ::= <<\n select\n <allTableFields(\"\")>\n from"
+ },
+ {
+  "id": "killbill-platform_181",
+  "category": "osgi",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-platform/pull/181",
+  "issue_title": "Expose runtime config properties by source",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill-platform/pull/181"
+  ],
+  "snapshot": {
+   "killbill": "7df641829b696acbb77f156d85a13f7aaadfeaba",
+   "killbill-cloud": "dbf639ec9309f576f653521a866f49097740222b",
+   "killbill-platform": "5ab9d0227426e6e28649162598e49097c6aa636c"
+  },
+  "required_modules": [
+   "killbill-platform:killbill-platform-osgi-api",
+   "killbill-platform:killbill-platform-osgi-bundles-lib-killbill"
+  ],
+  "required_files": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "build_only_modules": [
+   "killbill-platform:killbill-platform"
+  ],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-base",
+    "exists_at_pin": true,
+    "changed_lines": 89
+   },
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "base/src/test/java/org/killbill/billing/platform/config/TestDefaultKillbillConfigSource.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-base",
+    "exists_at_pin": true,
+    "changed_lines": 21
+   },
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi-api",
+    "exists_at_pin": true,
+    "changed_lines": 16
+   },
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi-bundles-lib-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 11
+   },
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "platform-test/src/test/java/org/killbill/billing/beatrix/integration/osgi/util/SetupBundleWithAssertion.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 5
+   },
+   {
+    "pull_request": "killbill/killbill-platform#181",
+    "repo": "killbill-platform",
+    "path": "pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill-platform:killbill-platform",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   }
+  ],
+  "seed_file": "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+  "seed_module": "killbill-platform:killbill-platform-base",
+  "seed_diff": "diff --git a/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java b/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java\nindex c62dc2f1..75ad1645 100644\n--- a/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java\n+++ b/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java\n@@ -21,8 +21,11 @@ package org.killbill.billing.platform.config;\n \n import java.io.IOException;\n import java.net.URISyntaxException;\n+import java.nio.file.Path;\n+import java.nio.file.Paths;\n import java.util.Collections;\n import java.util.Enumeration;\n+import java.util.HashMap;\n import java.util.Map;\n import java.util.Map.Entry;\n import java.util.Objects;\n@@ -68,6 +71,8 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n     private static volatile int GMT_WARNING = NOT_SHOWN;\n     private static volatile int ENTROPY_WARNING = NOT_SHOWN;\n \n+    private final Map<String, Map<String, String>> runtimeConfigBySource = new HashMap<>();\n+\n     private final Properties properties;\n \n     public DefaultKillbillConfigSource() throws IOException, URISyntaxException {\n@@ -88,6 +93,10 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n         } else {\n             this.properties = new Properties();\n             this.properties.load(UriAccessor.accessUri(Objects.requireNonNull(this.getClass().getResource(file)).toURI()));\n+\n+            final String category = extractFileNameFromPath(file);\n+\n+            runtimeConfigBySource.put(category, propertiesToMap(this.properties));\n         }\n \n         for (final Entry<String, String> entry : extraDefaultProperties.entrySet()) {\n@@ -96,6 +105,8 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n             }\n         }\n \n+        runtimeConfigBySource.put(\"ExtraDefaultProperties\", extraDefaultProperties);\n+\n         populateDefaultProperties();\n \n         if (Boolean.parseBoolean(getString(LOOKUP_ENVIRONMENT_VARIABLES))) {\n@@ -134,15 +145,47 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n         return result;\n     }\n \n+    @Override\n+    public Map<String, Map<String, String>> getPropertiesBySource() {\n+        final Map<String, String> systemProps = new HashMap<>();\n+\n+        properties.stringPropertyNames().forEach(key -> systemProps.put(key, properties.getProperty(key)));\n+\n+        final Map<String, Map<String, String>> runtimeBySource = RuntimeConfigRegistry.getAllBySource();\n+        runtimeBySource.forEach((source, props) -> {\n+            final Map<String, String> filteredProps = new HashMap<>();\n+            props.forEach((key, value) -> {\n+                if (!systemProps.containsKey(key)) {\n+                    filteredProps.put(key, value);\n+                }\n+            });\n+\n+            if (!filteredProps.isEmpty()) {\n+                runtimeConfigBySource.put(source, filteredProps);\n+            }\n+        });\n+\n+        runtimeConfigBySource.putAll(runtimeBySource);\n+\n+        // Returning a shallow copy to satisfy SpotBugs (EI_EXPOSE_REP).\n+        return new HashMap<>(runtimeConfigBySource);\n+    }\n+\n     private Properties loadPropertiesFromFileOrSystemProperties() {\n         // Chicken-egg problem. It would be nice to have the property in e.g. KillbillServerConfig,\n         // but we need to build the ConfigSource first...\n         final String propertiesFileLocation = System.getProperty(PROPERTIES_FILE);\n+\n         if (propertiesFileLocation != null) {\n             try {\n                 // Ignore System Properties if we're loading from a file\n                 final Properties properties = new Properties();\n                 properties.load(UriAccessor.accessUri(propertiesFileLocation));\n+\n+                final String category = extractFileNameFromPath(propertiesFileLocation);\n+\n+                runtimeConfigBySource.put(category, propertiesToMap(properties));\n+\n                 return properties;\n             } catch (final IOException e) {\n                 logger.warn(\"Unable to access properties file, defaulting to system properties\", e);\n@@ -151,7 +194,11 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n             }\n         }\n \n-        return new Properties(System.getProperties());\n+        final Properties systemProperties = System.getProperties();\n+\n+        runtimeConfigBySource.put(\"SystemProperties\", propertiesToMap(systemProperties));\n+\n+        return systemProperties;\n     }\n \n     @VisibleForTesting\n@@ -209,6 +256,13 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n                 }\n             }\n         }\n+\n+        final Map<String, String> defaultProps = propertiesToMap(defaultProperties);\n+        final Map<String, String> defaultSystemProps = propertiesToMap(defaultSystemProperties);\n+\n+        defaultSystemProps.putAll(defaultProps);\n+\n+        runtimeConfigBySource.put(\"DefaultSystemProperties\", defaultSystemProps);\n     }\n \n     @VisibleForTesting\n@@ -244,6 +298,9 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n     private void overrideWithEnvironmentVariables() {\n         // Find all Kill Bill properties in the environment variables\n         final Map<String, String> env = System.getenv();\n+\n+        final Map<String, String> kbEnvVariables = new HashMap<>();\n+\n         for (final Entry<String, String> entry : env.entrySet()) {\n             if (!entry.getKey().startsWith(ENVIRONMENT_VARIABLE_PREFIX)) {\n                 continue;\n@@ -251,8 +308,12 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n \n             final String propertyName = fromEnvVariableName(entry.getKey());\n             final String value = entry.getValue();\n+\n+            kbEnvVariables.put(propertyName, value);\n             properties.setProperty(propertyName, value);\n         }\n+\n+        runtimeConfigBySource.put(\"EnvironmentVariables\", kbEnvVariables);\n     }\n \n     @VisibleForTesting\n@@ -313,4 +374,30 @@ public class DefaultKillbillConfigSource implements KillbillConfigSource, OSGICo\n         }\n         return Optional.empty();\n     }\n+\n+    private String extractFileNameFromPath(String path) {\n+        if (path == null || path.isEmpty()) {\n+            return \"unknown.properties\";\n+        }\n+\n+        if (path.startsWith(\"file://\")) {\n+            path = path.substring(\"file://\".length());\n+        }\n+\n+        final Path fileName = Paths.get(path).getFileName();\n+        if (fileName == null) {\n+            return \"unknown.properties\";\n+        }\n+\n+        return fileName.toString();\n+    }\n+\n+    private Map<String, String> propertiesToMap(final Properties props) {\n+        final Map<String, String> propertiesMap = new HashMap<>();\n+        for (final Map.Entry<Object, Object> entry : props.entrySet()) {\n+            propertiesMap.put(String.valueOf(entry.getKey()), String.valueOf(entry.getValue()));\n+        }\n+\n+        return propertiesMap;\n+    }\n }"
+ },
+ {
+  "id": "killbill-platform_180",
+  "category": "osgi",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-platform/issues/145",
+  "issue_title": "Export HealthCheckRegistry as an OSGI service",
+  "issue_body": "In `KillbillActivator`, register  the `HealthCheckRegistry`  as an OSGI service, so that plugins can access other plugins and Kill Bill healthchecks.\r\n\r\nhttps://github.com/killbill/killbill-platform/blob/4fa797eaa30c82d0821c85daddf4a2e647794379/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java#L205",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill-platform/pull/180"
+  ],
+  "snapshot": {
+   "killbill": "77fdd493efa2a2640b74881d0d8475bc16a18d1e",
+   "killbill-cloud": "dbf639ec9309f576f653521a866f49097740222b",
+   "killbill-platform": "b805f7668515d64c9726e66793018a584784c9f9"
+  },
+  "required_modules": [
+   "killbill-platform:killbill-platform-osgi-bundles-lib-killbill"
+  ],
+  "required_files": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "build_only_modules": [
+   "killbill-platform:killbill-platform-api"
+  ],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill-platform#180",
+    "repo": "killbill-platform",
+    "path": "osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi-bundles-lib-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-platform#180",
+    "repo": "killbill-platform",
+    "path": "osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-platform#180",
+    "repo": "killbill-platform",
+    "path": "platform-api/pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill-platform:killbill-platform-api",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill-platform#180",
+    "repo": "killbill-platform",
+    "path": "platform-test/pom.xml",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-platform#180",
+    "repo": "killbill-platform",
+    "path": "platform-test/src/test/java/org/killbill/billing/beatrix/integration/osgi/glue/TestIntegrationModule.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 23
+   }
+  ],
+  "seed_file": "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+  "seed_module": "killbill-platform:killbill-platform-osgi",
+  "seed_diff": "diff --git a/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java b/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java\nindex 4b9a3964..de1ea244 100644\n--- a/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java\n+++ b/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java\n@@ -55,6 +55,7 @@ import org.killbill.billing.payment.plugin.api.PaymentPluginApi;\n import org.killbill.billing.platform.jndi.JNDIManager;\n import org.killbill.billing.usage.plugin.api.UsagePluginApi;\n import org.killbill.clock.Clock;\n+import org.killbill.commons.health.api.HealthCheckRegistry;\n import org.killbill.commons.metrics.api.MetricRegistry;\n import org.osgi.framework.AllServiceListener;\n import org.osgi.framework.BundleActivator;\n@@ -95,6 +96,8 @@ public class KillbillActivator implements BundleActivator, AllServiceListener {\n     private ServiceTracker<LogService, LogService> logTracker;\n     private OSGIAppender osgiAppender = null;\n \n+    private HealthCheckRegistry healthCheckRegistry;\n+\n     @Inject\n     public KillbillActivator(@Named(DefaultOSGIModule.OSGI_DATA_SOURCE_ID) final DataSource dataSource,\n                              final OSGIKillbill osgiKillbill,\n@@ -105,6 +108,7 @@ public class KillbillActivator implements BundleActivator, AllServiceListener {\n                              final KillbillEventObservable observable,\n                              final OSGIConfigProperties configProperties,\n                              final MetricRegistry metricsRegistry,\n+                             final HealthCheckRegistry healthCheckRegistry,\n                              final JNDIManager jndiManager) {\n         this.osgiKillbill = osgiKillbill;\n         this.bundleRegistry = bundleRegistry;\n@@ -116,6 +120,7 @@ public class KillbillActivator implements BundleActivator, AllServiceListener {\n         this.configProperties = configProperties;\n         this.jndiManager = jndiManager;\n         this.metricsRegistry = metricsRegistry;\n+        this.healthCheckRegistry = healthCheckRegistry;\n         this.registrar = new OSGIKillbillRegistrar();\n         this.allRegistrationHandlers = new LinkedList<OSGIServiceRegistrable>();\n     }\n@@ -209,6 +214,7 @@ public class KillbillActivator implements BundleActivator, AllServiceListener {\n         registrar.registerService(context, OSGIConfigProperties.class, configProperties, props);\n         registrar.registerService(context, Clock.class, clock, props);\n         registrar.registerService(context, MetricRegistry.class, metricsRegistry, props);\n+        registrar.registerService(context, HealthCheckRegistry.class, healthCheckRegistry, props);\n \n         context.addServiceListener(this);"
+ },
+ {
+  "id": "killbill-cloud_347",
+  "category": "deploy",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-cloud/pull/347",
+  "issue_title": "various changes to support JDK21",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill-cloud/pull/347"
+  ],
+  "snapshot": {
+   "killbill": "52e2f55f103baf0703ddee71e10a7036595fc851",
+   "killbill-cloud": "e05d07c0ec6a0555abbb1e6ab848eb7818831890",
+   "killbill-platform": "b93e34b901b97b0c28ec8f5ecb72228d5c17bd2d"
+  },
+  "required_modules": [
+   "killbill-cloud:docker"
+  ],
+  "required_files": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": ".github/workflows/docker_ci.yml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill-cloud:.github",
+    "exists_at_pin": true,
+    "changed_lines": 9
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": ".github/workflows/kpm_release.yml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill-cloud:.github",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": ".github/workflows/kpm_rubocop.yml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill-cloud:.github",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": ".gitignore",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill-cloud:killbill-cloud",
+    "exists_at_pin": true,
+    "changed_lines": 1
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "ansible/README.md",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "ansible/java.yml",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "ansible/roles/tomcat/tasks/install.yml",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 10
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "ansible/roles/tomcat/tasks/native.yml",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 1
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "ansible/templates/tomcat/conf/web.xml.j2",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "docker/templates/base/latest/Dockerfile",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:docker",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "docker/templates/build/Dockerfile",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:docker",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#347",
+    "repo": "killbill-cloud",
+    "path": "docker/templates/killbill/beta/Dockerfile.template",
+    "status": "added",
+    "role": "main",
+    "module": "killbill-cloud:docker",
+    "exists_at_pin": true,
+    "changed_lines": 191
+   }
+  ],
+  "seed_file": "killbill-cloud/ansible/roles/tomcat/tasks/install.yml",
+  "seed_module": "killbill-cloud:ansible",
+  "seed_diff": "diff --git a/ansible/roles/tomcat/tasks/install.yml b/ansible/roles/tomcat/tasks/install.yml\nindex dd617ec..f29d134 100644\n--- a/ansible/roles/tomcat/tasks/install.yml\n+++ b/ansible/roles/tomcat/tasks/install.yml\n@@ -38,14 +38,20 @@\n # We don't use the xml module to avoid a dependency on lxml\n - name: Set tomcat_version\n   ansible.builtin.set_fact:\n-    tomcat_version: \"{{ tomcat_metadata.content | regex_findall('<version>(9.0.*)</version>', '\\\\1') | last }}\"\n+    tomcat_version: \"{{ tomcat_metadata.content | regex_findall('<version>(11.0.*)</version>', '\\\\1') | last }}\"\n   when: tomcat_version is undefined\n   tags: install\n \n+- name: Verify Tomcat version\n+  ansible.builtin.assert:\n+    that: tomcat_version | string is version('11', '>=')\n+    fail_msg: \"tomcat_version={{ tomcat_version }} is not supported: Kill Bill and Kaui (Jakarta EE) require Tomcat 11 or later\"\n+  tags: install\n+\n - name: Install Tomcat\n   become: true\n   ansible.builtin.unarchive:\n-    src: \"http://archive.apache.org/dist/tomcat/tomcat-9/v{{ tomcat_version }}/bin/apache-tomcat-{{ tomcat_version }}.tar.gz\"\n+    src: \"http://archive.apache.org/dist/tomcat/tomcat-{{ tomcat_version.split('.')[0] }}/v{{ tomcat_version }}/bin/apache-tomcat-{{ tomcat_version }}.tar.gz\"\n     remote_src: true\n     dest: \"{{ tomcat_install_dir }}\"\n     owner: \"{{ tomcat_owner }}\""
+ },
+ {
+  "id": "killbill-cloud_284",
+  "category": "deploy",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-cloud/pull/284",
+  "issue_title": "Nodes info changes and queue set to POLLING",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill-cloud/pull/284"
+  ],
+  "snapshot": {
+   "killbill": "cab1722813a91a34190527621fe3fbe9759c7fb3",
+   "killbill-cloud": "22f7822197471ebc863da85351e6f91226a0c8cf",
+   "killbill-platform": "a9f633b3f37cc6d15b97aef4ce5673a25db06c7f"
+  },
+  "required_modules": [
+   "killbill-cloud:docker"
+  ],
+  "required_files": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill-cloud#284",
+    "repo": "killbill-cloud",
+    "path": "ansible/templates/killbill/conf/setenv2.sh.j2",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:ansible",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#284",
+    "repo": "killbill-cloud",
+    "path": "docker/templates/killbill/latest/Dockerfile.template",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:docker",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill-cloud#284",
+    "repo": "killbill-cloud",
+    "path": "docker/templates/killbill/latest/setenv2.sh",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-cloud:docker",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   }
+  ],
+  "seed_file": "killbill-cloud/ansible/templates/killbill/conf/setenv2.sh.j2",
+  "seed_module": "killbill-cloud:ansible",
+  "seed_diff": "diff --git a/ansible/templates/killbill/conf/setenv2.sh.j2 b/ansible/templates/killbill/conf/setenv2.sh.j2\nindex cb8e04e..5a4172e 100644\n--- a/ansible/templates/killbill/conf/setenv2.sh.j2\n+++ b/ansible/templates/killbill/conf/setenv2.sh.j2\n@@ -1,5 +1,10 @@\n # Java Properties\n export CATALINA_OPTS=\"$CATALINA_OPTS\n-                      -Dorg.killbill.queue.creator.name=${KILLBILL_QUEUE_CREATOR_NAME:-{{ inventory_hostname }}}\n+                      -Dorg.killbill.queue.creator.autoGeneratedName=${KILLBILL_QUEUE_CREATOR_AUTOGENERATE_NAME:-true}\n                       -Dorg.killbill.server.properties=file://{{ kb_config_dir }}/killbill.properties\n                       {{ kb_system_properties }}\"\n+\n+\n+if [ \"$KILLBILL_QUEUE_CREATOR_AUTOGENERATE_NAME\" = \"false\" ]; then\n+  export CATALINA_OPTS=\"$CATALINA_OPTS -Dorg.killbill.queue.creator.name=${KILLBILL_QUEUE_CREATOR_NAME:-{{ inventory_hostname }}}\"\n+fi\n\\ No newline at end of file"
+ },
+ {
+  "id": "x01_invoice_formatter_factory",
+  "category": "cross_repo",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill/pull/1972",
+  "issue_title": "Changes for custom InvoiceFormatterFactory",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/1972",
+   "https://github.com/killbill/killbill-platform/pull/153"
+  ],
+  "snapshot": {
+   "killbill": "d289c308406ec06b128d81b48b303cad02b452e2",
+   "killbill-cloud": "05b8447850be6c2f547acef2817d4d31b81a11cd",
+   "killbill-platform": "e794cf8ca7508e46d3cf8bf5b09df2edbba17fa8"
+  },
+  "required_modules": [
+   "killbill-platform:killbill-platform-osgi",
+   "killbill:killbill-internal-api"
+  ],
+  "required_files": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "build_only_modules": [
+   "killbill-platform:killbill-platform",
+   "killbill-platform:killbill-platform-api",
+   "killbill:killbill"
+  ],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "api/src/main/java/org/killbill/billing/invoice/api/formatters/InvoiceFormatterFactory.java",
+    "status": "removed",
+    "role": "main",
+    "module": "killbill:killbill-internal-api",
+    "exists_at_pin": false,
+    "changed_lines": 30
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-internal-api",
+    "exists_at_pin": true,
+    "changed_lines": 9
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceFormatterFactoryProviderPluginRegistryProvider.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 37
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceFormatterFactoryProviderPluginRegistry.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 67
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 21
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 50
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 12
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 16
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/InvoiceTestSuiteNoDB.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 5
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/TestHtmlInvoiceGenerator.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/template/formatters/TestDefaultInvoiceFormatter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 22
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/template/formatters/TestDefaultInvoiceItemFormatter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill:killbill",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#1972",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/mock/MockInvoiceFormatterFactory.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill-platform#153",
+    "repo": "killbill-platform",
+    "path": "osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-platform#153",
+    "repo": "killbill-platform",
+    "path": "platform-api/pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill-platform:killbill-platform-api",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill-platform#153",
+    "repo": "killbill-platform",
+    "path": "platform-test/pom.xml",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-platform#153",
+    "repo": "killbill-platform",
+    "path": "platform-test/src/test/java/org/killbill/billing/beatrix/integration/osgi/glue/TestIntegrationModule.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-platform#153",
+    "repo": "killbill-platform",
+    "path": "pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill-platform:killbill-platform",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   }
+  ],
+  "seed_file": "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java",
+  "seed_module": "killbill:killbill-invoice",
+  "seed_diff": "diff --git a/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java b/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java\nindex 427399623..030cfada7 100644\n--- a/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java\n+++ b/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatter.java\n@@ -27,6 +27,7 @@ import java.util.Collections;\n import java.util.List;\n import java.util.Locale;\n import java.util.Objects;\n+import java.util.ResourceBundle;\n import java.util.UUID;\n \n import org.joda.money.CurrencyUnit;\n@@ -34,7 +35,6 @@ import org.joda.time.DateTime;\n import org.joda.time.LocalDate;\n import org.joda.time.format.DateTimeFormat;\n import org.joda.time.format.DateTimeFormatter;\n-import org.killbill.billing.callcontext.InternalTenantContext;\n import org.killbill.billing.catalog.api.Currency;\n import org.killbill.billing.currency.api.CurrencyConversion;\n import org.killbill.billing.currency.api.CurrencyConversionApi;\n@@ -46,12 +46,10 @@ import org.killbill.billing.invoice.api.InvoiceItemType;\n import org.killbill.billing.invoice.api.InvoicePayment;\n import org.killbill.billing.invoice.api.InvoiceStatus;\n import org.killbill.billing.invoice.api.formatters.InvoiceFormatter;\n-import org.killbill.billing.invoice.api.formatters.ResourceBundleFactory;\n import org.killbill.billing.invoice.model.CreditAdjInvoiceItem;\n import org.killbill.billing.invoice.model.CreditBalanceAdjInvoiceItem;\n import org.killbill.billing.invoice.model.DefaultInvoice;\n import org.killbill.commons.utils.Strings;\n-import org.killbill.billing.util.template.translation.TranslatorConfig;\n import org.slf4j.Logger;\n import org.slf4j.LoggerFactory;\n \n@@ -62,24 +60,31 @@ public class DefaultInvoiceFormatter implements InvoiceFormatter {\n \n     private static final Logger logger = LoggerFactory.getLogger(DefaultInvoiceFormatter.class);\n \n-    private final TranslatorConfig config;\n+    private final String defaultLocale;\n+\n+    private final String catalogBundlePath;\n+\n     private final Invoice invoice;\n     private final DateTimeFormatter dateFormatter;\n     private final Locale locale;\n     private final CurrencyConversionApi currencyConversionApi;\n-    private final InternalTenantContext context;\n-    private final ResourceBundleFactory bundleFactory;\n \n-    public DefaultInvoiceFormatter(final TranslatorConfig config, final Invoice invoice, final Locale locale,\n-                                   final CurrencyConversionApi currencyConversionApi, final ResourceBundleFactory bundleFactory,\n-                                   final InternalTenantContext context) {\n-        this.config = config;\n+    private final ResourceBundle bundle;\n+\n+    private final ResourceBundle defaultBundle;\n+\n+    public DefaultInvoiceFormatter(final String defaultLocale,\n+                                   final String catalogBundlePath, final Invoice invoice, final Locale locale,\n+                                   final CurrencyConversionApi currencyConversionApi, final ResourceBundle bundle,\n+                                   final ResourceBundle defaultBundle) {\n+        this.defaultLocale = defaultLocale;\n+        this.catalogBundlePath = catalogBundlePath;\n         this.invoice = invoice;\n         this.dateFormatter = DateTimeFormat.mediumDate().withLocale(locale);\n         this.locale = locale;\n         this.currencyConversionApi = currencyConversionApi;\n-        this.bundleFactory = bundleFactory;\n-        this.context = context;\n+        this.bundle = bundle;\n+        this.defaultBundle = defaultBundle;\n     }\n \n     @Override\n@@ -89,6 +94,15 @@ public class DefaultInvoiceFormatter implements InvoiceFormatter {\n \n     @Override\n     public List<InvoiceItem> getInvoiceItems() {\n+        final List<InvoiceItem> formatters = new ArrayList<InvoiceItem>();\n+        final List<InvoiceItem> invoiceItems = mergeCBAAndCreditAdjustmentItems();\n+        for (final InvoiceItem item : invoiceItems) {\n+            formatters.add(new DefaultInvoiceItemFormatter(defaultLocale, catalogBundlePath, item, dateFormatter, locale, bundle, defaultBundle));\n+        }\n+        return formatters;\n+    }\n+\n+    protected List<InvoiceItem> mergeCBAAndCreditAdjustmentItems() {\n         final List<InvoiceItem> invoiceItems = new ArrayList<InvoiceItem>();\n \n         InvoiceItem mergedCBAItem = null;\n@@ -113,11 +127,8 @@ public class DefaultInvoiceFormatter implements InvoiceFormatter {\n             invoiceItems.add(mergedInvoiceAdjustment);\n         }\n \n-        final List<InvoiceItem> formatters = new ArrayList<InvoiceItem>();\n-        for (final InvoiceItem item : invoiceItems) {\n-            formatters.add(new DefaultInvoiceItemFormatter(config, item, dateFormatter, locale, context, bundleFactory));\n-        }\n-        return formatters;\n+        return invoiceItems;\n+\n     }\n \n     @Override\n@@ -370,11 +381,6 @@ public class DefaultInvoiceFormatter implements InvoiceFormatter {\n \n     // Expose the fields for children classes. This is useful for further customization of the invoices\n \n-    @SuppressWarnings(\"UnusedDeclaration\")\n-    protected TranslatorConfig getConfig() {\n-        return config;\n-    }\n-\n     @SuppressWarnings(\"UnusedDeclaration\")\n     protected DateTimeFormatter getDateFormatter() {\n         return dateFormatter;"
+ },
+ {
+  "id": "x02_augmented_config_factory",
+  "category": "cross_repo",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-platform/pull/179",
+  "issue_title": "Included runtime resolved config values and switched to AugmentedConfigurationObjectFactory",
+  "issue_body": "",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill-platform/pull/179",
+   "https://github.com/killbill/killbill/pull/2145"
+  ],
+  "snapshot": {
+   "killbill": "359c4ef5e7b1462dfa75bd1d85029409b60dc5ef",
+   "killbill-cloud": "dbf639ec9309f576f653521a866f49097740222b",
+   "killbill-platform": "f117e9d351557cb6b37a203cc4208e03a4a5dd18"
+  },
+  "required_modules": [
+   "killbill-platform:killbill-platform-base",
+   "killbill-platform:killbill-platform-lifecycle",
+   "killbill-platform:killbill-platform-osgi",
+   "killbill:killbill-catalog",
+   "killbill:killbill-currency",
+   "killbill:killbill-invoice",
+   "killbill:killbill-jaxrs",
+   "killbill:killbill-overdue",
+   "killbill:killbill-payment",
+   "killbill:killbill-profiles-killbill",
+   "killbill:killbill-profiles-killpay",
+   "killbill:killbill-subscription",
+   "killbill:killbill-tenant",
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "build_only_modules": [
+   "killbill-platform:killbill-platform",
+   "killbill:killbill"
+  ],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-base",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-base",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-lifecycle",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-lifecycle",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-lifecycle",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "platform-test/src/main/java/org/killbill/billing/platform/test/glue/TestPlatformModule.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill-platform:killbill-platform-test",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill-platform:killbill-platform",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-server",
+    "exists_at_pin": true,
+    "changed_lines": 5
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-server",
+    "exists_at_pin": true,
+    "changed_lines": 9
+   },
+   {
+    "pull_request": "killbill/killbill-platform#179",
+    "repo": "killbill-platform",
+    "path": "server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-server",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": ".github/workflows/ci.yml",
+    "status": "modified",
+    "role": "other",
+    "module": "killbill:killbill",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/BeatrixIntegrationModule.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 10
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/BeatrixIntegrationModuleNoDB.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "beatrix/src/test/java/org/killbill/billing/beatrix/integration/TestIntegrationBase.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-beatrix",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-catalog",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-currency",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/TestHtmlInvoiceGenerator.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/template/formatters/TestDefaultInvoiceFormatter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "invoice/src/test/java/org/killbill/billing/invoice/template/formatters/TestDefaultInvoiceItemFormatter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-invoice",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-jaxrs",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-overdue",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-payment",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "pom.xml",
+    "status": "modified",
+    "role": "build",
+    "module": "killbill:killbill",
+    "exists_at_pin": true,
+    "changed_lines": 2
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/test/java/org/killbill/billing/jaxrs/TestJaxrsBase.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 6
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/test/java/org/killbill/billing/server/dao/TestEmbeddedDBFactory.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/test/java/org/killbill/billing/server/log/TestServerModuleNoDB.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killpay",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "subscription/src/test/java/org/killbill/billing/subscription/api/user/TestSubscriptionBillingEvents.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-subscription",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-tenant",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 8
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/config/TestTimeSpanConverter.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/security/shiro/realm/TestKillBillAuth0Realm.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/security/shiro/realm/TestKillBillJndiLdapRealm.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2145",
+    "repo": "killbill",
+    "path": "util/src/test/java/org/killbill/billing/util/security/shiro/realm/TestKillBillOktaRealm.java",
+    "status": "modified",
+    "role": "test",
+    "module": "killbill:killbill-util",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   }
+  ],
+  "seed_file": "killbill-platform/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
+  "seed_module": "killbill-platform:killbill-platform-server",
+  "seed_diff": "diff --git a/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java b/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java\nindex fe20a210..08f7e347 100644\n--- a/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java\n+++ b/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java\n@@ -55,8 +55,8 @@ import org.killbill.commons.jdbi.transaction.RestartTransactionRunner;\n import org.killbill.commons.metrics.api.MetricRegistry;\n import org.killbill.commons.metrics.guice.MetricsInstrumentationModule;\n import org.killbill.queue.DefaultQueueLifecycle;\n+import org.skife.config.AugmentedConfigurationObjectFactory;\n import org.skife.config.ConfigSource;\n-import org.skife.config.ConfigurationObjectFactory;\n import org.skife.jdbi.v2.IDBI;\n import org.skife.jdbi.v2.TimingCollector;\n import org.skife.jdbi.v2.tweak.TransactionHandler;\n@@ -67,7 +67,6 @@ import com.fasterxml.jackson.datatype.joda.JodaModule;\n import com.google.inject.Injector;\n import com.google.inject.Provides;\n import com.google.inject.TypeLiteral;\n-\n import com.google.inject.name.Names;\n \n public class KillbillPlatformModule extends KillBillPlatformModuleBase {\n@@ -123,10 +122,10 @@ public class KillbillPlatformModule extends KillBillPlatformModuleBase {\n     }\n \n     protected void configureDao() {\n-        daoConfig = new ConfigurationObjectFactory(skifeConfigSource).build(DaoConfig.class);\n+        daoConfig = new AugmentedConfigurationObjectFactory(skifeConfigSource).build(DaoConfig.class);\n         bind(DaoConfig.class).toInstance(daoConfig);\n \n-        mainRoDataSourceConfig = new ConfigurationObjectFactory(skifeConfigSource).build(MainRoDaoConfig.class);\n+        mainRoDataSourceConfig = new AugmentedConfigurationObjectFactory(skifeConfigSource).build(MainRoDaoConfig.class);\n         bind(MainRoDaoConfig.class).toInstance(mainRoDataSourceConfig);\n \n         final DatabaseTransactionNotificationApi databaseTransactionNotificationApi = new DatabaseTransactionNotificationApi();\n@@ -217,7 +216,7 @@ public class KillbillPlatformModule extends KillBillPlatformModuleBase {\n     }\n \n     protected void configureOSGI() {\n-        final OSGIDataSourceConfig osgiDataSourceConfig = new ConfigurationObjectFactory(skifeConfigSource).build(OSGIDataSourceConfig.class);\n+        final OSGIDataSourceConfig osgiDataSourceConfig = new AugmentedConfigurationObjectFactory(skifeConfigSource).build(OSGIDataSourceConfig.class);\n         final EmbeddedDB osgiEmbeddedDB = new EmbeddedDBProvider(osgiDataSourceConfig).get();\n         bind(EmbeddedDB.class).annotatedWith(Names.named(OSGI_DATA_SOURCE_ID)).toInstance(osgiEmbeddedDB);\n         install(new DefaultOSGIModule(configSource, (DefaultKillbillConfigSource) configSource, osgiDataSourceConfig, osgiEmbeddedDB));"
+ },
+ {
+  "id": "x04_sse_stream",
+  "category": "cross_repo",
+  "question": "An engineer is making the change described below and has already edited one file; its diff is shown. Which other existing files must change together with it, and in which modules? Leave out the file already edited, tests, build files and files that would be newly created. Name each module by its Maven artifactId (or its top-level folder when it is not a Maven module) and give file paths relative to the repository root.",
+  "issue_url": "https://github.com/killbill/killbill-platform/issues/126",
+  "issue_title": "SSE Logs - Error while closing the output stream in order to commit response",
+  "issue_body": "This is a follow up issue based on [silence SSE logs](https://github.com/killbill/killbill-platform/issues/61) issue. This problem showing up when:\r\n\r\n1. `killbill` running with `kpm` and `logger` plugin installed.\r\n2. SSE endpoint (`http://127.0.0.1/plugins/killbill-osgi-logger`) consumed by KAUI (or any SSE client)\r\n\r\nNote that running killbill with jetty vs tomcat will produce slightly different error messages, and both tomcat and jetty throws different Exception in different times. But exception message always started by `ServerRuntime$Responder - Error while closing the output stream in order to commit response` on both of them. \r\n\r\nWhen googling for specifics error (like `java.lang.IllegalStateException: s=OPEN,api=BLOCKED,sc=false,e=null`) some says it is jetty problem, and fixed long ago.\r\n\r\n### Last Update:\r\n\r\n- [Jan 10, 2023](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1376531139)\r\n\r\n- [Jan 9, 2023](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1375425312).\r\n\r\n\r\n\r\n## Tomcat (8.5.82)\r\n\r\nkillbill and KAUI deployed as described in getting started guide.\r\n\r\n### NullPointerException: null\r\n\r\nFull stacktrace [here](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1350606127).\r\n```log\r\n2022-12-14T03:47:11,311+0000 lvl='ERROR', log='ServerRuntime$Responder', th='http-nio-8080-exec-6', xff='', rId='', tok='', aRId='', tRId='', Error while closing the output stream in order to commit response.\r\njava.lang.NullPointerException: null\r\n        at java.base/java.nio.HeapByteBuffer.put(HeapByteBuffer.java:214)\r\n        .... \r\n        at org.glassfish.jersey.servlet.internal.ResponseWriter$NonCloseableOutputStreamWrapper.write(ResponseWriter.java:302)\r\n\tat java.base/java.io.ByteArrayOutputStream.writeTo(ByteArrayOutputStream.java:187)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.flushBuffer(CommittingOutputStream.java:278)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commit(CommittingOutputStream.java:232)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.close(CommittingOutputStream.java:247)\r\n\tat org.glassfish.jersey.message.internal.OutboundMessageContext.close(OutboundMessageContext.java:842)\r\n\tat org.glassfish.jersey.server.ContainerResponse.close(ContainerResponse.java:389)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.writeResponse(ServerRuntime.java:714)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.processResponse(ServerRuntime.java:373)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.process(ServerRuntime.java:363)\r\n\tat org.glassfish.jersey.server.ServerRuntime$1.run(ServerRuntime.java:258)\r\n        ....\r\n```\r\n\r\n### ArrayIndexOutOfBoundsException\r\n\r\nFull stacktrace [here](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1350609519).\r\n```log\r\n2022-12-14T03:29:03,306+0000 lvl='ERROR', log='ServerRuntime$Responder', th='http-nio-8080-exec-3', xff='', rId='', tok='', aRId='', tRId='', Error while closing the output stream in order to commit response.\r\njava.lang.ArrayIndexOutOfBoundsException: Index 8 out of bounds for length 8\r\n\tat org.apache.tomcat.util.http.MimeHeaders.setValue(MimeHeaders.java:317)\r\n\tat org.apache.coyote.http11.Http11Processor.prepareResponse(Http11Processor.java:1182)\r\n        ....\r\nat org.glassfish.jersey.servlet.internal.ResponseWriter$NonCloseableOutputStreamWrapper.write(ResponseWriter.java:302)\r\n\tat java.base/java.io.ByteArrayOutputStream.writeTo(ByteArrayOutputStream.java:187)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.flushBuffer(CommittingOutputStream.java:278)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commit(CommittingOutputStream.java:232)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.close(CommittingOutputStream.java:247)\r\n\tat org.glassfish.jersey.message.internal.OutboundMessageContext.close(OutboundMessageContext.java:842)\r\n\tat org.glassfish.jersey.server.ContainerResponse.close(ContainerResponse.java:389)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.writeResponse(ServerRuntime.java:714)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.processResponse(ServerRuntime.java:373)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.process(ServerRuntime.java:363)\r\n\tat org.glassfish.jersey.server.ServerRuntime$1.run(ServerRuntime.java:258)\r\n        ....\r\n```\r\n\r\n### InvalidMarkException: null\r\n\r\nFull stacktrace [here](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1350610907).\r\n```log\r\n2022-12-14T04:05:38,653+0000 lvl='ERROR', log='ServerRuntime$Responder', th='http-nio-8080-exec-4', xff='', rId='', tok='', aRId='', tRId='', Error while closing the output stream in order to commit response.\r\njava.nio.InvalidMarkException: null\r\n\tat java.base/java.nio.Buffer.reset(Buffer.java:399)\r\n\tat java.base/java.nio.ByteBuffer.reset(ByteBuffer.java:1125)\r\n\tat java.base/java.nio.ByteBuffer.reset(ByteBuffer.java:262)\r\n        ....\r\nat org.glassfish.jersey.message.internal.CommittingOutputStream.flushBuffer(CommittingOutputStream.java:278)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commit(CommittingOutputStream.java:232)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.close(CommittingOutputStream.java:247)\r\n\tat org.glassfish.jersey.message.internal.OutboundMessageContext.close(OutboundMessageContext.java:842)\r\n\tat org.glassfish.jersey.server.ContainerResponse.close(ContainerResponse.java:389)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.writeResponse(ServerRuntime.java:714)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.processResponse(ServerRuntime.java:373)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder.process(ServerRuntime.java:363\r\n        ....\r\n```\r\n\r\n## Jetty\r\n\r\nKillbill run using `mvn jetty:run` command, while KAUI deployed in tomcat following the getting started guide.\r\n\r\n### IllegalStateException (`s=OPEN,api=BLOCKED,sc=false,e=null` or `s=CLOSING,api=BLOCKED,sc=false,e=null`)\r\n\r\nFull stacktrace [here](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1350612658).\r\n```log\r\n2022-12-14 12:17:10 [qtp367363986-348] ERROR o.g.j.server.ServerRuntime$Responder - Error while closing the output stream in order to commit response.\r\njava.lang.IllegalStateException: s=OPEN,api=BLOCKED,sc=false,e=null\r\n\tat org.eclipse.jetty.server.HttpOutput.write(HttpOutput.java:813)\r\n\tat org.glassfish.jersey.servlet.internal.ResponseWriter$NonCloseableOutputStreamWrapper.write(ResponseWriter.java:302)\r\n\tat java.base/java.io.ByteArrayOutputStream.writeTo(ByteArrayOutputStream.java:187)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.flushBuffer(CommittingOutputStream.java:278)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commit(CommittingOutputStream.java:232)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.close(CommittingOutputStream.java:247)\r\n\tat org.glassfish.jersey.message.internal.OutboundMessageContext.close(OutboundMessageContext.java:842)\r\n\tat org.glassfish.jersey.server.ContainerResponse.close(ContainerResponse.java:389)\r\n        ....\r\n        \r\n```\r\n\r\n### IllegalArgumentException: setContentLength(0) when already written 628\r\n\r\nFull stacktrace [here](https://github.com/killbill/killbill-platform/issues/126#issuecomment-1350614591).\r\n```log\r\njava.lang.IllegalArgumentException: setContentLength(0) when already written 628\r\n\tat org.eclipse.jetty.server.Response.setContentLength(Response.java:949)\r\n\tat javax.servlet.ServletResponseWrapper.setContentLength(ServletResponseWrapper.java:116)\r\n\tat javax.servlet.ServletResponseWrapper.setContentLength(ServletResponseWrapper.java:116)\r\n\tat org.glassfish.jersey.servlet.internal.ResponseWriter.writeResponseStatusAndHeaders(ResponseWriter.java:122)\r\n\tat org.killbill.billing.server.filters.KillbillMDCInsertingServletFilter$Adapter.writeResponseStatusAndHeaders(KillbillMDCInsertingServletFilter.java:71)\r\n\tat org.killbill.billing.server.filters.RequestDataFilter$Adapter.writeResponseStatusAndHeaders(RequestDataFilter.java:106)\r\n\tat org.glassfish.jersey.server.ServerRuntime$Responder$1.getOutputStream(ServerRuntime.java:632)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commitStream(CommittingOutputStream.java:171)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.flushBuffer(CommittingOutputStream.java:276)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.commit(CommittingOutputStream.java:232)\r\n\tat org.glassfish.jersey.message.internal.CommittingOutputStream.close(CommittingOutputStream.java:247)\r\n\t....\r\n```",
+  "pull_request_urls": [
+   "https://github.com/killbill/killbill/pull/2169",
+   "https://github.com/killbill/killbill-platform/pull/189"
+  ],
+  "snapshot": {
+   "killbill": "80fa7499d8976fe246cd887beb2b55674b0dab26",
+   "killbill-cloud": "af15cdd9ee041ee75bf5081dadfc21110945bec7",
+   "killbill-platform": "e52f2501fc80ca4d756bc77b2d61b170ddb5ec2e"
+  },
+  "required_modules": [
+   "killbill:killbill-profiles-killbill"
+  ],
+  "required_files": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "build_only_modules": [],
+  "changed_files": [
+   {
+    "pull_request": "killbill/killbill#2169",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/filters/EventStreamResponseFilter.java",
+    "status": "added",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 100
+   },
+   {
+    "pull_request": "killbill/killbill#2169",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 4
+   },
+   {
+    "pull_request": "killbill/killbill#2169",
+    "repo": "killbill",
+    "path": "profiles/killbill/src/test/java/org/killbill/billing/server/filters/TestEventStreamResponseFilter.java",
+    "status": "added",
+    "role": "test",
+    "module": "killbill:killbill-profiles-killbill",
+    "exists_at_pin": true,
+    "changed_lines": 160
+   },
+   {
+    "pull_request": "killbill/killbill-platform#189",
+    "repo": "killbill-platform",
+    "path": "osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java",
+    "status": "modified",
+    "role": "main",
+    "module": "killbill-platform:killbill-platform-osgi-bundles-logger",
+    "exists_at_pin": true,
+    "changed_lines": 7
+   }
+  ],
+  "seed_file": "killbill-platform/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java",
+  "seed_module": "killbill-platform:killbill-platform-osgi-bundles-logger",
+  "seed_diff": "diff --git a/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java b/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java\nindex 812eee2f..c2e90d36 100644\n--- a/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java\n+++ b/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java\n@@ -34,6 +34,9 @@ import org.killbill.commons.concurrent.Executors;\n \n public class LogsSseHandler implements Sse.Handler, Closeable {\n \n+    private static final long INITIAL_DELAY_MS = 200;\n+    private static final long PERIOD_MS = 1000;\n+\n     private final LogEntriesManager logEntriesManager;\n     private final ScheduledExecutorService scheduledExecutorService;\n \n@@ -54,7 +57,7 @@ public class LogsSseHandler implements Sse.Handler, Closeable {\n         final UUID cacheId = UUID.fromString(sse.id());\n         logEntriesManager.subscribe(cacheId, lastEventId);\n \n-        final AtomicReference<UUID> lastLogId = new AtomicReference<UUID>();\n+        final AtomicReference<UUID> lastLogId = new AtomicReference<>();\n         final ScheduledFuture<?> future = scheduledExecutorService.scheduleAtFixedRate(new Runnable() {\n             @Override\n             public void run() {\n@@ -71,7 +74,7 @@ public class LogsSseHandler implements Sse.Handler, Closeable {\n                     }\n                 }\n             }\n-        }, 0, 1, TimeUnit.SECONDS);\n+        }, INITIAL_DELAY_MS, PERIOD_MS, TimeUnit.MILLISECONDS);\n \n         sse.onClose(new Throwing.Runnable() {\n             @Override"
+ }
+]

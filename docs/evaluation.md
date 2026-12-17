@@ -8,7 +8,7 @@ sets it, across the three repositories?
 `eval/impact_tasks.json` holds five settings. They were drawn with a fixed random seed from the 36 `@Config`
 properties that are defined in Java, referenced from another repository and used in 3 to 12 other files. The answer for
 each is every non-test file that calls the getter or names the property, its `KB_` form or the environment variable
-mapped to it. Each answer was checked by hand against the pinned commits. Comments do not count.
+mapped to it. Each answer was curated by me together with an agent against the pinned commits. Comments do not count.
 
 ## Arms
 

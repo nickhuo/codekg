@@ -1,0 +1,108 @@
+[
+ {
+  "id": "q01_db_url",
+  "question": "If the deployment environment variable KILLBILL_DAO_URL changes, what is affected? Name the configuration property it maps to, the module that reads it, whether it affects the plugins' database connection, and whether it affects Kaui.",
+  "facts": [
+   "It maps to the property org.killbill.dao.url",
+   "The killbill-platform-server module reads it for the main data source",
+   "The plugin (OSGi) data source also uses it by default, unless KILLBILL_OSGI_DAO_URL is set",
+   "Kaui is not affected; it uses its own KAUI_CONFIG_DAO_URL"
+  ]
+ },
+ {
+  "id": "q02_publishers",
+  "question": "Which Maven modules publish events to the internal event bus? List all of them.",
+  "facts": [
+   "killbill-account",
+   "killbill-entitlement",
+   "killbill-invoice",
+   "killbill-overdue",
+   "killbill-payment",
+   "killbill-subscription",
+   "killbill-tenant",
+   "killbill-util"
+  ]
+ },
+ {
+  "id": "q03_subscribers",
+  "question": "After InvoiceCreationInternalEvent is published, which modules receive it? Include modules that subscribe to it directly and modules that subscribe to all internal events.",
+  "facts": [
+   "killbill-invoice subscribes directly",
+   "killbill-payment subscribes directly",
+   "killbill-overdue subscribes directly",
+   "killbill-beatrix receives it by subscribing to all internal events",
+   "killbill-jaxrs receives it by subscribing to all internal events"
+  ]
+ },
+ {
+  "id": "q04_dependents",
+  "question": "Which Maven modules depend directly on killbill-platform-osgi (not counting test scope)? List all of them.",
+  "facts": [
+   "killbill-beatrix",
+   "killbill-util",
+   "killbill-profiles-killbill",
+   "killbill-platform-server",
+   "killbill-platform-test"
+  ]
+ },
+ {
+  "id": "q05_bundled_props",
+  "question": "In the killbill-server.properties bundled with the Kill Bill server profile (profiles/killbill), what are the queue mode of the main event bus, the queue mode of the main notification queue, the default catalog, and whether test mode is on?",
+  "facts": [
+   "The main event bus queue mode is STICKY_EVENTS",
+   "The main notification queue mode is STICKY_POLLING",
+   "The default catalog is SpyCarAdvanced.xml",
+   "Test mode is on (true)"
+  ]
+ },
+ {
+  "id": "q06_ci_images",
+  "question": "Which Docker images does the docker_ci workflow in killbill-cloud build? Does it push them?",
+  "facts": [
+   "killbill/base",
+   "killbill/killbill",
+   "killbill/kaui",
+   "killbill/mariadb",
+   "killbill/postgresql",
+   "It does not push them; it only checks that they build"
+  ]
+ },
+ {
+  "id": "q07_table",
+  "question": "Which module defines the blocking_states table? What is its history table called? Besides the defining module, which module's scripts operate on this table?",
+  "facts": [
+   "killbill-entitlement defines it",
+   "The history table is blocking_state_history",
+   "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it"
+  ]
+ },
+ {
+  "id": "q08_war_install",
+  "question": "For the latest and the version-tagged killbill/killbill images, when is the Kill Bill WAR installed, by which tool, and which Maven artifact is installed?",
+  "facts": [
+   "The latest image installs it when the container starts",
+   "The tagged image installs it when the image is built",
+   "KPM installs it",
+   "The artifact is killbill-profiles-killbill"
+  ]
+ },
+ {
+  "id": "q09_influx",
+  "question": "When started with docker-compose.kb.yml, does Kill Bill report metrics to InfluxDB by default? What target address is configured? Which module does the reporting? Is that module in the default plugin bundles (defaultbundles)?",
+  "facts": [
+   "It does not report by default (KILLBILL_METRICS_INFLUXDB=false)",
+   "The target address is host.docker.internal:8086",
+   "killbill-platform-osgi-bundles-influxdb does the reporting",
+   "It is not in the default bundles, which contain only kpm, logger and metrics"
+  ]
+ },
+ {
+  "id": "q10_rest",
+  "question": "Which class provides the account REST endpoints, in which module, and what is the full base path?",
+  "facts": [
+   "The AccountResource class",
+   "It is in the killbill-jaxrs module",
+   "The base path is /1.0/kb/accounts"
+  ]
+ }
+]
