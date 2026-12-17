@@ -46,7 +46,8 @@ The graph can already answer three kinds of question:
   starts) → service → database.
 
 **Browse the graph: <https://codekg-graph.vercel.app/>**, filterable by subsystem, node type, plane and relation
-type. The same page is written locally to `output/report.html`.
+type. The same page is written locally to `output/report.html`. The output from the recorded run is committed in
+[`results/`](results/): [`graph.json`](results/graph.json) and [`report.html`](results/report.html).
 
 [![The graph report: modules grouped by subsystem, with build and deploy nodes](docs/images/graph-report.png)](https://codekg-graph.vercel.app/)
 
