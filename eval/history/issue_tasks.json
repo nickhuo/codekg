@@ -1,0 +1,152 @@
+[
+ {
+  "id": "t01_sse_plugin_stream",
+  "category": "cross_repo",
+  "issue": "killbill/killbill-platform#126",
+  "pull_requests": [
+   "killbill/killbill#2169",
+   "killbill/killbill-platform#189"
+  ],
+  "required_modules": [
+   "killbill-platform:killbill-platform-osgi-bundles-logger",
+   "killbill:killbill-profiles-killbill"
+  ],
+  "required_files": [
+   "killbill-platform/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogsSseHandler.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/filters/EventStreamResponseFilter.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ]
+ },
+ {
+  "id": "t02_plugin_startup_failure",
+  "category": "cross_repo",
+  "issue": "killbill/killbill#1911",
+  "pull_requests": [
+   "killbill/killbill-platform#148"
+  ],
+  "required_modules": [
+   "killbill-platform:killbill-platform-lifecycle",
+   "killbill-platform:killbill-platform-server"
+  ],
+  "required_files": [
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/DefaultLifecycle.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/config/LifecycleConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java"
+  ]
+ },
+ {
+  "id": "t03_healthcheck_osgi_service",
+  "category": "cross_module",
+  "issue": "killbill/killbill-platform#145",
+  "pull_requests": [
+   "killbill/killbill-platform#180"
+  ],
+  "required_modules": [
+   "killbill-platform:killbill-platform-osgi",
+   "killbill-platform:killbill-platform-osgi-bundles-lib-killbill"
+  ],
+  "required_files": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java"
+  ]
+ },
+ {
+  "id": "t04_plugins_endpoint_error",
+  "category": "single_module",
+  "issue": "killbill/killbill#2205",
+  "pull_requests": [
+   "killbill/killbill#2217"
+  ],
+  "required_modules": [
+   "killbill:killbill-jaxrs"
+  ],
+  "required_files": [
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/PluginResource.java"
+  ]
+ },
+ {
+  "id": "t05_role_definitions_api",
+  "category": "cross_module",
+  "issue": "killbill/killbill#2250",
+  "pull_requests": [
+   "killbill/killbill#2271"
+  ],
+  "required_modules": [
+   "killbill:killbill-jaxrs",
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/SecurityResource.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/dao/DefaultUserDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/dao/RolesPermissionsSqlDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/dao/UserDao.java",
+   "killbill/util/src/main/resources/org/killbill/billing/util/security/shiro/dao/RolesPermissionsSqlDao.sql.stg"
+  ]
+ },
+ {
+  "id": "t06_payment_retries",
+  "category": "cross_domain",
+  "issue": "killbill/killbill#1829",
+  "pull_requests": [
+   "killbill/killbill#2104"
+  ],
+  "required_modules": [
+   "killbill:killbill-payment"
+  ],
+  "required_files": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/api/DefaultAdminPaymentApi.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ]
+ },
+ {
+  "id": "t07_park_on_invoice_failure",
+  "category": "design",
+  "issue": "killbill/killbill#2208",
+  "pull_requests": [
+   "killbill/killbill#2213"
+  ],
+  "required_modules": [
+   "killbill:killbill-invoice",
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceListener.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/ParkedAccountsManager.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/notification/DefaultNextBillingDateNotifier.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/config/definition/InvoiceConfig.java"
+  ]
+ },
+ {
+  "id": "t08_ldap_realm_regression",
+  "category": "single_module",
+  "issue": "killbill/killbill#2102",
+  "pull_requests": [
+   "killbill/killbill#2105"
+  ],
+  "required_modules": [
+   "killbill:killbill-util"
+  ],
+  "required_files": [
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java"
+  ]
+ },
+ {
+  "id": "t09_kpm_overrides",
+  "category": "deploy",
+  "issue": "killbill/killbill-cloud#302",
+  "pull_requests": [
+   "killbill/killbill-cloud#303"
+  ],
+  "required_modules": [
+   "killbill-cloud:kpm"
+  ],
+  "required_files": [
+   "killbill-cloud/kpm/lib/kpm/tasks.rb"
+  ]
+ }
+]
