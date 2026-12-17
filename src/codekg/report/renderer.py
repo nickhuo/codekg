@@ -50,7 +50,6 @@ def render_html_report(kg: KnowledgeGraph, out_path: Path) -> None:
         )
 
     html = template.render(
-        schema_version=kg.schema_version,
         repos=kg.repos,
         node_count=len(kg.nodes),
         edge_count=len(kg.edges),

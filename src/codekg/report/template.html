@@ -5,161 +5,504 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Codebase Knowledge Graph Report</title>
   <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
+  <script src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
+  <script src="https://unpkg.com/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; }
-    header { padding: 12px 20px; background: #1e293b; border-bottom: 1px solid #334155; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    header h1 { margin: 0; font-size: 18px; color: #f8fafc; }
-    .stats { display: flex; gap: 12px; font-size: 13px; color: #cbd5e1; }
-    .badge { background: #334155; padding: 4px 10px; border-radius: 999px; }
-    .controls { padding: 10px 20px; background: #162032; border-bottom: 1px solid #334155; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-    .controls input, .controls select, .controls button { background: #0f172a; color: #e2e8f0; border: 1px solid #475569; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
-    .controls button { cursor: pointer; background: #2563eb; border-color: #2563eb; }
-    .controls button:hover { background: #1d4ed8; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #e2e8f0; display: flex; flex-direction: column; height: 100vh; font-size: 13px; }
+    header { padding: 10px 16px; background: #111827; border-bottom: 1px solid #1f2937; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 16px; color: #f8fafc; font-weight: 600; }
+    .stats { display: flex; gap: 8px; color: #94a3b8; flex-wrap: wrap; }
+    .badge { background: #1f2937; padding: 3px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; }
     main { flex: 1; display: flex; min-height: 0; }
-    #cy { flex: 1; height: 100%; }
-    #inspector { width: 340px; background: #1e293b; border-left: 1px solid #334155; padding: 16px; overflow-y: auto; font-size: 13px; }
-    #inspector h2 { margin: 0 0 8px 0; font-size: 15px; color: #f8fafc; word-break: break-all; }
-    .kv { margin-bottom: 8px; }
-    .kv strong { color: #94a3b8; display: block; font-size: 11px; text-transform: uppercase; }
-    pre { background: #0f172a; padding: 8px; border-radius: 6px; overflow-x: auto; font-size: 11px; color: #93c5fd; }
+    #sidebar { width: 260px; background: #111827; border-right: 1px solid #1f2937; padding: 12px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    #sidebar h3 { margin: 0 0 6px 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #64748b; display: flex; justify-content: space-between; }
+    #sidebar h3 a { color: #60a5fa; cursor: pointer; text-transform: none; letter-spacing: 0; }
+    .row { display: flex; align-items: center; gap: 8px; padding: 3px 4px; border-radius: 4px; cursor: pointer; user-select: none; }
+    .row:hover { background: #1f2937; }
+    .row input { margin: 0; accent-color: #3b82f6; }
+    .row .name { flex: 1; }
+    .row .count { color: #64748b; font-variant-numeric: tabular-nums; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+    .edge-swatch { width: 14px; height: 2px; flex: none; }
+    input[type=text], select { width: 100%; background: #0b1120; color: #e2e8f0; border: 1px solid #334155; padding: 6px 8px; border-radius: 6px; font-size: 13px; }
+    button { background: #1f2937; color: #e2e8f0; border: 1px solid #334155; padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+    button:hover { background: #273449; }
+    .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    #canvas { flex: 1; position: relative; min-width: 0; }
+    #cy { position: absolute; inset: 0; }
+    #status { position: absolute; left: 12px; bottom: 10px; color: #64748b; font-size: 12px; pointer-events: none; }
+    #focusBar { position: absolute; left: 12px; top: 10px; background: #1e3a8a; color: #dbeafe; padding: 5px 10px; border-radius: 6px; display: none; gap: 8px; align-items: center; }
+    #focusBar button { padding: 2px 8px; }
+    #inspector { width: 360px; background: #111827; border-left: 1px solid #1f2937; padding: 14px 16px; overflow-y: auto; }
+    #inspector h2 { margin: 0 0 4px 0; font-size: 15px; color: #f8fafc; word-break: break-word; }
+    .sub { color: #94a3b8; margin-bottom: 12px; word-break: break-all; }
+    .kv { margin-bottom: 10px; }
+    .kv > strong { color: #64748b; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+    .rel-group { margin: 6px 0 10px; }
+    .rel-group .hdr { color: #94a3b8; font-size: 12px; margin-bottom: 2px; }
+    .rel { display: flex; gap: 6px; align-items: center; padding: 2px 4px; border-radius: 4px; cursor: pointer; }
+    .rel:hover { background: #1f2937; }
+    .rel .t { color: #64748b; font-size: 11px; margin-left: auto; flex: none; }
+    .rel span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    details summary { cursor: pointer; color: #94a3b8; margin: 8px 0 4px; }
+    pre { background: #0b1120; padding: 8px; border-radius: 6px; overflow-x: auto; font-size: 11px; color: #93c5fd; margin: 0; }
+    .hint { color: #64748b; line-height: 1.5; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Codebase Knowledge Graph (v{{ schema_version }})</h1>
+    <h1>Codebase Knowledge Graph</h1>
     <div class="stats">
-      <span class="badge">Nodes: {{ node_count }}</span>
-      <span class="badge">Edges: {{ edge_count }}</span>
+      <span class="badge">{{ node_count }} nodes</span>
+      <span class="badge">{{ edge_count }} edges</span>
       {% for p, c in plane_counts.items() %}
-      <span class="badge">{{ p }}: {{ c }}</span>
+      <span class="badge">{{ p }} {{ c }}</span>
       {% endfor %}
       {% if run_metrics.get('llm_cost_usd') is not none %}
-      <span class="badge">LLM Cost: ${{ run_metrics.get('llm_cost_usd') }}</span>
+      <span class="badge">LLM ${{ "%.2f"|format(run_metrics.get('llm_cost_usd')) }}</span>
       {% endif %}
     </div>
   </header>
 
-  <div class="controls">
-    <input id="search" type="text" placeholder="Search node ID or name..." />
-    <select id="planeFilter">
-      <option value="all">All Planes</option>
-      <option value="design">design</option>
-      <option value="build">build</option>
-      <option value="deploy">deploy</option>
-    </select>
-    <button id="relayout">Re-layout</button>
-    <button id="fit">Fit View</button>
-  </div>
-
   <main>
-    <div id="cy"></div>
-    <aside id="inspector">
-      <h2>Inspector</h2>
-      <p style="color:#94a3b8;">Click any node or edge to inspect its provenance, summary, and properties.</p>
-      <div class="kv">
-        <strong>Pinned Repos</strong>
-        <pre>{{ repos | tojson(indent=2) }}</pre>
+    <aside id="sidebar">
+      <div>
+        <input id="search" type="text" placeholder="Search name or ID, Enter to jump" />
       </div>
-      <div class="kv">
-        <strong>Run Metrics</strong>
-        <pre>{{ run_metrics | tojson(indent=2) }}</pre>
+      <div>
+        <h3>Subsystem</h3>
+        <select id="subsystem"><option value="">All subsystems</option></select>
+        <label class="row" style="margin-top:6px"><input type="checkbox" id="group" checked /><span class="name">Group modules by subsystem</span></label>
+      </div>
+      <div>
+        <h3>Node types <a id="typesAll">all</a></h3>
+        <div id="types"></div>
+      </div>
+      <div>
+        <h3>Planes</h3>
+        <div id="planes"></div>
+      </div>
+      <div>
+        <h3>Edge types <a id="edgesAll">all</a></h3>
+        <div id="edgeTypes"></div>
+      </div>
+      <div>
+        <label class="row"><input type="checkbox" id="hideOrphans" checked /><span class="name">Hide nodes with no visible edge</span></label>
+        <label class="row"><input type="checkbox" id="edgeLabels" /><span class="name">Show all edge labels</span></label>
+      </div>
+      <div class="btns">
+        <button id="relayout">Re-layout</button>
+        <button id="fit">Fit view</button>
       </div>
     </aside>
+
+    <div id="canvas">
+      <div id="cy"></div>
+      <div id="focusBar"><span id="focusText"></span><button id="clearFocus">Clear</button></div>
+      <div id="status"></div>
+    </div>
+
+    <aside id="inspector"></aside>
   </main>
 
   <script>
     const elements = {{ elements_json | safe }};
-    const planeColors = {
-      design: '#3b82f6',
-      build: '#f59e0b',
-      deploy: '#10b981',
-      cross_plane: '#a855f7'
+    const repos = {{ repos | tojson }};
+    const runMetrics = {{ run_metrics | tojson }};
+
+    const typeStyle = {
+      Repository:      { color: '#e2e8f0', shape: 'round-rectangle', size: 34 },
+      Subsystem:       { color: '#c084fc', shape: 'round-rectangle', size: 30 },
+      CodeModule:      { color: '#60a5fa', shape: 'ellipse',         size: 20 },
+      Interface:       { color: '#22d3ee', shape: 'diamond',         size: 16 },
+      Event:           { color: '#f472b6', shape: 'triangle',        size: 14 },
+      DataStore:       { color: '#a3e635', shape: 'barrel',          size: 14 },
+      BuildPipeline:   { color: '#fbbf24', shape: 'tag',             size: 18 },
+      Artifact:        { color: '#fb923c', shape: 'rectangle',       size: 18 },
+      RuntimeService:  { color: '#34d399', shape: 'round-hexagon',   size: 24 },
+      InfraDependency: { color: '#2dd4bf', shape: 'hexagon',         size: 20 },
+      ConfigItem:      { color: '#94a3b8', shape: 'ellipse',         size: 9 },
     };
+    const edgeColors = {
+      CONTAINS: '#475569', DEPENDS_ON: '#60a5fa', PROVIDES: '#22d3ee', USES: '#f472b6',
+      ACCESSES: '#a3e635', CONFIGURES: '#94a3b8', BUILDS: '#fb923c', RUNS: '#34d399', RELATES_TO: '#c084fc',
+    };
+    const defaultHiddenTypes = new Set(['ConfigItem', 'DataStore', 'Event']);
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const count = (items, key) => items.reduce((acc, x) => (acc[x.data[key]] = (acc[x.data[key]] || 0) + 1, acc), {});
+
+    const nodeEls = elements.filter(e => !e.data.source);
+    const edgeEls = elements.filter(e => e.data.source);
+    const typeCounts = count(nodeEls, 'type');
+    const planeCounts = count(nodeEls, 'plane');
+    const edgeTypeCounts = count(edgeEls, 'label');
+    const typeById = Object.fromEntries(nodeEls.map(n => [n.data.id, n.data.type]));
+
+    const subsystemOf = {};
+    edgeEls.forEach(e => {
+      if (e.data.label === 'CONTAINS' && typeById[e.data.source] === 'Subsystem') {
+        subsystemOf[e.data.target] = e.data.source;
+        e.data.membership = true;
+      }
+    });
+    const degree = {};
+    edgeEls.forEach(e => { degree[e.data.source] = (degree[e.data.source] || 0) + 1; degree[e.data.target] = (degree[e.data.target] || 0) + 1; });
+    nodeEls.forEach(n => {
+      const base = (typeStyle[n.data.type] || { size: 14 }).size;
+      n.data.size = base + Math.min(18, Math.sqrt(degree[n.data.id] || 0) * 2);
+    });
+
+    function checkboxList(container, counts, colorOf, isEdge, checkedOf) {
+      const el = document.getElementById(container);
+      Object.keys(counts).sort((a, b) => counts[b] - counts[a]).forEach(k => {
+        const row = document.createElement('label');
+        row.className = 'row';
+        const swatch = colorOf ? `<span class="${isEdge ? 'edge-swatch' : 'swatch'}" style="background:${colorOf(k)}"></span>` : '';
+        row.innerHTML = `<input type="checkbox" value="${esc(k)}" ${checkedOf(k) ? 'checked' : ''}/>${swatch}<span class="name">${esc(k)}</span><span class="count">${counts[k]}</span>`;
+        el.appendChild(row);
+      });
+      el.addEventListener('change', refresh);
+    }
+    checkboxList('types', typeCounts, t => (typeStyle[t] || {}).color || '#64748b', false, t => !defaultHiddenTypes.has(t));
+    checkboxList('planes', planeCounts, null, false, () => true);
+    checkboxList('edgeTypes', edgeTypeCounts, t => edgeColors[t] || '#475569', true, () => true);
+    const checked = id => new Set([...document.querySelectorAll(`#${id} input:checked`)].map(i => i.value));
+
+    const subsystemSelect = document.getElementById('subsystem');
+    nodeEls.filter(n => n.data.type === 'Subsystem').sort((a, b) => a.data.label.localeCompare(b.data.label)).forEach(n => {
+      subsystemSelect.add(new Option(n.data.label, n.data.id));
+    });
 
     const cy = cytoscape({
       container: document.getElementById('cy'),
       elements,
+      wheelSensitivity: 0.3,
+      minZoom: 0.05,
+      maxZoom: 4,
       style: [
         {
           selector: 'node',
           style: {
             'label': 'data(label)',
-            'color': '#f8fafc',
-            'font-size': '10px',
+            'color': '#cbd5e1',
+            'font-size': 9,
+            'min-zoomed-font-size': 8,
             'text-valign': 'bottom',
-            'text-margin-y': '4px',
-            'background-color': ele => planeColors[ele.data('plane')] || '#64748b',
-            'width': 24,
-            'height': 24
+            'text-margin-y': 3,
+            'text-wrap': 'ellipsis',
+            'text-max-width': 110,
+            'text-outline-color': '#0b1120',
+            'text-outline-width': 2,
+            'background-color': ele => (typeStyle[ele.data('type')] || {}).color || '#64748b',
+            'shape': ele => (typeStyle[ele.data('type')] || {}).shape || 'ellipse',
+            'width': 'data(size)',
+            'height': 'data(size)',
+            'border-width': 0,
+          }
+        },
+        { selector: 'node[type = "Repository"], node[type = "Subsystem"], node[type = "RuntimeService"]', style: { 'font-size': 12, 'font-weight': 600, 'color': '#f8fafc', 'min-zoomed-font-size': 4 } },
+        {
+          selector: ':parent',
+          style: {
+            'shape': 'round-rectangle',
+            'background-color': '#c084fc',
+            'background-opacity': 0.06,
+            'border-width': 1,
+            'border-color': '#c084fc',
+            'border-opacity': 0.5,
+            'padding': 18,
+            'text-valign': 'top',
+            'text-halign': 'center',
+            'text-margin-y': -4,
+            'font-size': 13,
+            'color': '#e9d5ff',
+            'text-max-width': 400,
           }
         },
         {
           selector: 'edge',
           style: {
-            'width': 1.5,
-            'line-color': ele => planeColors[ele.data('plane')] || '#475569',
-            'target-arrow-color': ele => planeColors[ele.data('plane')] || '#475569',
+            'width': 1,
+            'line-color': ele => edgeColors[ele.data('label')] || '#475569',
+            'target-arrow-color': ele => edgeColors[ele.data('label')] || '#475569',
             'target-arrow-shape': 'triangle',
-            'curve-style': 'bezier',
-            'label': 'data(label)',
-            'font-size': '8px',
-            'color': '#94a3b8',
-            'text-rotation': 'autorotate'
+            'arrow-scale': 0.6,
+            'curve-style': 'straight',
+            'opacity': 0.35,
           }
         },
-        {
-          selector: '.dimmed',
-          style: { 'opacity': 0.12 }
-        }
+        { selector: 'edge.labeled, edge.picked', style: { 'label': 'data(label)', 'font-size': 8, 'color': '#94a3b8', 'text-rotation': 'autorotate', 'text-outline-color': '#0b1120', 'text-outline-width': 2 } },
+        { selector: '.hidden', style: { 'display': 'none' } },
+        { selector: '.faded', style: { 'opacity': 0.08, 'text-opacity': 0 } },
+        { selector: 'edge.hl', style: { 'opacity': 0.95, 'width': 1.8 } },
+        { selector: 'node.match', style: { 'border-width': 3, 'border-color': '#facc15' } },
+        { selector: 'node:selected', style: { 'border-width': 3, 'border-color': '#f8fafc' } },
       ],
-      layout: { name: 'cose', animate: false }
     });
 
-    const inspector = document.getElementById('inspector');
-    cy.on('tap', 'node', evt => {
-      const d = evt.target.data();
-      inspector.innerHTML = `
-        <h2>${d.label}</h2>
-        <div class="kv"><strong>ID</strong>${d.id}</div>
-        <div class="kv"><strong>Plane / Type / Kind</strong>${d.plane} / ${d.type} / ${d.kind || '-'}</div>
-        <div class="kv"><strong>Provenance</strong>${d.method} (${d.extractor})</div>
-        <div class="kv"><strong>Summary</strong>${d.summary || '<em>None</em>'}</div>
-        <div class="kv"><strong>Evidence</strong><pre>${JSON.stringify(d.evidence, null, 2)}</pre></div>
-        <div class="kv"><strong>Properties</strong><pre>${JSON.stringify(d.properties, null, 2)}</pre></div>
-      `;
-    });
+    let focus = null;
 
-    cy.on('tap', 'edge', evt => {
-      const d = evt.target.data();
-      inspector.innerHTML = `
-        <h2>${d.label}</h2>
-        <div class="kv"><strong>Edge ID</strong>${d.id}</div>
-        <div class="kv"><strong>Plane / Method</strong>${d.plane} / ${d.method}</div>
-        <div class="kv"><strong>Description</strong>${d.description || '<em>None</em>'}</div>
-      `;
-    });
-
-    function applyFilters() {
-      const q = document.getElementById('search').value.trim().toLowerCase();
-      const plane = document.getElementById('planeFilter').value;
-      cy.elements().removeClass('dimmed');
-      cy.nodes().forEach(n => {
-        const matchPlane = plane === 'all' || n.data('plane') === plane;
-        const matchQuery = !q || n.data('id').toLowerCase().includes(q) || n.data('label').toLowerCase().includes(q);
-        if (!matchPlane || !matchQuery) n.addClass('dimmed');
-      });
-      cy.edges().forEach(e => {
-        if (e.source().hasClass('dimmed') || e.target().hasClass('dimmed')) {
-          e.addClass('dimmed');
-        }
+    function applyGrouping() {
+      const group = document.getElementById('group').checked;
+      cy.batch(() => {
+        cy.nodes('[type = "CodeModule"]').forEach(n => {
+          const parent = group ? (subsystemOf[n.id()] || null) : null;
+          if ((n.data('parent') || null) !== parent) n.move({ parent });
+        });
       });
     }
 
-    document.getElementById('search').addEventListener('input', applyFilters);
-    document.getElementById('planeFilter').addEventListener('change', applyFilters);
-    document.getElementById('relayout').addEventListener('click', () => cy.layout({ name: 'cose', animate: false }).run());
-    document.getElementById('fit').addEventListener('click', () => cy.fit());
+    function computeVisible() {
+      const types = checked('types');
+      const planes = checked('planes');
+      const edgeTypes = checked('edgeTypes');
+      const group = document.getElementById('group').checked;
+      const subsystem = subsystemSelect.value;
+      const q = document.getElementById('search').value.trim().toLowerCase();
+
+      let nodes = cy.nodes().filter(n => {
+        if (group && n.data('type') === 'Subsystem') return false;
+        return types.has(n.data('type')) && planes.has(n.data('plane'));
+      });
+
+      if (subsystem) {
+        const sub = cy.getElementById(subsystem);
+        const modules = cy.nodes().filter(n => subsystemOf[n.id()] === subsystem);
+        const core = modules.union(sub);
+        nodes = nodes.intersection(core.union(core.neighborhood().nodes()));
+      }
+      if (focus) {
+        let region = cy.getElementById(focus.id);
+        for (let i = 0; i < focus.depth; i++) {
+          region = region.union(region.neighborhood().nodes().intersection(nodes));
+        }
+        nodes = nodes.intersection(region);
+      }
+
+      let edges = cy.edges().filter(e =>
+        edgeTypes.has(e.data('label')) &&
+        !(group && e.data('membership')) &&
+        nodes.contains(e.source()) && nodes.contains(e.target())
+      );
+
+      if (document.getElementById('hideOrphans').checked) {
+        const keep = edges.connectedNodes();
+        nodes = nodes.filter(n => keep.contains(n) || (focus && n.id() === focus.id) || (q && matches(n, q)));
+      }
+
+      if (group) {
+        const parents = nodes.parent();
+        nodes = nodes.union(parents);
+      }
+      return { nodes, edges };
+    }
+
+    const matches = (n, q) => n.id().toLowerCase().includes(q) || String(n.data('label')).toLowerCase().includes(q);
+
+    function refresh(relayout = true) {
+      applyGrouping();
+      const { nodes, edges } = computeVisible();
+      const visible = nodes.union(edges);
+      cy.batch(() => {
+        cy.elements().addClass('hidden');
+        visible.removeClass('hidden');
+        cy.edges().toggleClass('labeled', document.getElementById('edgeLabels').checked);
+      });
+      highlightSearch();
+      clearHighlight();
+      document.getElementById('status').textContent = `${nodes.filter(n => !n.isParent()).length} nodes · ${edges.length} edges shown`;
+      updateFocusBar();
+      if (relayout !== false) runLayout();
+    }
+
+    function runLayout() {
+      const visible = cy.elements().not('.hidden');
+      visible.layout({
+        name: 'fcose',
+        quality: 'proof',
+        randomize: true,
+        animate: false,
+        nodeDimensionsIncludeLabels: false,
+        packComponents: true,
+        nodeRepulsion: () => 20000,
+        idealEdgeLength: e => e.data('label') === 'CONTAINS' ? 60 : 110,
+        edgeElasticity: () => 0.35,
+        nestingFactor: 0.2,
+        gravity: 0.25,
+        gravityCompound: 1.5,
+        nodeSeparation: 90,
+        numIter: 5000,
+        tile: true,
+        tilingPaddingVertical: 14,
+        tilingPaddingHorizontal: 14,
+        fit: false,
+      }).run();
+      fitVisible();
+    }
+
+    function fitVisible() {
+      const visible = cy.elements().not('.hidden');
+      cy.fit(visible, 40);
+      if (cy.zoom() > 1.3) {
+        cy.zoom(1.3);
+        cy.center(visible);
+      }
+    }
+
+    function highlightSearch() {
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      cy.nodes().removeClass('match');
+      if (!q) return cy.collection();
+      const hits = cy.nodes().not('.hidden').filter(n => !n.isParent() && matches(n, q));
+      hits.addClass('match');
+      return hits;
+    }
+
+    function clearHighlight() {
+      cy.elements().removeClass('faded hl picked');
+    }
+
+    function highlight(node) {
+      clearHighlight();
+      const neighbourhood = node.closedNeighborhood().not('.hidden');
+      const hood = neighbourhood.union(neighbourhood.nodes().ancestors());
+      cy.elements().not('.hidden').not(hood).addClass('faded');
+      hood.edges().addClass('hl');
+    }
+
+    function updateFocusBar() {
+      const bar = document.getElementById('focusBar');
+      if (!focus) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      document.getElementById('focusText').innerHTML = `Focused on <b>${esc(cy.getElementById(focus.id).data('label'))}</b> · ${focus.depth} hop${focus.depth > 1 ? 's' : ''}`;
+    }
+
+    function setFocus(id, depth) {
+      focus = { id, depth };
+      refresh();
+      const n = cy.getElementById(id);
+      n.select();
+      showNode(n);
+    }
+
+    const inspector = document.getElementById('inspector');
+
+    function showOverview() {
+      inspector.innerHTML = `
+        <h2>Inspector</h2>
+        <p class="hint">Click a node to highlight its neighbours and list its relations. Double-click a node to show only its neighbourhood. Click empty space to clear.</p>
+        <p class="hint">The default view hides ConfigItem, DataStore and Event nodes (${[...defaultHiddenTypes].reduce((s, t) => s + (typeCounts[t] || 0), 0)}). Tick them under Node types, ideally after choosing a subsystem.</p>
+        <details><summary>Pinned repos</summary><pre>${esc(JSON.stringify(repos, null, 2))}</pre></details>
+        <details><summary>Run metrics</summary><pre>${esc(JSON.stringify(runMetrics, null, 2))}</pre></details>`;
+    }
+
+    function relationRows(edges, otherEnd) {
+      const byType = {};
+      edges.forEach(e => (byType[e.data('label')] = byType[e.data('label')] || []).push(e));
+      return Object.keys(byType).sort().map(t => `
+        <div class="rel-group">
+          <div class="hdr"><span class="edge-swatch" style="display:inline-block;vertical-align:middle;background:${edgeColors[t] || '#475569'}"></span> ${esc(t)} (${byType[t].length})</div>
+          ${byType[t].map(e => {
+            const o = otherEnd(e);
+            const hidden = o.hasClass('hidden') ? ' style="opacity:.5" title="hidden by current filters"' : '';
+            return `<div class="rel" data-id="${esc(o.id())}"${hidden}><span class="swatch" style="background:${(typeStyle[o.data('type')] || {}).color || '#64748b'}"></span><span class="n">${esc(o.data('label'))}</span><span class="t">${esc(o.data('type'))}</span></div>`;
+          }).join('')}
+        </div>`).join('');
+    }
+
+    function showNode(n) {
+      const d = n.data();
+      const out = n.outgoers('edge');
+      const inc = n.incomers('edge');
+      const sub = subsystemOf[d.id] ? cy.getElementById(subsystemOf[d.id]).data('label') : null;
+      inspector.innerHTML = `
+        <h2>${esc(d.label)}</h2>
+        <div class="sub">${esc(d.type)}${d.kind ? ' · ' + esc(d.kind) : ''} · ${esc(d.plane)}${sub ? ' · ' + esc(sub) : ''}</div>
+        <div class="btns" style="margin-bottom:12px">
+          <button data-focus="1">Focus 1 hop</button>
+          <button data-focus="2">Focus 2 hops</button>
+        </div>
+        ${d.summary ? `<div class="kv"><strong>Summary</strong>${esc(d.summary)}</div>` : ''}
+        <div class="kv"><strong>Outgoing (${out.length})</strong>${relationRows(out, e => e.target()) || '<span class="hint">none</span>'}</div>
+        <div class="kv"><strong>Incoming (${inc.length})</strong>${relationRows(inc, e => e.source()) || '<span class="hint">none</span>'}</div>
+        <div class="kv"><strong>Provenance</strong>${esc(d.method)} (${esc(d.extractor)})</div>
+        <div class="kv"><strong>ID</strong><span style="word-break:break-all">${esc(d.id)}</span></div>
+        <details><summary>Evidence (${d.evidence.length})</summary><pre>${esc(JSON.stringify(d.evidence, null, 2))}</pre></details>
+        <details><summary>Properties</summary><pre>${esc(JSON.stringify(d.properties, null, 2))}</pre></details>`;
+      inspector.querySelectorAll('[data-focus]').forEach(b => b.addEventListener('click', () => setFocus(d.id, Number(b.dataset.focus))));
+      inspector.querySelectorAll('.rel').forEach(r => r.addEventListener('click', () => {
+        const target = cy.getElementById(r.dataset.id);
+        if (target.hasClass('hidden')) { setFocus(target.id(), 1); return; }
+        cy.elements().unselect();
+        target.select();
+        highlight(target);
+        showNode(target);
+        cy.animate({ center: { eles: target }, duration: 250 });
+      }));
+    }
+
+    function showEdge(e) {
+      const d = e.data();
+      inspector.innerHTML = `
+        <h2>${esc(d.label)}</h2>
+        <div class="sub">${esc(e.source().data('label'))} → ${esc(e.target().data('label'))}</div>
+        <div class="kv"><strong>Plane / Method</strong>${esc(d.plane)} / ${esc(d.method)}</div>
+        <div class="kv"><strong>Description</strong>${d.description ? esc(d.description) : '<span class="hint">none</span>'}</div>
+        <div class="kv"><strong>Edge ID</strong><span style="word-break:break-all">${esc(d.id)}</span></div>`;
+    }
+
+    cy.on('tap', 'node', evt => {
+      const n = evt.target;
+      if (n.isParent()) {
+        subsystemSelect.value = n.id();
+        refresh();
+        return;
+      }
+      highlight(n);
+      showNode(n);
+    });
+    cy.on('dbltap', 'node', evt => { if (!evt.target.isParent()) setFocus(evt.target.id(), 1); });
+    cy.on('tap', 'edge', evt => {
+      clearHighlight();
+      evt.target.addClass('hl picked');
+      cy.elements().not('.hidden').not(evt.target.connectedNodes().union(evt.target)).addClass('faded');
+      showEdge(evt.target);
+    });
+    cy.on('tap', evt => { if (evt.target === cy) { clearHighlight(); showOverview(); } });
+
+    document.getElementById('search').addEventListener('input', () => refresh(false));
+    document.getElementById('search').addEventListener('keydown', ev => {
+      if (ev.key !== 'Enter') return;
+      const hits = highlightSearch();
+      if (hits.length) {
+        const n = hits[0];
+        cy.elements().unselect();
+        n.select();
+        highlight(n);
+        showNode(n);
+        cy.animate({ fit: { eles: n.closedNeighborhood(), padding: 80 }, duration: 300 });
+      }
+    });
+    subsystemSelect.addEventListener('change', () => { focus = null; refresh(); });
+    ['group', 'hideOrphans'].forEach(id => document.getElementById(id).addEventListener('change', refresh));
+    document.getElementById('edgeLabels').addEventListener('change', () => refresh(false));
+    document.getElementById('clearFocus').addEventListener('click', () => { focus = null; refresh(); });
+    document.getElementById('relayout').addEventListener('click', runLayout);
+    document.getElementById('fit').addEventListener('click', fitVisible);
+    const toggleAll = id => () => {
+      const boxes = [...document.querySelectorAll(`#${id} input`)];
+      const target = !boxes.every(b => b.checked);
+      boxes.forEach(b => (b.checked = target));
+      refresh();
+    };
+    document.getElementById('typesAll').addEventListener('click', toggleAll('types'));
+    document.getElementById('edgesAll').addEventListener('click', toggleAll('edgeTypes'));
+
+    showOverview();
+    refresh();
   </script>
 </body>
 </html>
