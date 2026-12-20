@@ -11,6 +11,7 @@ from codekg.agent.orchestrator import enrich_graph
 from codekg.agent.runner import recorded_runner
 from codekg.evaluation.harbor_summary import load_trials, summarize_trials
 from codekg.evaluation.harbor_tasks import (
+    build_files_image,
     build_image,
     load_pull_request_tasks,
     load_tasks,
@@ -18,7 +19,7 @@ from codekg.evaluation.harbor_tasks import (
     write_job,
     write_tasks,
 )
-from codekg.evaluation.qa import load_questions, prepare_folders, run_all, summarize
+from codekg.evaluation.qa import load_questions, render_graph, write_qa_tasks
 from codekg.evaluation.setting_tasks import draw_setting_tasks
 from codekg.extractors.skeleton import extract_skeleton, render_skeleton_index
 from codekg.graph.impact import ImpactAnalyzer
@@ -109,10 +110,14 @@ def tasks() -> None:
 
 
 @app.command()
-def harbor(samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1) -> None:
-    """Build one task image per source snapshot and write the Harbor datasets and job file."""
+def harbor(
+    samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1,
+    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to add as the graph_before Q&A arm")] = None,
+) -> None:
+    """Build the task images and write the impact and Q&A datasets and one Harbor job file."""
     ws = load_workspace(CONFIG)
     out = ws.output_dir / "harbor"
+    kg = read_graph(ws.output_dir / "graph.json")
     tasks = [*load_tasks(TASKS), *load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)]
     built: dict[str, str] = {}
     images: dict[str, str] = {}
@@ -121,32 +126,22 @@ def harbor(samples: Annotated[int, typer.Option(help="Attempts per task and arm"
         if key not in built:
             built[key] = build_image(ws, DOCKERFILE, task.snapshot)
         images[task.id] = built[key]
-    arms = {"source": None, "graph": read_graph(ws.output_dir / "graph.json")}
-    write_job(out, write_tasks(tasks, arms, images, out / "tasks"), samples)
-
-
-@app.command()
-def qa(
-    samples: Annotated[int, typer.Option(help="Answers per question and arm")] = 3,
-    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to compare as the graph_before arm")] = None,
-) -> None:
-    """Answer the fact questions with only the graph, only the source or nothing, and grade each answer."""
-    load_dotenv()
-    ws = load_workspace(CONFIG)
-    check_pins(ws)
-    out = ws.output_dir / "qa"
-    graphs = {"graph": read_graph(ws.output_dir / "graph.json")}
+    qa_images = {
+        "graph": build_files_image(DOCKERFILE, {"graph.md": render_graph(kg)}),
+        "source": build_image(ws, DOCKERFILE, {}),
+        "none": build_files_image(DOCKERFILE, {}),
+    }
     if baseline is not None:
-        graphs["graph_before"] = read_graph(baseline)
-    questions = load_questions(QUESTIONS)
-    runs = asyncio.run(run_all(questions, prepare_folders(ws, graphs, out), samples, out))
-    summary = summarize(questions, runs)
-    (out / "summary.md").write_text(summary, encoding="utf-8")
-    typer.echo(summary)
+        qa_images["graph_before"] = build_files_image(DOCKERFILE, {"graph.md": render_graph(read_graph(baseline))})
+    datasets = [
+        *write_tasks(tasks, {"source": None, "graph": kg}, images, out / "tasks"),
+        *write_qa_tasks(load_questions(QUESTIONS), qa_images, out / "qa_tasks"),
+    ]
+    write_job(out, datasets, samples)
 
 
 @app.command()
-def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job folder under output/harbor/jobs")]) -> None:
+def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job folder under jobs/")]) -> None:
     """Average a Harbor job per task, then over tasks, for each arm."""
     setting_tasks = [t.id for t in load_tasks(TASKS)]
     pr_tasks = load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)
@@ -160,6 +155,7 @@ def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job 
         "setting deletion": setting_tasks,
         "merged pull request": [t.id for t in pr_tasks],
         "needs another repository": cross_repo,
+        "Q&A": [q.id for q in load_questions(QUESTIONS)],
     }
     summary = summarize_trials(load_trials(job_dir), groups)
     (job_dir / "summary.md").write_text(summary, encoding="utf-8")

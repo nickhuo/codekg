@@ -8,8 +8,8 @@ What I want from the graph is help with impact analysis: when someone edits one 
 find every other file that has to change with it, even in another module or repository. On 18 impact tasks, 3 runs
 each, the graph helps where a setting crosses repositories (F1 0.98 vs 0.89 on 5 setting deletions; the file in the
 other repository is found in every run instead of about half) and makes no difference for changes inside Java code
-(0.46 vs 0.48 on 13 merged pull requests). Answering 10 architecture questions from the graph alone gets 42.7 of 46
-facts, against 45.3 with the source. Details are in [Evaluation](#evaluation).
+(0.46 vs 0.48 on 13 merged pull requests). Answering 10 architecture questions from the graph alone gets 43.0 of 46
+facts, against 45.7 with the source. Details are in [Evaluation](#evaluation).
 
 - [What it builds](#what-it-builds)
 - [Rules vs agent](#rules-vs-agent)
@@ -142,13 +142,14 @@ that must change. Both arms get the source; `graph` also gets the `codekg impact
 | Needs another repository (9) | 0.69 | 0.73 | 0.41 | 0.67 |
 
 **Q&A.** 10 architecture questions with 46 expected facts, 3 answers per arm, graded fact by fact by another model.
+Both evaluations are Harbor jobs, so `harbor view jobs` shows every trial.
 
 | Arm | Facts found | Contradicted |
 |---|---|---|
-| Nothing | 28.7 | 7.0 |
-| Source only | **45.3** | 0.0 |
-| Graph only | 42.7 | 0.0 |
-| Graph before the conventions change | 42.3 | 0.3 |
+| Nothing | 26.0 | 9.3 |
+| Source only | **45.7** | 0.0 |
+| Graph only | 43.0 | 0.0 |
+| Graph before the conventions change | 43.0 | 0.0 |
 
 What this says:
 
@@ -191,7 +192,7 @@ Two real changes show where the graph helps and where it doesn't:
 | **One live run** | **$3.96** |
 | Replay (`codekg run`) | $0 (~2 min) |
 | Impact evaluation, 18 tasks × 2 arms × 3 runs | $4.63 |
-| Q&A evaluation, 10 questions × 4 arms × 3 runs, with grading | $6.80 |
+| Q&A evaluation, 10 questions × 4 arms × 3 runs (grading not counted) | $4.51 |
 
 The graph-building costs are what the Claude Agent SDK reports for Claude Opus 5.5. The evaluation agents run Claude
 Sonnet 5.5, and Q&A grading runs Claude Opus 5.5. Both ran at medium effort and are priced at API rates, although I actually
@@ -270,8 +271,8 @@ uv run codekg impact <repo>/<path> --diff change.diff
 
 # Evaluate (details in docs/evaluation.md)
 uv run codekg tasks           # draw the evaluation tasks into eval/impact_tasks.json
-uv run codekg harbor --samples 3   # build one image per source snapshot, write the Harbor job
+uv run codekg harbor --samples 3 --baseline <earlier graph.json>   # build the images, write the impact and Q&A datasets and one job
 uv run --group eval harbor run -c output/harbor/job.yaml --env-file .env
-uv run codekg harbor-summary output/harbor/jobs/<job>
-uv run codekg qa --samples 3 --baseline <earlier graph.json>
+uv run --group eval harbor view jobs   # browse every trial
+uv run codekg harbor-summary jobs/<job>
 ```

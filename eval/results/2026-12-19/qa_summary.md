@@ -1,19 +1,20 @@
-| Arm | Facts found (of 46) | Contradicted | Answer cost per run | Reads outside folder |
-|---|---|---|---|---|
-| none | 28.7 | 7.0 | $0.018 | 0 |
-| source | 45.3 | 0.0 | $0.045 | 0 |
-| graph | 42.7 | 0.0 | $0.040 | 0 |
-| graph_before | 42.3 | 0.3 | $0.042 | 0 |
+| Tasks | Arm | reward | facts_found | facts_contradicted | Cost per trial | Failed trials |
+|---|---|---|---|---|---|---|
+| Q&A (10) | qa-graph | 0.94 | 4.30 | 0.00 | $0.037 | 0 |
+| Q&A (10) | qa-graph_before | 0.94 | 4.30 | 0.00 | $0.044 | 0 |
+| Q&A (10) | qa-source | 0.99 | 4.57 | 0.00 | $0.049 | 0 |
+| Q&A (10) | qa-none | 0.54 | 2.60 | 0.93 | $0.020 | 0 |
 
-| Question | Facts | none | source | graph | graph_before |
-|---|---|---|---|---|---|
-| q01_db_url | 4 | 2.3 | 3.3 | 4.0 | 3.3 |
-| q02_publishers | 8 | 7.7 | 8.0 | 8.0 | 8.0 |
-| q03_subscribers | 5 | 2.0 | 5.0 | 5.0 | 5.0 |
-| q04_dependents | 5 | 3.0 | 5.0 | 5.0 | 5.0 |
-| q05_bundled_props | 4 | 3.7 | 4.0 | 4.0 | 4.0 |
-| q06_ci_images | 6 | 3.0 | 6.0 | 3.7 | 4.0 |
-| q07_table | 3 | 0.7 | 3.0 | 3.0 | 3.0 |
-| q08_war_install | 4 | 3.0 | 4.0 | 4.0 | 4.0 |
-| q09_influx | 4 | 0.3 | 4.0 | 3.0 | 3.0 |
-| q10_rest | 3 | 3.0 | 3.0 | 3.0 | 3.0 |
+| Task | reward qa-graph | reward qa-graph_before | reward qa-source | reward qa-none |
+|---|---|---|---|---|
+| q01_db_url | 1.00 | 1.00 | 0.92 | 0.25 |
+| q02_publishers | 1.00 | 1.00 | 1.00 | 0.96 |
+| q03_subscribers | 1.00 | 1.00 | 1.00 | 0.33 |
+| q04_dependents | 1.00 | 1.00 | 1.00 | 0.47 |
+| q05_bundled_props | 1.00 | 1.00 | 1.00 | 0.75 |
+| q06_ci_images | 0.67 | 0.67 | 1.00 | 0.50 |
+| q07_table | 1.00 | 1.00 | 1.00 | 0.22 |
+| q08_war_install | 1.00 | 1.00 | 1.00 | 0.75 |
+| q09_influx | 0.75 | 0.75 | 1.00 | 0.17 |
+| q10_rest | 1.00 | 1.00 | 1.00 | 1.00 |
+

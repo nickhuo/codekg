@@ -1,43 +1,12 @@
-from codekg.evaluation.qa import (
-    FactQuestion,
-    FactVerdict,
-    Judgement,
-    QaRun,
-    render_graph,
-    summarize,
-)
+import json
+from pathlib import Path
+
+from codekg.evaluation.qa import FactQuestion, render_graph, write_qa_tasks
+from codekg.evaluation.qa_judge import final_message, main, rewards
 from codekg.models.delta import DeltaBuilder
 from codekg.models.schema import EdgeType, Evidence, KnowledgeGraph, NodeType, Plane
 
-QUESTIONS = [FactQuestion(id="q1", question="Who reads it?", facts=["fact a", "fact b"])]
-
-
-def run(arm: str, sample: int, verdicts: list[str], cost: float) -> QaRun:
-    facts = [FactVerdict(fact=f"fact {i}", verdict=v, reason="") for i, v in enumerate(verdicts)]
-    return QaRun(
-        question_id="q1",
-        arm=arm,
-        sample=sample,
-        answer="",
-        answer_cost_usd=cost,
-        turns=1,
-        reads_outside_folder=[],
-        judgement=Judgement(facts=facts),
-        judge_cost_usd=0.0,
-    )
-
-
-def test_summary_averages_facts_over_samples() -> None:
-    runs = [
-        run("graph", 0, ["found", "found"], 0.1),
-        run("graph", 1, ["found", "missed"], 0.3),
-        run("none", 0, ["contradicted", "missed"], 0.0),
-        run("none", 1, ["missed", "missed"], 0.0),
-    ]
-    summary = summarize(QUESTIONS, runs)
-    assert "| graph | 1.5 | 0.0 | $0.200 | 0 |" in summary
-    assert "| none | 0.0 | 0.5 | $0.000 | 0 |" in summary
-    assert "| q1 | 2 | 1.5 | 0.0 |" in summary
+QUESTION = FactQuestion(id="q1", question="Who reads it?", facts=["fact a", "fact b"])
 
 
 def test_rendered_graph_lists_nodes_relations_and_evidence() -> None:
@@ -49,3 +18,36 @@ def test_rendered_graph_lists_nodes_relations_and_evidence() -> None:
     text = render_graph(KnowledgeGraph(nodes=builder.delta.nodes, edges=builder.delta.edges))
     assert "mod:a | CodeModule/maven_module | a |  | {} | app/pom.xml:3" in text
     assert 'mod:a -ACCESSES-> cfg:x | {"mode": "read"} |  | app/pom.xml:3' in text
+
+
+def test_each_arm_gets_a_dataset_with_its_own_image_and_material(tmp_path: Path) -> None:
+    datasets = write_qa_tasks([QUESTION], {"graph": "img-graph", "none": "img-none"}, tmp_path)
+    assert datasets == [tmp_path / "qa-graph", tmp_path / "qa-none"]
+    task = tmp_path / "qa-graph" / "q1"
+    assert 'docker_image = "img-graph"' in (task / "task.toml").read_text()
+    assert "graph.md" in (task / "instruction.md").read_text()
+    assert "no files" in (tmp_path / "qa-none" / "q1" / "instruction.md").read_text()
+    assert json.loads((task / "tests" / "truth.json").read_text())["facts"] == ["fact a", "fact b"]
+    assert (task / "tests" / "qa_judge.py").exists()
+
+
+def test_reward_is_the_share_of_facts_found() -> None:
+    assert rewards(["found", "missed", "contradicted", "found"]) == {
+        "reward": 0.5,
+        "facts_found": 2.0,
+        "facts_contradicted": 1.0,
+    }
+
+
+def test_missing_answer_misses_every_fact_without_calling_the_judge(tmp_path: Path) -> None:
+    truth = tmp_path / "truth.json"
+    truth.write_text(json.dumps({"question": QUESTION.question, "facts": QUESTION.facts}))
+    main(tmp_path / "answer.md", truth, tmp_path, tmp_path / "claude-code.txt")
+    assert json.loads((tmp_path / "reward.json").read_text())["reward"] == 0.0
+
+
+def test_final_message_is_the_last_result_in_the_transcript(tmp_path: Path) -> None:
+    transcript = tmp_path / "claude-code.txt"
+    events = [{"type": "assistant"}, {"type": "result", "result": "first"}, {"type": "result", "result": "last"}]
+    transcript.write_text("not json\n" + "\n".join(json.dumps(e) for e in events))
+    assert final_message(transcript) == "last"

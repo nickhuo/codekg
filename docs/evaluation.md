@@ -82,50 +82,64 @@ what is affected?" with the property it maps to, the module that reads it, wheth
 | source | The three repositories at the pinned commits. No graph |
 | none | Nothing; it answers from what it knows |
 
-Claude Sonnet 5.5 answers each question 3 times per arm with `Read`, `Grep` and `Glob` (none in the `none` arm). Claude
-Opus 5.5 then marks each expected fact as found, missed or contradicted. Code checks that no answer read files outside
-its folder (none did).
+Each arm is a Harbor dataset whose image holds only that arm's material in `/workspace`, so an answer can't read
+anything else. The agent is the same Claude Code setup as for impact (Sonnet 5.5, medium effort, no shell or web
+tools), 3 trials per question and arm. It writes its answer to `/workspace/answer.md`. The verifier then runs Claude
+Opus 5.5 in the container to mark each expected fact as found, missed or contradicted; the reward is the share found,
+with `facts_found` and `facts_contradicted` alongside.
 
 ### Result
 
-| Arm | Facts found (of 46) | Contradicted | Answer cost |
+Harbor job `qa-2026-12-19`, 120 trials, none failed:
+
+| Arm | Facts found (of 46) | Contradicted | Answer cost per trial |
 |---|---|---|---|
-| none | 28.7 | 7.0 | $0.018 |
-| source | **45.3** | 0.0 | $0.045 |
-| graph | 42.7 | 0.0 | $0.040 |
-| graph_before | 42.3 | 0.3 | $0.042 |
+| none | 26.0 | 9.3 | $0.020 |
+| source | **45.7** | 0.0 | $0.049 |
+| graph | 43.0 | 0.0 | $0.037 |
+| graph_before | 43.0 | 0.0 | $0.044 |
 
-Per question: [`qa_summary.md`](../eval/results/2026-12-19/qa_summary.md). Answers and verdicts:
-[`qa_runs/`](../eval/results/2026-12-19/qa_runs/).
+Per question: [`qa_summary.md`](../eval/results/2026-12-19/qa_summary.md). Every trial's answer and verdicts:
+[`qa_trials.json`](../eval/results/2026-12-19/qa_trials.json).
 
-- The graph alone answers 93% of the facts, with no wrong statements, but source access answers more.
-- What the graph lacks, by the facts it missed:
+- The graph alone answers 93% of the facts with no wrong statements, at about three quarters of the cost of reading
+  the source. Source access answers more.
+- The graph misses the same 3 facts in every trial, in both graph arms:
   - `killbill/mariadb` and `killbill/postgresql`, built by the `docker_ci` workflow. The cross-plane agent linked only
     the Kill Bill, Kaui and base images to it.
   - The InfluxDB address `host.docker.internal:8086`. Compose environment values are not stored, only the variable
     names.
-- What the graph has that source reading missed: in 2 of 3 source runs the agent could not find that
-  `killbill-platform-server` reads `org.killbill.dao.url`; the graph has that edge.
-- The conventions change moved Q&A by 0.4 facts, within noise.
+- Source reading missed once that `killbill-platform-server` reads `org.killbill.dao.url`, which is an edge in the
+  graph.
+- The conventions change did not move Q&A: both graphs answer the same facts. The 10 questions don't touch the
+  relations it added.
+- Without any files the agent states 9 wrong facts per run, and 2 of its 30 trials answered only in the final message
+  instead of the file. When `answer.md` is missing, the verifier grades the agent's last message instead.
 
 ## Run
 
 ```sh
 uv run codekg run
 uv run codekg tasks                 # must leave eval/impact_tasks.json unchanged
-uv run codekg harbor --samples 3    # builds one image per source snapshot
+uv run codekg harbor --samples 3 --baseline <earlier graph.json>
 uv run --group eval harbor run -c output/harbor/job.yaml --env-file .env
-uv run codekg harbor-summary output/harbor/jobs/<job>
-uv run codekg qa --samples 3 --baseline <earlier graph.json>
+uv run --group eval harbor view jobs
+uv run codekg harbor-summary jobs/<job>
 ```
 
-Docker must be running. Both evaluations use a Claude subscription: create a token with `claude setup-token` and put it
-in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`. Check the impact scorer for free with
-`harbor run -p output/harbor/tasks/graph -a oracle` (scores 1) and `-a nop` (scores 0). `codekg qa` saves each answer
-under `output/qa/runs/` and skips saved ones, so it resumes after an interruption.
+Both evaluations are Harbor datasets in one job: `impact-source` and `impact-graph` under `output/harbor/tasks/`, and
+`qa-graph`, `qa-graph_before`, `qa-source` and `qa-none` under `output/harbor/qa_tasks/`. Every trial lands in `jobs/`,
+where `harbor view jobs` shows the instruction, the agent's trajectory and the verifier's output.
 
-One full run costs, at API prices: impact $4.63 (108 trials), Q&A answers $4.34 and grading $2.46 (120 each). It
-reached the subscription's 5-hour limit once.
+Docker must be running. Both evaluations use a Claude subscription: create a token with `claude setup-token` and put it
+in `.env` as `CLAUDE_CODE_OAUTH_TOKEN`. The Q&A verifier calls Claude Opus 5.5 inside the container with the same token.
+Check a scorer with the oracle agent, which writes the expected answer (`harbor run -p <dataset> -a oracle`, scores 1),
+and with `-a nop` (scores 0). If trials stop at the subscription's usage limit, rerun only those after it resets:
+`harbor jobs resume -p jobs/<job> -f ApiRateLimitError`, with the variables from `.env` exported.
+
+Agent cost of one full run, at API prices: impact $4.63 (108 trials) and Q&A $4.51 (120 trials). The Q&A verifier's
+Claude Opus 5.5 calls are not counted; the earlier SDK version of this evaluation spent $2.46 on grading. The first Q&A
+run reached the subscription's 5-hour limit.
 
 ## What earlier rounds showed
 

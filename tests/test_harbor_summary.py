@@ -22,5 +22,5 @@ def test_summary_averages_per_task_then_over_tasks(tmp_path: Path) -> None:
     write_trial(tmp_path, "a3", "graph", "t2", {"reward": 1.0, "file_recall": 1.0, "file_precision": 1.0}, 0.2)
     write_trial(tmp_path, "a4", "graph", "t2", None, 0.0)
     summary = summarize_trials(load_trials(tmp_path), {"all": ["t1", "t2"]})
-    assert "| all (2) | graph | 0.75 | 0.75 | 0.75 |  | $0.150 | 1 |" in summary
+    assert "| all (2) | graph | 0.75 | 0.75 | 0.75 | $0.150 | 1 |" in summary
     assert "| t1 | 0.50 |" in summary

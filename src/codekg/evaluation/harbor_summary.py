@@ -4,8 +4,6 @@ from statistics import mean
 
 from pydantic import BaseModel
 
-METRICS = ("reward", "file_recall", "file_precision", "other_repo_recall")
-
 
 class Trial(BaseModel):
     task: str
@@ -41,10 +39,9 @@ def task_means(trials: list[Trial]) -> dict[tuple[str, str], dict[str, float]]:
     means: dict[tuple[str, str], dict[str, float]] = {}
     for key, group in grouped.items():
         scored = [t for t in group if not t.failed]
+        metrics = dict.fromkeys(metric for t in scored for metric in t.rewards)
         means[key] = {
-            metric: mean(t.rewards[metric] for t in scored)
-            for metric in METRICS
-            if scored and metric in scored[0].rewards
+            metric: mean(t.rewards[metric] for t in scored if metric in t.rewards) for metric in metrics
         } | {"cost_usd": mean(t.cost_usd for t in group), "trials": len(group), "failed": len(group) - len(scored)}
     return means
 
@@ -52,26 +49,26 @@ def task_means(trials: list[Trial]) -> dict[tuple[str, str], dict[str, float]]:
 def summarize_trials(trials: list[Trial], groups: dict[str, list[str]]) -> str:
     means = task_means(trials)
     arms = list(dict.fromkeys(t.arm for t in trials))
+    metrics = list(dict.fromkeys(metric for t in trials for metric in t.rewards))
     lines = [
-        "| Tasks | Arm | F1 | Recall | Precision | Other-repo recall | Cost per trial | Failed trials |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Tasks | Arm | " + " | ".join(metrics) + " | Cost per trial | Failed trials |",
+        "|---|---|" + "---|" * (len(metrics) + 2),
     ]
     for group, tasks in groups.items():
         for arm in arms:
             rows = [means[(task, arm)] for task in tasks if (task, arm) in means]
-            cells = []
-            for metric in (*METRICS, "cost_usd"):
-                values = [row[metric] for row in rows if metric in row]
-                if not values:
-                    cells.append("")
-                elif metric == "cost_usd":
-                    cells.append(f"${mean(values):.3f}")
-                else:
-                    cells.append(f"{mean(values):.2f}")
-            failed = sum(int(row["failed"]) for row in rows)
-            lines.append(f"| {group} ({len(rows)}) | {arm} | " + " | ".join(cells) + f" | {failed} |")
-    lines += ["", "| Task | " + " | ".join(f"F1 {arm}" for arm in arms) + " |", "|---|" + "---|" * len(arms)]
+            if not rows:
+                continue
+            else:
+                cells = []
+                for metric in metrics:
+                    values = [row[metric] for row in rows if metric in row]
+                    cells.append(f"{mean(values):.2f}" if values else "")
+                failed = sum(int(row["failed"]) for row in rows)
+                cost = mean(row["cost_usd"] for row in rows)
+                lines.append(f"| {group} ({len(rows)}) | {arm} | " + " | ".join(cells) + f" | ${cost:.3f} | {failed} |")
+    lines += ["", "| Task | " + " | ".join(f"reward {arm}" for arm in arms) + " |", "|---|" + "---|" * len(arms)]
     for task in sorted({t.task for t in trials}):
-        cells = " | ".join(f"{means[(task, arm)].get('reward', 0.0):.2f}" for arm in arms if (task, arm) in means)
+        cells = " | ".join(f"{means[(task, arm)].get('reward', 0.0):.2f}" if (task, arm) in means else "" for arm in arms)
         lines.append(f"| {task} | {cells} |")
     return "\n".join(lines) + "\n"

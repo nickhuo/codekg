@@ -1,4 +1,4 @@
-| Tasks | Arm | F1 | Recall | Precision | Other-repo recall | Cost per trial | Failed trials |
+| Tasks | Arm | reward | file_recall | file_precision | other_repo_recall | Cost per trial | Failed trials |
 |---|---|---|---|---|---|---|---|
 | all (18) | graph | 0.61 | 0.56 | 0.77 | 0.67 | $0.047 | 0 |
 | all (18) | source | 0.60 | 0.53 | 0.76 | 0.41 | $0.039 | 0 |
@@ -9,7 +9,7 @@
 | needs another repository (9) | graph | 0.73 | 0.71 | 0.86 | 0.67 | $0.033 | 0 |
 | needs another repository (9) | source | 0.69 | 0.64 | 0.83 | 0.41 | $0.026 | 0 |
 
-| Task | F1 graph | F1 source |
+| Task | reward graph | reward source |
 |---|---|---|
 | billing_server_notifications_retries | 1.00 | 0.87 |
 | cache_config_redis | 1.00 | 1.00 |
@@ -29,3 +29,4 @@
 | x01_invoice_formatter_factory | 0.43 | 0.50 |
 | x02_augmented_config_factory | 0.25 | 0.24 |
 | x04_sse_stream | 0.00 | 0.00 |
+

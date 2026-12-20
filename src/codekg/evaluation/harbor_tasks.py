@@ -16,6 +16,7 @@ from codekg.models.schema import KnowledgeGraph
 
 CLAUDE_CODE_VERSION = "2.1.348"
 TASK_TOML = """schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
 
 [task]
 name = "codekg/{task_id}-{arm}"
@@ -131,6 +132,23 @@ def save_tasks(tasks: list[ImpactTask], path: Path) -> None:
     path.write_text(json.dumps([task.model_dump() for task in tasks], indent=1) + "\n", encoding="utf-8")
 
 
+def build_files_image(dockerfile: Path, files: dict[str, str]) -> str:
+    digest = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:12]
+    image = f"codekg-eval:{CLAUDE_CODE_VERSION}-files-{digest}"
+    with tempfile.TemporaryDirectory() as folder:
+        context = Path(folder)
+        shutil.copy(dockerfile, context / "Dockerfile")
+        (context / "repos").mkdir()
+        for name, text in files.items():
+            (context / "repos" / name).write_text(text, encoding="utf-8")
+        subprocess.run(
+            ["docker", "build", "-q", "-t", image, "--build-arg", f"CLAUDE_CODE_VERSION={CLAUDE_CODE_VERSION}", "."],
+            check=True,
+            cwd=context,
+        )
+    return image
+
+
 def build_image(ws: Workspace, dockerfile: Path, snapshot: dict[str, str]) -> str:
     commits = {name: snapshot.get(name, spec.commit) for name, spec in ws.repos.items()}
     digest = hashlib.sha256(json.dumps(commits, sort_keys=True).encode()).hexdigest()[:12]
@@ -173,7 +191,7 @@ def write_tasks(
                 seed_diff=task.seed_diff,
             )
             answer = json.dumps({"files": task.affected_files}, indent=1)
-            folder = out / arm / task.id
+            folder = out / f"impact-{arm}" / task.id
             for name in ("tests", "solution", "environment"):
                 (folder / name).mkdir(parents=True)
             task_toml = TASK_TOML.format(task_id=task.id, arm=arm, image=images[task.id])
@@ -187,12 +205,12 @@ def write_tasks(
             (folder / "solution" / "solve.sh").write_text(
                 f"#!/bin/bash\ncat > /workspace/answer.json <<'JSON'\n{answer}\nJSON\n", encoding="utf-8"
             )
-    return [out / arm for arm in arms]
+    return [out / f"impact-{arm}" for arm in arms]
 
 
 def write_job(out: Path, datasets: list[Path], samples: int) -> None:
     job = {
-        "jobs_dir": str((out / "jobs").resolve()),
+        "jobs_dir": str(Path("jobs").resolve()),
         "n_samples": samples,
         "n_concurrent_trials": 3,
         "datasets": [{"path": str(path.resolve())} for path in datasets],
@@ -207,7 +225,7 @@ def write_job(out: Path, datasets: list[Path], samples: int) -> None:
                     "max_budget_usd": "2.0",
                     "disallowed_tools": DENIED_TOOLS,
                 },
-                "env": {"CLAUDE_FORCE_OAUTH": "1", "CLAUDE_CODE_OAUTH_TOKEN": "${CLAUDE_CODE_OAUTH_TOKEN}"},
+                "env": {"CLAUDE_FORCE_OAUTH": "${CLAUDE_FORCE_OAUTH:-1}", "CLAUDE_CODE_OAUTH_TOKEN": "${CLAUDE_CODE_OAUTH_TOKEN}"},
             }
         ],
     }
