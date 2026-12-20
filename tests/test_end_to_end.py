@@ -71,6 +71,7 @@ def answers() -> dict[str, object]:
     subsystems.delta.node_patches.append(NodePatch(target_id=INVOICE, summary="Creates invoices.", evidence=[CITED]))
     return {
         "conventions": ProjectConventions(event_buses=[bus]),
+        "conventions_revision": ProjectConventions(event_buses=[bus]),
         "subsystems": subsystems.delta,
         "cross_plane": DeltaBuilder("agent", ExtractionMethod.LLM_INFERRED).delta,
     }
@@ -117,12 +118,12 @@ def test_recorded_enrichment_replays_the_same_graph_without_the_model(
     live = asyncio.run(enrich_graph(skeleton, ws, recorded_runner(recordings, live=True)))
     replayed = asyncio.run(enrich_graph(skeleton, ws, recorded_runner(recordings, live=False)))
 
-    assert asked == ["conventions", "subsystems", "cross_plane"]
+    assert asked == ["conventions", "conventions_revision", "subsystems", "cross_plane"]
     assert replayed.model_dump_json() == live.model_dump_json()
     nodes = {n.id: n for n in live.nodes}
     assert nodes[INVOICE].summary == "Creates invoices."
     assert f"{INVOICE}--PROVIDES-->evt:bus:InvoiceCreated" in {e.id for e in live.edges}
-    assert live.run_metrics["llm_cost_usd"] == 1.5
+    assert live.run_metrics["llm_cost_usd"] == 2.0
 
     render_html_report(live, tmp_path / "report.html")
     assert "Billing Core" in (tmp_path / "report.html").read_text(encoding="utf-8")

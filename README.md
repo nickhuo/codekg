@@ -2,7 +2,7 @@
 
 codekg is an agent that reads three repositories of Kill Bill, an open-source billing and payments platform, and builds
 one knowledge graph of how the system is designed, built and deployed. The repositories are pinned to fixed commits.
-The graph has 838 nodes and 1,332 relations, and each one points back to the file it came from, usually with the line.
+The graph has 836 nodes and 1,336 relations, and each one points back to the file it came from, usually with the line.
 
 What I want from the graph is help with impact analysis: when someone edits one file, a coding agent should be able to
 find every other file that has to change with it, even in another module or repository. So far I've tested this on 5
@@ -20,9 +20,10 @@ as a real gain. The next evaluations are in [Planned evaluation](#planned-evalua
 ```mermaid
 flowchart LR
     A[Check out<br/>pinned commits] --> B[Rules read<br/>standard formats]
-    B --> C[Agent finds the<br/>project's conventions]
+    B --> C[Agent says how the project<br/>writes each relation]
     C --> D[Code applies them<br/>to every file]
-    D --> E[Agent groups modules<br/>into subsystems]
+    D --> R[Code reports gaps,<br/>agent revises once]
+    R --> E[Agent groups modules<br/>into subsystems]
     E --> F[Agent links code<br/>to images and services]
     F --> G[Merger checks every<br/>edge against the schema]
     G --> H[graph.json<br/>report.html]
@@ -77,6 +78,40 @@ Two things keep this split working:
   rule behind them and apply that rule in code, I get all of them.
 - The agent's output goes through the same checks as the rules' output. If an edge connects the wrong kinds of nodes or
   is missing a required property, it's rejected and listed in `run_metrics.rejected_edges`.
+
+### Which conventions the agent looks for
+
+The agent isn't given a list of conventions to find. It is given every relation the edge rules allow (32 pairs of node
+types, such as `CodeModule-ACCESSES->ConfigItem`), with how many edges rules already found for each, and says for every
+one how the project writes it:
+
+| Answer | What happens |
+|---|---|
+| `rules` | The rules already find every instance |
+| `pattern` | The agent describes the convention and code applies it: an event bus, an env var naming rule, a table template, or a general pattern (files, regex, which edge each match becomes) |
+| `one_off` | Only a few instances; the later cross-plane agent reads them one by one |
+| `absent` | The repositories have no such relation |
+| `not_expressible` | It exists, but no file pattern can find it |
+
+So the search is complete with respect to the schema: every relation gets an answer with evidence, and
+`run_metrics.relation_coverage` records them. Code then counts gaps the graph still has, such as properties set but
+never read or events with subscribers but no publisher, and sends them back with any convention that failed. The agent
+revises its answer once, either fixing conventions or saying why a gap is expected (most remaining gaps are read by
+the external killbill-commons library or by plugins outside these repositories).
+
+Gaps in the final graph, before and after this change:
+
+| Gap | Before | After |
+|---|---|---|
+| Property set but never read | 83 | 77 |
+| Event with subscribers but no publisher | 48 | 48 |
+| Table no module reads or writes | 44 | 44 |
+| Env var not mapped to a property | 47 | 48 |
+| Code module with no links | 14 | 14 |
+
+The gap counts only see nodes the rules created. The earlier run found a second env var rule, `ENV KB_x_y=...` lines
+in the beta and cloudsmith Dockerfiles, that this run missed; rules never create those lowercase variables, so no gap
+pointed at them, and 8 correct edges are gone (a ninth, `KB_ADMIN_PASSWORD → ADMIN.PASSWORD`, was wrong).
 
 ## Evaluation
 
@@ -146,10 +181,11 @@ Two real changes show where the graph helps and where it doesn't:
 
 | Item | Model usage |
 |---|---|
-| Find conventions | $0.65 |
+| Find conventions | $1.65 |
+| Revise conventions after the gap report | $0.62 |
 | Group subsystems | $0.46 |
-| Link code to deployment | $1.42 |
-| **One live run** | **$2.53** |
+| Link code to deployment | $1.23 |
+| **One live run** | **$3.96** |
 | Replay (`codekg run`) | $0 (~2 min) |
 | Evaluation, 5 tasks × 2 arms | $0.34 |
 

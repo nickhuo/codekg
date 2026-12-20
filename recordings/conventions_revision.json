@@ -1,0 +1,752 @@
+{
+ "request_sha256": "c3a68eef5104ed94715618e22da51fff31126ef6ca6c5e71d78da8c468dd8458",
+ "cost_usd": 0.6189468,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 38242,
+  "cache_read_input_tokens": 233434,
+  "output_tokens": 13313
+ },
+ "output": {
+  "relations": [
+   {
+    "relation": "Repository-CONTAINS->BuildPipeline",
+    "handling": "rules",
+    "how_written": "CircleCI and GitHub workflow files at the repository root.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": ".circleci/config.yml",
+      "line_start": null,
+      "line_end": null
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": ".github/workflows/docker_ci.yml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "Repository-CONTAINS->CodeModule",
+    "handling": "rules",
+    "how_written": "Maven pom.xml modules (and the kpm pom) inside each repository.",
+    "remaining_gaps": "code_module_without_links: modules such as killbill-platform-api, -osgi-api, -osgi-bundles-lib-*, -logger, -metrics, -graphite, -influxdb, -prometheus, -eureka and test-* bundles are API jars or OSGi library and metrics bundles. They have no DDL, no @Config, no REST resource and no bus subscribers, so having no links is expected. killbill-currency and killbill-junction only implement internal Java APIs.",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/pom.xml",
+      "line_start": null,
+      "line_end": null
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "kpm/pom.xml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "Repository-CONTAINS->DataStore",
+    "handling": "rules",
+    "how_written": "DDL files (ddl.sql, ansible *_ddl.sql) define tables in each repository.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/resources/org/killbill/billing/account/ddl.sql",
+      "line_start": null,
+      "line_end": null
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "ansible/roles/killbill/files/analytics_ddl.sql",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "Repository-CONTAINS->InfraDependency",
+    "handling": "rules",
+    "how_written": "Database service in docker compose files.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 30,
+      "line_end": 39
+     }
+    ]
+   },
+   {
+    "relation": "Repository-CONTAINS->RuntimeService",
+    "handling": "rules",
+    "how_written": "Services in docker compose files.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 5,
+      "line_end": 29
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.gi.yml",
+      "line_start": 5,
+      "line_end": 26
+     }
+    ]
+   },
+   {
+    "relation": "Subsystem-CONTAINS->CodeModule",
+    "handling": "one_off",
+    "how_written": "Code declares no subsystems. Later agents decide how modules group into subsystems.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "pom.xml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-CONTAINS->DataStore",
+    "handling": "rules",
+    "how_written": "Each module ships its own ddl.sql under src/main/resources/org/killbill/billing/<module>/.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "Artifact-CONTAINS->Artifact",
+    "handling": "one_off",
+    "how_written": "Kill Bill docker images install the killbill-profiles-killbill war at build time through kpm and templates. There are only a few such image-to-war links.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/Dockerfile.template",
+      "line_start": 1,
+      "line_end": 18
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-DEPENDS_ON->CodeModule",
+    "handling": "rules",
+    "how_written": "Maven <dependency> entries between project modules.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "invoice/pom.xml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-DEPENDS_ON->InfraDependency",
+    "handling": "not_expressible",
+    "how_written": "Modules reach the database only through runtime JDBC configuration (org.killbill.dao.url), which is set per deployment. Code never names the compose db service.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 13,
+      "line_end": 15
+     }
+    ]
+   },
+   {
+    "relation": "RuntimeService-DEPENDS_ON->InfraDependency",
+    "handling": "one_off",
+    "how_written": "Compose depends_on (found by rules), plus JDBC URLs in environment values that point at the db service.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 13,
+      "line_end": 26
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "kpm/docker/docker-compose.ci.mysql.yml",
+      "line_start": 15,
+      "line_end": 16
+     }
+    ]
+   },
+   {
+    "relation": "RuntimeService-DEPENDS_ON->RuntimeService",
+    "handling": "one_off",
+    "how_written": "Compose depends_on (found by rules), plus URL environment values such as KAUI_KILLBILL_URL=http://killbill:8080.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 27,
+      "line_end": 27
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.gi.yml",
+      "line_start": 25,
+      "line_end": 26
+     }
+    ]
+   },
+   {
+    "relation": "Artifact-DEPENDS_ON->Artifact",
+    "handling": "one_off",
+    "how_written": "Dockerfile templates build on parent images with FROM killbill/base:__PARENT_VERSION__ and similar lines. There are only a handful.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/Dockerfile.template",
+      "line_start": 2,
+      "line_end": 2
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/kaui/tagged/Dockerfile.template",
+      "line_start": 1,
+      "line_end": 1
+     }
+    ]
+   },
+   {
+    "relation": "Artifact-DEPENDS_ON->InfraDependency",
+    "handling": "absent",
+    "how_written": "Images do not declare infrastructure dependencies. The database dependency is only stated at compose-service level.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 6,
+      "line_end": 18
+     }
+    ]
+   },
+   {
+    "relation": "InfraDependency-DEPENDS_ON->InfraDependency",
+    "handling": "absent",
+    "how_written": "The only infrastructure node is the mariadb db service, which depends on nothing.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 30,
+      "line_end": 39
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-PROVIDES->Event",
+    "handling": "pattern",
+    "how_written": "Modules post event objects with eventBus.post(event) / postFromTransaction(event, conn) on a PersistentBus. Internal events implement BusInternalEvent; external events implement ExtBusEvent and are posted by BeatrixListener.",
+    "remaining_gaps": "event_without_publisher is expected for most events. Publishers usually post a local variable whose declared type is a broad supertype (BusEvent, BusInternalEvent, ExtBusEvent, TagInternalEvent). The variable is filled through a factory or conditional expression (TagEventBuilder.newControlTagCreationEvent, tagEvent = isControlTag ? ... : ..., createOverdueEvent, BeatrixListener.computeExtBusEventEntryFromBusInternalEvent), so the concrete event type is not visible at the post call. Subscribers also listen on interface types that are matched to the Default* implementations. These links are only known at runtime.",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java",
+      "line_start": 1329,
+      "line_end": 1329
+     },
+     {
+      "repo": "killbill",
+      "file_path": "util/src/main/java/org/killbill/billing/util/tag/dao/DefaultTagDefinitionDao.java",
+      "line_start": 164,
+      "line_end": 171
+     },
+     {
+      "repo": "killbill",
+      "file_path": "entitlement/src/main/java/org/killbill/billing/entitlement/DefaultEntitlementService.java",
+      "line_start": 194,
+      "line_end": 208
+     },
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
+      "line_start": 115,
+      "line_end": 115
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-USES->Event",
+    "handling": "pattern",
+    "how_written": "Subscriber methods are annotated with @Subscribe (org.killbill.commons.eventbus.Subscribe), usually alongside @AllowConcurrentEvents. The method's single parameter type is the event type.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "overdue/src/main/java/org/killbill/billing/overdue/listener/OverdueListener.java",
+      "line_start": 96,
+      "line_end": 152
+     },
+     {
+      "repo": "killbill",
+      "file_path": "payment/src/main/java/org/killbill/billing/payment/bus/PaymentBusEventHandler.java",
+      "line_start": 146,
+      "line_end": 156
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-PROVIDES->Interface",
+    "handling": "rules",
+    "how_written": "JAX-RS resource classes annotated with @Path in killbill-jaxrs.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-USES->Interface",
+    "handling": "one_off",
+    "how_written": "No Java module calls the REST resources outside tests. The kpm Ruby module calls a few of them through killbill-client-ruby.",
+    "remaining_gaps": "Most REST resources are called by external clients (Kaui, client SDKs) that are not in these repositories, so interface_without_caller is expected.",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "kpm/lib/kpm/account.rb",
+      "line_start": 128,
+      "line_end": 137
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "kpm/lib/kpm/tenant_config.rb",
+      "line_start": 74,
+      "line_end": 84
+     }
+    ]
+   },
+   {
+    "relation": "RuntimeService-USES->Event",
+    "handling": "absent",
+    "how_written": "Services never subscribe to bus events directly; only Java modules inside the killbill service do.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "RuntimeService-USES->Interface",
+    "handling": "one_off",
+    "how_written": "The kaui service calls the Kill Bill REST API through KAUI_KILLBILL_URL=http://killbill:8080. Which resources it uses is not visible in these repositories.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 27,
+      "line_end": 29
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-ACCESSES->ConfigItem",
+    "handling": "pattern",
+    "how_written": "Mostly @Config interfaces (found by rules). Some modules read literal keys with System.getProperty(\"org.killbill...\") / properties.getProperty(\"org.killbill...\"). KpmProperties reads properties.getProperty(PROPERTY_PREFIX + \"name\") with PROPERTY_PREFIX = \"org.killbill.billing.plugin.kpm.\".",
+    "remaining_gaps": "The other unread properties fall into three groups. org.killbill.dao.*, org.killbill.notificationq.*, org.killbill.persistent.bus.* and org.killbill.billing.main.ro.dao.* are read by @Config interfaces in the external killbill-commons library. org.killbill.billing.plugin.analytics.* is read by the external analytics plugin. org.killbill.billing.osgi.bundles.jruby.*, org.killbill.jruby.* and kpm.kpmPath/bundlesPath are read by the external Ruby/JRuby plugin stack. None of these readers are in the workspace, so the gap is expected.",
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+      "line_start": 108,
+      "line_end": 113
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+      "line_start": 28,
+      "line_end": 135
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-ACCESSES->DataStore",
+    "handling": "pattern",
+    "how_written": "Each *SqlDao.java annotated with @KillBillSqlDaoStringTemplate has a matching .sql.stg template. The template declares tableName() and historyTableName() and imports EntitySqlDao.sql.stg for generic CRUD statements.",
+    "remaining_gaps": "Tables from killbill-cloud ansible DDLs (analytics_*, adyen_*, stripe_*, deposit_*, hyperswitch_*, email_notifications_configuration) belong to external plugins. Bus and notification queue tables are used by external killbill-commons, and sessions by Shiro. These gaps are expected.",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/resources/org/killbill/billing/account/dao/AccountSqlDao.sql.stg",
+      "line_start": 1,
+      "line_end": 5
+     }
+    ]
+   },
+   {
+    "relation": "ConfigItem-CONFIGURES->Artifact",
+    "handling": "rules",
+    "how_written": "ENV lines in Dockerfiles and Dockerfile templates.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/Dockerfile.template",
+      "line_start": 11,
+      "line_end": 18
+     }
+    ]
+   },
+   {
+    "relation": "ConfigItem-CONFIGURES->ConfigItem",
+    "handling": "pattern",
+    "how_written": "setenv2.sh exports KB_<property_with_underscores>=$ENV_VAR. DefaultKillbillConfigSource strips KB_ and replaces '_' with '.' to get the Java property.",
+    "remaining_gaps": "Env vars such as CATALINA_*, TOMCAT_*, JAVA_HOME, INFLUXDB_*, KAUI_*, ANSIBLE_OPTS and LANG configure Tomcat, InfluxDB, Kaui, Ansible or the OS, not Kill Bill Java properties. They are expected to stay unmapped.",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/setenv2.sh",
+      "line_start": 172,
+      "line_end": 179
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+      "line_start": 409,
+      "line_end": 439
+     }
+    ]
+   },
+   {
+    "relation": "ConfigItem-CONFIGURES->InfraDependency",
+    "handling": "rules",
+    "how_written": "Environment entries on the compose db service.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 38,
+      "line_end": 39
+     }
+    ]
+   },
+   {
+    "relation": "ConfigItem-CONFIGURES->RuntimeService",
+    "handling": "rules",
+    "how_written": "Environment entries on compose services.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 12,
+      "line_end": 29
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-CONFIGURES->ConfigItem",
+    "handling": "one_off",
+    "how_written": "Mostly bundled .properties files (found by rules). The only code that sets defaults is getDefaultProperties() in DefaultKillbillConfigSource (two literal properties.put(\"org.killbill.persistent.bus.external.tableName\"/\"historyTableName\", ...)) and in the platform-test module's TestKillbillConfigSource, which is test scaffolding. That is too few instances for a pattern.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+      "line_start": 384,
+      "line_end": 392
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "platform-test/src/main/java/org/killbill/billing/platform/test/config/TestKillbillConfigSource.java",
+      "line_start": 84,
+      "line_end": 115
+     }
+    ]
+   },
+   {
+    "relation": "BuildPipeline-BUILDS->Artifact",
+    "handling": "one_off",
+    "how_written": "GitHub workflows (docker_ci, kb_beta_release, release) build and push the Docker images. There are only a few pipelines.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": ".github/workflows/docker_ci.yml",
+      "line_start": null,
+      "line_end": null
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": ".github/workflows/kb_beta_release.yml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-BUILDS->Artifact",
+    "handling": "rules",
+    "how_written": "Maven modules with war packaging.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "profiles/killbill/pom.xml",
+      "line_start": null,
+      "line_end": null
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "server/pom.xml",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "Repository-BUILDS->Artifact",
+    "handling": "rules",
+    "how_written": "Dockerfiles and templates in killbill-cloud build docker images.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/base/latest/Dockerfile",
+      "line_start": null,
+      "line_end": null
+     }
+    ]
+   },
+   {
+    "relation": "RuntimeService-RUNS->Artifact",
+    "handling": "rules",
+    "how_written": "image: keys of compose services.",
+    "remaining_gaps": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/compose/docker-compose.kb.yml",
+      "line_start": 7,
+      "line_end": 7
+     }
+    ]
+   }
+  ],
+  "event_buses": [
+   {
+    "name": "internal",
+    "subscribe_annotation": "org.killbill.commons.eventbus.Subscribe",
+    "publish_methods": [
+     "post",
+     "postFromTransaction"
+    ],
+    "event_root_types": [
+     "BusInternalEvent"
+    ],
+    "subscribers_receive_subtypes": true,
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "api/src/main/java/org/killbill/billing/events/BusInternalEvent.java",
+      "line_start": 23,
+      "line_end": 23
+     },
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+      "line_start": 141,
+      "line_end": 147
+     },
+     {
+      "repo": "killbill",
+      "file_path": "invoice/src/main/java/org/killbill/billing/invoice/InvoiceListener.java",
+      "line_start": 266,
+      "line_end": 290
+     }
+    ]
+   },
+   {
+    "name": "external",
+    "subscribe_annotation": "org.killbill.commons.eventbus.Subscribe",
+    "publish_methods": [
+     "post",
+     "postFromTransaction"
+    ],
+    "event_root_types": [
+     "ExtBusEvent"
+    ],
+    "subscribers_receive_subtypes": true,
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/DefaultBusExternalEvent.java",
+      "line_start": 32,
+      "line_end": 32
+     },
+     {
+      "repo": "killbill",
+      "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
+      "line_start": 97,
+      "line_end": 115
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi/src/main/java/org/killbill/billing/osgi/OSGIListener.java",
+      "line_start": 78,
+      "line_end": 80
+     }
+    ]
+   }
+  ],
+  "env_mappings": [
+   {
+    "file_glob": "docker/templates/killbill/**/setenv2.sh",
+    "line_pattern": "^\\s*export\\s+KB_(?P<key>\\w+)=\\$\\{?(?P<env>[A-Z][A-Z0-9_]*)\\}?\\s*$",
+    "key_transform": "underscore_to_dot",
+    "key_prefix": "",
+    "evidence": [
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/setenv2.sh",
+      "line_start": 629,
+      "line_end": 632
+     },
+     {
+      "repo": "killbill-cloud",
+      "file_path": "docker/templates/killbill/latest/setenv2.sh",
+      "line_start": 172,
+      "line_end": 179
+     }
+    ]
+   }
+  ],
+  "table_templates": [
+   {
+    "file_glob": "**/src/main/resources/**/*.sql.stg",
+    "table_pattern": "(?m)^tableName\\(\\) ::= \"(?P<table>\\w+)\"",
+    "history_table_pattern": "(?m)^historyTableName\\(\\) ::= \"(?P<table>\\w+)\"",
+    "full_access_pattern": "(?m)^import \"org/killbill/billing/util/entity/dao/EntitySqlDao\\.sql\\.stg\"",
+    "evidence": [
+     {
+      "repo": "killbill",
+      "file_path": "account/src/main/resources/org/killbill/billing/account/dao/AccountSqlDao.sql.stg",
+      "line_start": 1,
+      "line_end": 5
+     },
+     {
+      "repo": "killbill",
+      "file_path": "tenant/src/main/resources/org/killbill/billing/tenant/dao/TenantKVSqlDao.sql.stg",
+      "line_start": 1,
+      "line_end": 3
+     }
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "relation": "CodeModule-ACCESSES->ConfigItem",
+    "file_glob": "**/src/main/java/**/*.java",
+    "file_filter": null,
+    "match_pattern": "(?<!@code )\\b(?:System|properties)\\.getProperty\\(\\s*\"(?P<name>org\\.killbill\\.[\\w.]+)\"",
+    "group_transforms": {},
+    "source": {
+     "type": "CodeModule",
+     "id": "{module}",
+     "kind": null
+    },
+    "edge_type": "ACCESSES",
+    "target": {
+     "type": "ConfigItem",
+     "id": "cfg:{name}",
+     "kind": "java_property"
+    },
+    "properties": {
+     "mode": "read"
+    },
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+      "line_start": 108,
+      "line_end": 113
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+      "line_start": 47,
+      "line_end": 47
+     }
+    ]
+   },
+   {
+    "relation": "CodeModule-ACCESSES->ConfigItem",
+    "file_glob": "**/src/main/java/**/*.java",
+    "file_filter": "PROPERTY_PREFIX = \"org\\.killbill\\.billing\\.plugin\\.kpm\\.\"",
+    "match_pattern": "properties\\.getProperty\\(PROPERTY_PREFIX \\+ \"(?P<name>\\w+)\"\\)",
+    "group_transforms": {},
+    "source": {
+     "type": "CodeModule",
+     "id": "{module}",
+     "kind": null
+    },
+    "edge_type": "ACCESSES",
+    "target": {
+     "type": "ConfigItem",
+     "id": "cfg:org.killbill.billing.plugin.kpm.{name}",
+     "kind": "java_property"
+    },
+    "properties": {
+     "mode": "read"
+    },
+    "evidence": [
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+      "line_start": 28,
+      "line_end": 28
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+      "line_start": 55,
+      "line_end": 76
+     },
+     {
+      "repo": "killbill-platform",
+      "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+      "line_start": 121,
+      "line_end": 135
+     }
+    ]
+   }
+  ]
+ }
+}

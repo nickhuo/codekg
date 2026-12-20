@@ -35,6 +35,21 @@ class NodeType(str, Enum):
     INFRA_DEPENDENCY = "InfraDependency"
 
 
+NODE_PLANES: dict[NodeType, Plane] = {
+    NodeType.REPOSITORY: Plane.DESIGN,
+    NodeType.SUBSYSTEM: Plane.DESIGN,
+    NodeType.CODE_MODULE: Plane.DESIGN,
+    NodeType.INTERFACE: Plane.DESIGN,
+    NodeType.EVENT: Plane.DESIGN,
+    NodeType.DATA_STORE: Plane.DESIGN,
+    NodeType.BUILD_PIPELINE: Plane.BUILD,
+    NodeType.ARTIFACT: Plane.BUILD,
+    NodeType.RUNTIME_SERVICE: Plane.DEPLOY,
+    NodeType.CONFIG_ITEM: Plane.DEPLOY,
+    NodeType.INFRA_DEPENDENCY: Plane.DEPLOY,
+}
+
+
 class EdgeType(str, Enum):
     CONTAINS = "CONTAINS"
     DEPENDS_ON = "DEPENDS_ON"

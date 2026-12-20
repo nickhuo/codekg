@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 MODEL = "claude-opus-5-5"
 EFFORT = "medium"
-MAX_TURNS = 25
+MAX_TURNS = 60
 READ_ONLY_TOOLS = ["Read", "Grep", "Glob"]
 
 

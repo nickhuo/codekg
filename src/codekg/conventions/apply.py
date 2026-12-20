@@ -5,6 +5,8 @@ from codekg.conventions.spec import (
     ConventionOutcome,
     EnvMapping,
     EventBus,
+    ExtractionPattern,
+    NodeRef,
     ProjectConventions,
     TableTemplate,
 )
@@ -15,39 +17,81 @@ from codekg.extractors.maven import ModuleOwners
 from codekg.extractors.sql import TableAccesses, table_node
 from codekg.ingest.workspace import Workspace
 from codekg.models.delta import DeltaBuilder, GraphDelta
-from codekg.models.schema import EdgeType, Evidence, ExtractionMethod, NodeType, Plane
+from codekg.models.schema import (
+    NODE_PLANES,
+    EdgeType,
+    Evidence,
+    ExtractionMethod,
+    NodeType,
+    Plane,
+)
 
 MEMBER_LINE_RE = re.compile(r"^ {4}(?![ }])", re.MULTILINE)
 TYPE_DECLARATION_NAME_RE = re.compile(r"\b(?:interface|class)\s+(\w+)\b")
 SHELL_CONDITION_RE = re.compile(r"^\s*(if|elif)\s+\[\s+!\s+-z\s+\$\{([A-Z][A-Z0-9_]*)\+x\}\s+\]")
 SQL_WRITE_RE = re.compile(r"\b(?:insert\s+into|update\s+<?\w|delete\s+from)\b", re.IGNORECASE)
 SQL_READ_RE = re.compile(r"\bselect\b", re.IGNORECASE)
+TEMPLATE_FIELD_RE = re.compile(r"\{(\w+)\}")
+KIND_PLANES = {"java_property": Plane.DESIGN}
 
 
 class UnusableConvention(ValueError):
     pass
 
 
-def apply_conventions(spec: ProjectConventions, ws: Workspace) -> tuple[GraphDelta, list[ConventionOutcome]]:
+def apply_conventions(
+    spec: ProjectConventions, ws: Workspace, known_planes: dict[str, Plane]
+) -> tuple[GraphDelta, list[ConventionOutcome]]:
     builder = DeltaBuilder("llm_conventions_agent", ExtractionMethod.HYBRID)
     owners = ModuleOwners(ws)
     index = load_java_index(ws)
     attempts = [
-        *(("event_bus", lambda bus=bus: apply_event_bus(bus, index, owners, builder)) for bus in spec.event_buses),
-        *(("env_mapping", lambda mapping=mapping: apply_env_mapping(mapping, ws, builder)) for mapping in spec.env_mappings),
         *(
-            ("table_template", lambda template=template: apply_table_template(template, ws, owners, builder))
+            ("event_bus", bus.name, lambda bus=bus: (apply_event_bus(bus, index, owners, builder), 0))
+            for bus in spec.event_buses
+        ),
+        *(
+            ("env_mapping", mapping.file_glob, lambda mapping=mapping: (apply_env_mapping(mapping, ws, builder), 0))
+            for mapping in spec.env_mappings
+        ),
+        *(
+            (
+                "table_template",
+                template.file_glob,
+                lambda template=template: (apply_table_template(template, ws, owners, builder), 0),
+            )
             for template in spec.table_templates
+        ),
+        *(
+            ("pattern", pattern.relation, lambda pattern=pattern: apply_pattern(pattern, ws, owners, known_planes, builder))
+            for pattern in spec.patterns
         ),
     ]
     outcomes: list[ConventionOutcome] = []
-    for kind, attempt in attempts:
+    for kind, label, attempt in attempts:
         try:
-            matches = attempt()
-            outcomes.append(ConventionOutcome(kind=kind, matches=matches, error=None if matches else "nothing matched"))
+            matches, unknown = attempt()
+            error = None if matches else "nothing matched"
+            if matches and unknown == matches:
+                error = "every match points to a node that does not exist"
+            outcomes.append(
+                ConventionOutcome(kind=kind, label=label, matches=matches, unknown_endpoints=unknown, error=error)
+            )
         except UnusableConvention as problem:
-            outcomes.append(ConventionOutcome(kind=kind, matches=0, error=str(problem)))
+            outcomes.append(ConventionOutcome(kind=kind, label=label, matches=0, error=str(problem)))
+    combine_access_modes(builder.delta)
     return builder.delta, outcomes
+
+
+def combine_access_modes(delta: GraphDelta) -> None:
+    modes: dict[str, set[str]] = {}
+    for edge in delta.edges:
+        if edge.type == EdgeType.ACCESSES and "mode" in edge.properties:
+            mode = edge.properties["mode"]
+            modes.setdefault(edge.id, set()).update({"read", "write"} if mode == "read_write" else {mode})
+    for edge in delta.edges:
+        if len(modes.get(edge.id, ())) > 1:
+            edge.properties["mode"] = "read_write"
 
 
 def apply_event_bus(bus: EventBus, index: JavaIndex, owners: ModuleOwners, builder: DeltaBuilder) -> int:
@@ -207,3 +251,64 @@ def apply_table_template(
                 accesses.record(module_id, history.group("table"), {"write"}, history_evidence)
     accesses.write_edges(builder)
     return len(accesses.by_module_and_table)
+
+
+def apply_pattern(
+    pattern: ExtractionPattern,
+    ws: Workspace,
+    owners: ModuleOwners,
+    known_planes: dict[str, Plane],
+    builder: DeltaBuilder,
+) -> tuple[int, int]:
+    match_re = compile_pattern(pattern.match_pattern, set())
+    filter_re = compile_pattern(pattern.file_filter, set()) if pattern.file_filter else None
+    templates = [pattern.source.id, pattern.target.id, *pattern.properties.values()]
+    fields = {field for template in templates for field in TEMPLATE_FIELD_RE.findall(template)}
+    missing = sorted(fields - set(match_re.groupindex) - {"module"})
+    if missing:
+        raise UnusableConvention(f"templates use fields that are not named groups: {missing}")
+    planes = dict(known_planes)
+    matches = 0
+    unknown = 0
+    for repo, path in matching_files(ws, pattern.file_glob):
+        content = path.read_text(encoding="utf-8", errors="ignore")
+        if filter_re is not None and not filter_re.search(content):
+            continue
+        module_id = owners.owner(repo, path)
+        if "module" in fields and module_id is None:
+            continue
+        rel = ws.rel_path(repo, path)
+        for found in match_re.finditer(content):
+            values = {
+                name: transform_group(value or "", pattern.group_transforms.get(name))
+                for name, value in found.groupdict().items()
+            } | {"module": module_id or ""}
+            evidence = Evidence(repo=repo, file_path=rel, line_start=line_of(content, found.start()))
+            source_id = pattern_node(pattern.source, values, evidence, builder, planes)
+            target_id = pattern_node(pattern.target, values, evidence, builder, planes)
+            matches += 1
+            if source_id not in planes or target_id not in planes:
+                unknown += 1
+                continue
+            plane = planes[source_id] if planes[source_id] == planes[target_id] else Plane.CROSS_PLANE
+            properties = {name: template.format(**values) for name, template in pattern.properties.items()}
+            builder.edge(source_id, pattern.edge_type, target_id, plane, [evidence], properties)
+    return matches, unknown
+
+
+def transform_group(value: str, transform: str | None) -> str:
+    if transform == "underscore_to_dot":
+        return value.replace("_", ".")
+    if transform == "lower":
+        return value.lower()
+    return value
+
+
+def pattern_node(
+    ref: NodeRef, values: dict[str, str], evidence: Evidence, builder: DeltaBuilder, planes: dict[str, Plane]
+) -> str:
+    node_id = ref.id.format(**values)
+    if ref.kind is not None and node_id not in planes:
+        planes[node_id] = KIND_PLANES.get(ref.kind, NODE_PLANES[ref.type])
+        builder.node(node_id, ref.type, ref.kind, planes[node_id], node_id.split(":")[-1], evidence)
+    return node_id

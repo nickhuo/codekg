@@ -47,7 +47,7 @@ def build_graph(
     kg = extract_skeleton(ws)
     if conventions is None:
         return kg
-    delta, outcomes = apply_conventions(conventions, ws)
+    delta, outcomes = apply_conventions(conventions, ws, {n.id: n.plane for n in kg.nodes})
     kg = merge_deltas(repos=kg.repos, deltas=[delta], base_graph=kg)
     kg.run_metrics["conventions"] = [o.model_dump() for o in outcomes]
     return kg
@@ -238,7 +238,9 @@ def test_table_templates_skip_test_directories(tmp_path: Path, test_directory: s
         for item in [*kg.nodes, *kg.edges]
         for e in item.provenance.evidence
     )
-    assert kg.run_metrics["conventions"] == [{"kind": "table_template", "matches": 1, "error": None}]
+    assert kg.run_metrics["conventions"] == [
+        {"kind": "table_template", "label": "**/*.sql.stg", "matches": 1, "unknown_endpoints": 0, "error": None}
+    ]
 
 
 def test_rules_alone_find_no_project_events_and_bad_conventions_are_reported(tmp_path: Path) -> None:
