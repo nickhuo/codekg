@@ -1,0 +1,34 @@
+{
+ "question_id": "q08_war_install",
+ "arm": "graph_before",
+ "sample": 2,
+ "answer": "For killbill/killbill, the graph shows the WAR installed at container startup in the latest image and at build time in the version-tagged images. KPM installs it in both cases.\n\n**When**\n- killbill/killbill:latest: the WAR is installed at container startup. This happens in killbill-cloud/docker/templates/killbill/latest/killbill.sh, using version LATEST from latest/kpm.yml. The graph's compose service svc:killbill-cloud:killbill says \"At startup KPM installs the latest Kill Bill WAR into Tomcat\".\n- Version-tagged images: the WAR is installed at image build time. The graph cites killbill/tagged/Dockerfile.template:9 and records tagged_variant_installed_at: build. Its node description says tagged variants \"install a pinned version at build time\".\n\n**Which tool**\n- KPM (the Kill Bill Package Manager) installs it. The graph records the tool as \"kpm (via ansible-playbook killbill.yml)\". The Ansible killbill.yml playbook runs it through $KPM_INSTALL_CMD.\n- In the latest image, KPM itself is installed in the base image at /opt/kpm-latest by the Ansible kpm.yml playbook, and it is put on PATH.\n\n**Which Maven artifact**\n- The artifact is the WAR from org.kill-bill.billing:killbill-profiles-killbill, built from killbill/profiles/killbill/pom.xml. It is the full Kill Bill server profile.\n- It is installed as /var/lib/tomcat/webapps/ROOT.war, which Tomcat then serves on port 8080.\n\nThe graph does not show how the pinned version for tagged images is supplied. It only mentions a pinned version in tagged/kpm.yml for the beta image. I did not look at the Dockerfile text, because only graph.md was available.",
+ "answer_cost_usd": 0.0330507,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The latest image installs it when the container starts",
+    "verdict": "found",
+    "reason": "The answer says the WAR is installed at container startup in the latest image."
+   },
+   {
+    "fact": "The tagged image installs it when the image is built",
+    "verdict": "found",
+    "reason": "The answer says version-tagged images install the WAR at image build time."
+   },
+   {
+    "fact": "KPM installs it",
+    "verdict": "found",
+    "reason": "The answer says KPM installs it in both cases."
+   },
+   {
+    "fact": "The artifact is killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer names org.kill-bill.billing:killbill-profiles-killbill as the artifact."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.018951
+}

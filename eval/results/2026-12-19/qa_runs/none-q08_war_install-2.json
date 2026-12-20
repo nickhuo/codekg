@@ -1,0 +1,34 @@
+{
+ "question_id": "q08_war_install",
+ "arm": "none",
+ "sample": 2,
+ "answer": "From memory of killbill-cloud (docker/templates/killbill/Dockerfile.template), not verified against the files:\n\n- When: at image build time, in a RUN step of the Dockerfile. It is not downloaded when the container starts. This applies to both the `latest` image and the version-tagged images (e.g. killbill/killbill:0.24.x). The WAR is already in the image, under /var/lib/killbill and the Tomcat webapps area.\n- Tool: KPM (Kill Bill package manager). I believe the step is `kpm install_kill_bill_server` with `--destination=/var/lib/killbill` and the KILLBILL_VERSION build argument. I'm not sure of the exact flags.\n- Artifact: the Kill Bill server WAR, Maven group `org.kill-bill.billing`, artifact `killbill-profiles-killbill`, packaging `war`, no classifier, at the version being built. For `latest` this is the current release. KPM downloads it from Maven Central.\n\nI'm not certain of the exact Dockerfile line or flags.",
+ "answer_cost_usd": 0.014982800000000001,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The latest image installs it when the container starts",
+    "verdict": "contradicted",
+    "reason": "The answer says the WAR is installed at build time for the latest image too, and explicitly says it is not downloaded when the container starts."
+   },
+   {
+    "fact": "The tagged image installs it when the image is built",
+    "verdict": "found",
+    "reason": "The answer says version-tagged images install the WAR during a RUN step at image build time."
+   },
+   {
+    "fact": "KPM installs it",
+    "verdict": "found",
+    "reason": "The answer names KPM (the Kill Bill package manager) as the tool."
+   },
+   {
+    "fact": "The artifact is killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer names the artifact killbill-profiles-killbill."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.017370999999999998
+}

@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "none",
+ "sample": 0,
+ "answer": "From memory (not verified against the code):\n\nDirect subscriber to InvoiceCreationInternalEvent:\n- payment module: org.killbill.billing.payment.invoice.InvoiceHandler (@Subscribe handler for InvoiceCreationInternalEvent). It triggers the automatic payment attempt for the new invoice through the PaymentProcessor and InvoicePaymentControlPluginApi path. I'm fairly confident about the class but not fully sure of the exact method name.\n\nSubscribers to all internal events (BusInternalEvent):\n- beatrix module: org.killbill.billing.beatrix.extbus.BeatrixListener. It converts the event into an external ExtBusEvent of type INVOICE_CREATION and posts it on the external bus (PersistentBus / ExtBusDispatcher). Plugins and external consumers get the event from there.\n- Test-only listeners in beatrix (TestBusHandler, TestApiListener) also listen to all events. They aren't production modules.\n\nPublisher: the invoice module's InvoiceDispatcher posts the event after invoice generation. The invoice module's InvoiceListener does not consume it.\n\nProbably not subscribers: overdue (it reacts to payment, blocking and NextOverdueCheck events; I'm not completely certain), entitlement, subscription, catalog and usage.\n\nTo confirm, search for InvoiceCreationInternalEvent and BusInternalEvent in @Subscribe handlers across the killbill repository.",
+ "answer_cost_usd": 0.0267,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "contradicted",
+    "reason": "The answer says the invoice module only publishes the event and that its InvoiceListener does not consume it."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer names the payment module's InvoiceHandler as a direct @Subscribe handler for InvoiceCreationInternalEvent."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "contradicted",
+    "reason": "The answer lists overdue as probably not a subscriber."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says beatrix's BeatrixListener subscribes to all internal events and receives this one."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "missed",
+    "reason": "The answer never mentions the jaxrs module."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.022107
+}

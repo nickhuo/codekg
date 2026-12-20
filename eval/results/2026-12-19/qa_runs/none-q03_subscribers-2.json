@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "none",
+ "sample": 2,
+ "answer": "Answer from memory (no files checked), so some class names are uncertain.\n\nPublisher: InvoiceDispatcher (invoice module) posts the InvoiceCreationInternalEvent (implementation DefaultInvoiceCreationEvent) on the internal bus (PersistentBus) after creating a non-empty invoice.\n\nDirect subscribers (by event type):\n- payment module: the invoice listener/handler (InvoiceHandler, or PaymentInvoiceListener in some versions) has a @Subscribe method taking InvoiceCreationInternalEvent. It triggers the automatic payment attempt for the new invoice. I am confident about the subscription but less sure of the exact class name.\n\nSubscribers to all internal events:\n- beatrix module: BeatrixListener subscribes to every BusInternalEvent (method I recall as handleAllInternalKillbillEvents). It converts each event to an external event (ExtBusEventType.INVOICE_CREATION) and posts it on the external bus, which is how plugins and external clients see it.\n- Test code in beatrix (TestBusHandler or similar) also listens to all events.\n\nModules I believe do not subscribe to this event:\n- invoice's own InvoiceListener handles subscription base transitions and similar events, not its own creation event.\n- I don't think overdue, entitlement or subscription subscribe to it, though I am not certain about overdue.",
+ "answer_cost_usd": 0.0267748,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "contradicted",
+    "reason": "The answer says invoice's own InvoiceListener does not handle its own creation event."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer names the payment module as a direct subscriber with an @Subscribe method for InvoiceCreationInternalEvent."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "contradicted",
+    "reason": "The answer says it doesn't think overdue subscribes, though it hedges that it isn't certain."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says BeatrixListener subscribes to every BusInternalEvent."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "missed",
+    "reason": "The answer never mentions the jaxrs module."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020267
+}

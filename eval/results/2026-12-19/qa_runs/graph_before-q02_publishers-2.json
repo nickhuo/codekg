@@ -1,0 +1,54 @@
+{
+ "question_id": "q02_publishers",
+ "arm": "graph_before",
+ "sample": 2,
+ "answer": "Nine Maven modules (group org.kill-bill.billing, repo killbill) publish to the internal event bus. In graph.md this is a PROVIDES relation to an evt:bus:* node with {\"bus\": \"internal\"}. There are 22 such relations in total, and all of them are internal-bus ones.\n\n- killbill-account: DefaultAccountChangeEvent, DefaultAccountCreationEvent\n- killbill-entitlement: DefaultBlockingTransitionInternalEvent\n- killbill-invoice: DefaultInvoiceAdjustmentEvent, DefaultInvoiceCreationEvent, DefaultInvoiceNotificationInternalEvent, DefaultInvoicePaymentErrorEvent, DefaultInvoicePaymentInfoEvent, and the generic BusInternalEvent\n- killbill-overdue: OverdueChangeInternalEvent\n- killbill-payment: DefaultPaymentErrorEvent, DefaultPaymentInfoEvent, DefaultPaymentPluginErrorEvent\n- killbill-subscription: DefaultEffectiveSubscriptionEvent, DefaultRequestedSubscriptionEvent\n- killbill-tenant: DefaultTenantConfigChangeInternalEvent, DefaultTenantConfigDeletionInternalEvent\n- killbill-util: DefaultBroadcastInternalEvent, DefaultCustomFieldCreationEvent, DefaultCustomFieldDeletionEvent, TagDefinitionInternalEvent, TagInternalEvent\n\nCaveats:\n- The BusInternalEvent link from killbill-invoice is marked \"resolved\": false. It comes from InvoiceDispatcher.java:1166, so the concrete event class isn't known.\n- killbill-beatrix is not in the list. It owns the bus_ext_events tables and the external bus, but the graph has no internal-bus PROVIDES link for it. Modules such as killbill-jaxrs only show DEPENDS_ON links.\n- Modules that only consume events (for example invoice's USES links for listeners) are not counted as publishers.",
+ "answer_cost_usd": 0.09595949999999999,
+ "turns": 12,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-account",
+    "verdict": "found",
+    "reason": "The answer lists killbill-account as a publisher, naming its account change and account creation events."
+   },
+   {
+    "fact": "killbill-entitlement",
+    "verdict": "found",
+    "reason": "The answer lists killbill-entitlement as a publisher, naming DefaultBlockingTransitionInternalEvent."
+   },
+   {
+    "fact": "killbill-invoice",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice as a publisher, naming several invoice events."
+   },
+   {
+    "fact": "killbill-overdue",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue as a publisher, naming OverdueChangeInternalEvent."
+   },
+   {
+    "fact": "killbill-payment",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment as a publisher, naming three payment events."
+   },
+   {
+    "fact": "killbill-subscription",
+    "verdict": "found",
+    "reason": "The answer lists killbill-subscription as a publisher, naming the effective and requested subscription events."
+   },
+   {
+    "fact": "killbill-tenant",
+    "verdict": "found",
+    "reason": "The answer lists killbill-tenant as a publisher, naming the tenant config change and deletion events."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as a publisher, naming broadcast, custom field and tag events."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.027003
+}

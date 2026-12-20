@@ -1,0 +1,29 @@
+{
+ "question_id": "q07_table",
+ "arm": "none",
+ "sample": 0,
+ "answer": "From memory (I did not check the repositories, so treat this as unverified):\n\n- **Defining module:** the `blocking_states` table is defined in the **killbill** repo's **entitlement** module. The DDL is in `entitlement/src/main/resources/org/killbill/billing/entitlement/ddl.sql`. It is accessed through `BlockingStateSqlDao`, and the SQL template is `BlockingStateSqlDao.sql.stg`.\n- **History table:** I don't think a history table exists. Blocking states are append-only and are never updated in place. Entitlement's `ddl.sql` has no `blocking_state_history` table, which I'm fairly but not fully sure of. If one did exist, I'd expect it to be called `blocking_state_history`.\n- **Other module whose scripts operate on it:** I believe this is **killbill-cloud**. I don't remember the exact script. It's probably a migration or maintenance SQL script, such as the account-migration or \"kpm\" tooling, that reads or deletes rows in `blocking_states`. The module is a guess and I can't name the file.",
+ "answer_cost_usd": 0.009982,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-entitlement defines it",
+    "verdict": "found",
+    "reason": "The answer names the killbill entitlement module and its ddl.sql as the place where the table is defined."
+   },
+   {
+    "fact": "The history table is blocking_state_history",
+    "verdict": "contradicted",
+    "reason": "The answer says it doesn't think a history table exists, and only mentions blocking_state_history as a hypothetical name."
+   },
+   {
+    "fact": "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it",
+    "verdict": "contradicted",
+    "reason": "The answer names killbill-cloud as the other module, not killbill-util, and mentions neither trimAccount nor trimTenant."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.018487
+}

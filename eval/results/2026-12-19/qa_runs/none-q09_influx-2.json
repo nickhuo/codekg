@@ -1,0 +1,34 @@
+{
+ "question_id": "q09_influx",
+ "arm": "none",
+ "sample": 2,
+ "answer": "I answered from memory and did not check the files, so these points are unverified.\n\n1. Default reporting to InfluxDB: I don't think so. I don't recall docker-compose.kb.yml reliably enabling an InfluxDB reporter. As I remember it, the file only passes Kill Bill properties through KILLBILL_* environment variables. The InfluxDB reporter is optional and only works if the metrics properties are set and an InfluxDB host can be reached.\n\n2. Target address: I can't state this confidently. If the file sets one, I would expect a host and port pair such as influxdb:8086, or localhost:8086 as the library default. I can't confirm which, or whether the file sets one at all.\n\n3. Module that does the reporting: I believe it is killbill-metrics-influxdb from the killbill-commons repo, which is outside the three repos you named. It builds on Dropwizard/Codahale metrics. It is wired in through Kill Bill's metrics support in killbill and killbill-platform. The class is probably InfluxDBReporter, but I'm not sure of the exact name.\n\n4. In the default plugin bundles (defaultbundles): I believe not. defaultbundles holds OSGi platform bundles. The InfluxDB reporter is a plain classpath library and not an OSGi plugin bundle.\n\nTo confirm, check these three places:\n- The environment block of docker-compose.kb.yml, for any KILLBILL_METRICS_* or org.killbill.metrics.influxdb.* entries.\n- The killbill and killbill-platform POMs, for a killbill-metrics-influxdb dependency.\n- The killbill-platform-osgi-bundles-defaultbundles bundle list.",
+ "answer_cost_usd": 0.0285246,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "It does not report by default (KILLBILL_METRICS_INFLUXDB=false)",
+    "verdict": "found",
+    "reason": "The answer says it doesn't think InfluxDB reporting is on by default, which matches the fact, though it doesn't mention the specific flag."
+   },
+   {
+    "fact": "The target address is host.docker.internal:8086",
+    "verdict": "missed",
+    "reason": "The answer offers only tentative guesses (influxdb:8086 or localhost:8086) and never states host.docker.internal:8086."
+   },
+   {
+    "fact": "killbill-platform-osgi-bundles-influxdb does the reporting",
+    "verdict": "contradicted",
+    "reason": "The answer names a different module, killbill-metrics-influxdb from killbill-commons, and calls it a plain classpath library rather than an OSGi bundle."
+   },
+   {
+    "fact": "It is not in the default bundles, which contain only kpm, logger and metrics",
+    "verdict": "missed",
+    "reason": "The answer agrees the module is not in defaultbundles but never says the bundles contain only kpm, logger and metrics."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.027879
+}

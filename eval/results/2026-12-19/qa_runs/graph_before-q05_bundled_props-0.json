@@ -1,0 +1,34 @@
+{
+ "question_id": "q05_bundled_props",
+ "arm": "graph_before",
+ "sample": 0,
+ "answer": "In killbill/profiles/killbill/src/main/resources/killbill-server.properties (module killbill-profiles-killbill):\n- Main event bus queue mode: org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS (line 49)\n- Main notification queue mode: org.killbill.notificationq.main.queue.mode=STICKY_POLLING (line 37)\n- Default catalog: org.killbill.catalog.uri=SpyCarAdvanced.xml (line 32). The graph has no separate \"default catalog\" property, so I took the catalog URI to be what was meant.\n- Test mode: org.killbill.server.test.mode=true (line 83). It is on, although the code default in KillbillServerConfig is false.\nThese values come from the knowledge graph's CONFIGURES relations. I did not read the properties file itself.",
+ "answer_cost_usd": 0.05593529999999999,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The main event bus queue mode is STICKY_EVENTS",
+    "verdict": "found",
+    "reason": "The answer says org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS."
+   },
+   {
+    "fact": "The main notification queue mode is STICKY_POLLING",
+    "verdict": "found",
+    "reason": "The answer says org.killbill.notificationq.main.queue.mode=STICKY_POLLING."
+   },
+   {
+    "fact": "The default catalog is SpyCarAdvanced.xml",
+    "verdict": "found",
+    "reason": "The answer gives the catalog URI as SpyCarAdvanced.xml and treats it as the default catalog."
+   },
+   {
+    "fact": "Test mode is on (true)",
+    "verdict": "found",
+    "reason": "The answer says org.killbill.server.test.mode=true and that test mode is on."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.017935
+}

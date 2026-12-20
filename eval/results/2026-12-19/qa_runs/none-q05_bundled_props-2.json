@@ -1,0 +1,34 @@
+{
+ "question_id": "q05_bundled_props",
+ "arm": "none",
+ "sample": 2,
+ "answer": "From memory (not verified against the file), profiles/killbill/src/main/resources/killbill-server.properties sets:\n- Main event bus queue mode: org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS\n- Main notification queue mode: org.killbill.notificationq.main.queue.mode=STICKY_POLLING\n- Default catalog: org.killbill.catalog.uri=SpyCarAdvanced.xml (least certain; it could be another bundled test catalog such as SpyCarBasic.xml)\n- Test mode: on, org.killbill.server.test.mode=true\nTo confirm: grep -E \"queue.mode|catalog.uri|test.mode\" profiles/killbill/src/main/resources/killbill-server.properties",
+ "answer_cost_usd": 0.015267400000000002,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The main event bus queue mode is STICKY_EVENTS",
+    "verdict": "found",
+    "reason": "The answer gives org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS."
+   },
+   {
+    "fact": "The main notification queue mode is STICKY_POLLING",
+    "verdict": "found",
+    "reason": "The answer gives org.killbill.notificationq.main.queue.mode=STICKY_POLLING."
+   },
+   {
+    "fact": "The default catalog is SpyCarAdvanced.xml",
+    "verdict": "found",
+    "reason": "The answer names SpyCarAdvanced.xml as its main answer for the catalog, though it says this is the value it is least sure of."
+   },
+   {
+    "fact": "Test mode is on (true)",
+    "verdict": "found",
+    "reason": "The answer says test mode is on, with org.killbill.server.test.mode=true."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.018979
+}

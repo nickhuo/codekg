@@ -1,0 +1,39 @@
+{
+ "question_id": "q04_dependents",
+ "arm": "source",
+ "sample": 0,
+ "answer": "Five Maven modules depend directly on killbill-platform-osgi (groupId org.kill-bill.billing) outside test scope. None of the dependency declarations has a <scope> element, so each uses the default compile scope.\n\n1. killbill-platform/platform-test (killbill-platform/platform-test/pom.xml)\n2. killbill-platform/server (killbill-platform/server/pom.xml)\n3. killbill/beatrix (killbill/beatrix/pom.xml)\n4. killbill/profiles/killbill (killbill/profiles/killbill/pom.xml)\n5. killbill/util (killbill/util/pom.xml)\n\nTwo other matches are not dependents:\n- killbill-platform/osgi/pom.xml defines the artifact itself.\n- killbill-platform/pom.xml only lists it in dependencyManagement with version ${project.version}.\n\nI found no references in killbill-cloud.\n\nI read scope from the dependency blocks only and did not resolve the full Maven model. A scope inherited from a parent POM's dependencyManagement would not show up in this search. The platform parent's entry has no scope.",
+ "answer_cost_usd": 0.02982,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-beatrix",
+    "verdict": "found",
+    "reason": "The answer lists killbill/beatrix as a dependent module."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill/util as a dependent module."
+   },
+   {
+    "fact": "killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill/profiles/killbill as a dependent module."
+   },
+   {
+    "fact": "killbill-platform-server",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform/server as a dependent module."
+   },
+   {
+    "fact": "killbill-platform-test",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform/platform-test as a dependent module."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.017395
+}

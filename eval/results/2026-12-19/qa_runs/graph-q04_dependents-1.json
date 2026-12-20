@@ -1,0 +1,39 @@
+{
+ "question_id": "q04_dependents",
+ "arm": "graph",
+ "sample": 1,
+ "answer": "According to graph.md, five Maven modules (groupId org.kill-bill.billing) depend directly on killbill-platform-osgi. All five edges have compile scope, and none is test scope:\n1. killbill-beatrix (killbill/beatrix/pom.xml)\n2. killbill-platform-server (killbill-platform/server/pom.xml)\n3. killbill-platform-test (killbill-platform/platform-test/pom.xml)\n4. killbill-profiles-killbill (killbill/profiles/killbill/pom.xml)\n5. killbill-util (killbill/util/pom.xml)\nThis covers only the dependencies recorded in the graph. I can't rule out a dependency the graph leaves out.",
+ "answer_cost_usd": 0.035867500000000004,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-beatrix",
+    "verdict": "found",
+    "reason": "The answer lists killbill-beatrix as item 1."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as item 5."
+   },
+   {
+    "fact": "killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill-profiles-killbill as item 4."
+   },
+   {
+    "fact": "killbill-platform-server",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-server as item 2."
+   },
+   {
+    "fact": "killbill-platform-test",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-test as item 3."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.016071000000000002
+}

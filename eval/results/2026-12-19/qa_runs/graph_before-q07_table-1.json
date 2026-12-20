@@ -1,0 +1,29 @@
+{
+ "question_id": "q07_table",
+ "arm": "graph_before",
+ "sample": 1,
+ "answer": "The blocking_states table is defined by the killbill-entitlement module (org.kill-bill.billing:killbill-entitlement). Its DDL is in killbill/entitlement/src/main/resources/org/killbill/billing/entitlement/ddl.sql (line 4). The module also reads and writes it through BlockingStateSqlDao.sql.stg in the same module's dao resources folder.\n\nIts history table is blocking_state_history. This is the history_table property on the table's node in the graph.\n\nBesides the defining module, the killbill-util module (org.kill-bill.billing:killbill-util) operates on the table. Its SQL scripts access it read/write: accountRecordIdSanity.sql, trimAccount.sql, trimAccount-postgresql.sql and trimTenant-postgresql.sql, all under killbill/util/src/main/resources/. The graph's evidence list for this edge may be truncated, so the set of scripts may not be complete.",
+ "answer_cost_usd": 0.0117646,
+ "turns": 4,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-entitlement defines it",
+    "verdict": "found",
+    "reason": "The answer says the killbill-entitlement module defines blocking_states."
+   },
+   {
+    "fact": "The history table is blocking_state_history",
+    "verdict": "found",
+    "reason": "The answer gives blocking_state_history as the history table."
+   },
+   {
+    "fact": "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it",
+    "verdict": "found",
+    "reason": "The answer names killbill-util scripts, including trimAccount.sql and trimTenant-postgresql.sql, as operating on the table."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.016179
+}

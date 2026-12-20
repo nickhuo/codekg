@@ -1,0 +1,54 @@
+{
+ "question_id": "q02_publishers",
+ "arm": "source",
+ "sample": 2,
+ "answer": "Eleven Maven modules under `killbill` publish to the internal event bus. I found them by searching `src/main` for `.post(` and `.postFromTransaction(` calls. I didn't trace every call back to confirm the bus instance, and I didn't search killbill-platform or killbill-cloud.\n\nModules that post to the internal bus:\n- account: DefaultAccountDao\n- entitlement: DefaultEntitlementService, DefaultBlockingStateDao\n- invoice: DefaultInvoiceDao, InvoiceDispatcher, DefaultInvoiceUserApi\n- overdue: OverdueStateApplicator\n- payment: DefaultPaymentDao, PaymentEnteringStateCallback (posts via daoHelper.getEventBus())\n- subscription: DefaultSubscriptionDao, DefaultSubscriptionBaseService\n- tenant: TenantCacheInvalidation (posts via parent.getEventBus())\n- util:\n  - DefaultTagDao, DefaultTagDefinitionDao, DefaultCustomFieldDao\n  - DefaultBroadcastApi, DefaultBroadcastService\n  - BusOptimizerOn and BusOptimizerNoop, which wrap the bus and delegate post and postFromTransaction\n\nbeatrix is not in the list. Its BeatrixListener only calls externalBus.post(...), so it publishes to the external bus, not the internal one.\n\nI didn't check DefaultBroadcastApi, DefaultBroadcastService and DefaultPaymentDao individually. They matched a search for post calls on a bus variable, so I'm treating them as internal-bus posts.",
+ "answer_cost_usd": 0.0386446,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-account",
+    "verdict": "found",
+    "reason": "The answer lists account (DefaultAccountDao) as posting to the internal bus."
+   },
+   {
+    "fact": "killbill-entitlement",
+    "verdict": "found",
+    "reason": "The answer lists entitlement, with DefaultEntitlementService and DefaultBlockingStateDao."
+   },
+   {
+    "fact": "killbill-invoice",
+    "verdict": "found",
+    "reason": "The answer lists invoice, with DefaultInvoiceDao, InvoiceDispatcher and DefaultInvoiceUserApi."
+   },
+   {
+    "fact": "killbill-overdue",
+    "verdict": "found",
+    "reason": "The answer lists overdue, with OverdueStateApplicator."
+   },
+   {
+    "fact": "killbill-payment",
+    "verdict": "found",
+    "reason": "The answer lists payment, with DefaultPaymentDao and PaymentEnteringStateCallback."
+   },
+   {
+    "fact": "killbill-subscription",
+    "verdict": "found",
+    "reason": "The answer lists subscription, with DefaultSubscriptionDao and DefaultSubscriptionBaseService."
+   },
+   {
+    "fact": "killbill-tenant",
+    "verdict": "found",
+    "reason": "The answer lists tenant, with TenantCacheInvalidation."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists util, with the tag, custom field, broadcast and BusOptimizer classes."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.024375
+}

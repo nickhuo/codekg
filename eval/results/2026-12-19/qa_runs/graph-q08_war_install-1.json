@@ -1,0 +1,34 @@
+{
+ "question_id": "q08_war_install",
+ "arm": "graph",
+ "sample": 1,
+ "answer": "**Latest image (killbill/killbill:latest)**\n- When: at container startup, not at build time. killbill.sh runs KPM_INSTALL_CMD when the container starts (killbill-cloud/docker/templates/killbill/latest/killbill.sh:8).\n- Tool: KPM (Kill Bill Package Manager), run via ansible-playbook. KPM_INSTALL_CMD is an Ansible `killbill` role that calls KPM install (killbill-cloud/ansible/roles/killbill/tasks/main.yml:71).\n- Artifact: org.kill-bill.billing:killbill-profiles-killbill (killbill-profiles-killbill.war). KPM downloads it by default (KILLBILL_ARTIFACT_ID, kpm/lib/kpm/base_artifact.rb:16) and deploys it as Tomcat ROOT.war.\n\n**Version-tagged image (the \"tagged\" template)**\n- When: at build time. killbill/tagged/Dockerfile.template:10 runs KPM_INSTALL_CMD. The image is built FROM killbill/killbill:<parent>.\n- Tool: KPM via Ansible (ansible-playbook). It uses a pinned kpm.yml generated from kpm.yml.template, with webapp_path set to ROOT.war (kpm.yml.template:9).\n- Artifact: the same org.kill-bill.billing:killbill-profiles-killbill, deployed as ROOT.war.\n\nThe beta and cloudsmith templates also install at build time with KPM via Ansible. I did not read the pinned version value in the tagged kpm.yml, because the graph doesn't list it.",
+ "answer_cost_usd": 0.06803120000000001,
+ "turns": 7,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The latest image installs it when the container starts",
+    "verdict": "found",
+    "reason": "The answer says the latest image installs at container startup, not at build time."
+   },
+   {
+    "fact": "The tagged image installs it when the image is built",
+    "verdict": "found",
+    "reason": "The answer says the version-tagged image installs at build time through the Dockerfile template."
+   },
+   {
+    "fact": "KPM installs it",
+    "verdict": "found",
+    "reason": "The answer names KPM, run through Ansible, as the install tool for both images."
+   },
+   {
+    "fact": "The artifact is killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer identifies the artifact as org.kill-bill.billing:killbill-profiles-killbill."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.018847
+}

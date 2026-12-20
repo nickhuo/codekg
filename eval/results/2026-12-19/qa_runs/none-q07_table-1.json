@@ -1,0 +1,29 @@
+{
+ "question_id": "q07_table",
+ "arm": "none",
+ "sample": 1,
+ "answer": "Defining module: entitlement (entitlement/src/main/resources/org/killbill/billing/entitlement/ddl.sql); older versions had it in junction's DDL. History table: I believe there is none. blocking_states is append-only (record_id, is_active, effective_date), and changes are tracked via the shared audit_log table, not a *_history table (fairly but not fully sure). Other module whose scripts operate on it: junction (its SQL template .sql.stg files, e.g. BlockingStateSqlDao). I'm not certain, as the DAO may have moved into entitlement. This is from memory; I haven't verified it against the source.",
+ "answer_cost_usd": 0.0134912,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-entitlement defines it",
+    "verdict": "found",
+    "reason": "The answer names the entitlement module's ddl.sql as where the table is defined."
+   },
+   {
+    "fact": "The history table is blocking_state_history",
+    "verdict": "contradicted",
+    "reason": "The answer says there is no history table and that changes go to audit_log instead."
+   },
+   {
+    "fact": "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it",
+    "verdict": "missed",
+    "reason": "The answer names junction's SQL templates as the other module, not killbill-util's scripts."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.015259000000000002
+}

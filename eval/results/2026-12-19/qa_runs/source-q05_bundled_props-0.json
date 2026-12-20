@@ -1,0 +1,34 @@
+{
+ "question_id": "q05_bundled_props",
+ "arm": "source",
+ "sample": 0,
+ "answer": "In killbill/profiles/killbill/src/main/resources/killbill-server.properties:\n- Main event bus queue mode: org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS (line 49).\n- Main notification queue mode: org.killbill.notificationq.main.queue.mode=STICKY_POLLING (line 37).\n- Default catalog: org.killbill.catalog.uri=SpyCarAdvanced.xml (line 32).\n- Test mode: on. org.killbill.server.test.mode=true (line 83). The file's comment says this enables the test endpoint and runs Kill Bill with a ClockMock, and that it shouldn't be used for production.",
+ "answer_cost_usd": 0.0216037,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The main event bus queue mode is STICKY_EVENTS",
+    "verdict": "found",
+    "reason": "The answer gives org.killbill.persistent.bus.main.queue.mode=STICKY_EVENTS."
+   },
+   {
+    "fact": "The main notification queue mode is STICKY_POLLING",
+    "verdict": "found",
+    "reason": "The answer gives org.killbill.notificationq.main.queue.mode=STICKY_POLLING."
+   },
+   {
+    "fact": "The default catalog is SpyCarAdvanced.xml",
+    "verdict": "found",
+    "reason": "The answer gives org.killbill.catalog.uri=SpyCarAdvanced.xml."
+   },
+   {
+    "fact": "Test mode is on (true)",
+    "verdict": "found",
+    "reason": "The answer says test mode is on, with org.killbill.server.test.mode=true."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.017479
+}

@@ -1,0 +1,39 @@
+{
+ "question_id": "q04_dependents",
+ "arm": "none",
+ "sample": 2,
+ "answer": "Answered from memory, not verified against the POMs. I believe the modules that depend directly on killbill-platform-osgi (non-test scope) are:\n\n1. killbill-platform-server (killbill-platform repo). It assembles the platform pieces, including the OSGI framework (org.killbill.billing.platform.osgi, e.g. KillbillOSGIModule).\n2. killbill-profiles-killbill (profiles/killbill in the killbill repo). This is the WAR that packages the runtime dependencies. I'm fairly but not fully sure it lists the module directly rather than getting it transitively through killbill-platform-server.\n\nUncertain candidates: killbill-jaxrs and killbill-beatrix. I think both use only killbill-platform-osgi-api, not the implementation module.\n\nThe OSGI bundle modules (killbill-platform-osgi-bundles-*) and most other killbill modules depend on killbill-platform-osgi-api, which is a different artifact.\n\nTo confirm, run `mvn dependency:tree -Dincludes=org.kill-bill.billing:killbill-platform-osgi`, or grep the pom.xml files in all three repos for `<artifactId>killbill-platform-osgi</artifactId>`.",
+ "answer_cost_usd": 0.024360800000000002,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-beatrix",
+    "verdict": "contradicted",
+    "reason": "The answer lists killbill-beatrix only as uncertain and says it probably uses just killbill-platform-osgi-api, not killbill-platform-osgi."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "missed",
+    "reason": "The answer never mentions killbill-util."
+   },
+   {
+    "fact": "killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill-profiles-killbill as a direct dependent, though it hedges on this."
+   },
+   {
+    "fact": "killbill-platform-server",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-server as a direct dependent."
+   },
+   {
+    "fact": "killbill-platform-test",
+    "verdict": "missed",
+    "reason": "The answer never mentions killbill-platform-test."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020035
+}

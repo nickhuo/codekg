@@ -1,0 +1,44 @@
+{
+ "question_id": "q06_ci_images",
+ "arm": "source",
+ "sample": 1,
+ "answer": "The docker_ci workflow (killbill-cloud/.github/workflows/docker_ci.yml) builds the images below. It does not push any of them.\n\nIt runs on push, pull_request and workflow_dispatch. It has one job, `docker_ci` (\"Build Docker images\"), on ubuntu-latest. The env values are CURRENT_LTS='0.25', KB_VERSION='0.25.4' and KAUI_VERSION='5.0.2'.\n\nImages built, in order:\n1. `killbill/base:latest`. This is a direct `docker build --no-cache` (with DOCKER_BUILDKIT=1) in docker/templates/base/latest, passing `--build-arg KILLBILL_CLOUD_VERSION=$BRANCH_NAME`.\n2. The \"Build latest images\" step runs `make ... rebuild` in the docker/ directory for four images:\n   - `killbill/kaui` (VERSION=latest)\n   - `killbill/killbill` (VERSION=latest)\n   - `killbill/mariadb:0.25` (VERSION=$CURRENT_LTS)\n   - `killbill/postgresql:0.25` (VERSION=$CURRENT_LTS)\n3. `killbill/killbill:0.25.4`. This is built with NEXUS_URL=https://repo1.maven.org/maven2.\n4. `killbill/kaui:5.0.2`.\n\nDoes it push? No. The workflow has no docker login step and no push step. The `rebuild` target in docker/Makefile runs `dockerTemplate.sh ... -i`, then `docker build --no-cache -t $(IMAGE) $(TEMPLATE)`, then `dockerTemplate.sh -c`. None of those push. The `--push` flag with buildx for linux/arm64 and linux/amd64 appears only in the separate `multi-arch` target, which this workflow doesn't call. The workflow only checks that the builds pass. Its own comment says \"we just want to verify the build passes\".",
+ "answer_cost_usd": 0.0244939,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill/base",
+    "verdict": "found",
+    "reason": "The answer lists killbill/base:latest as the first image built."
+   },
+   {
+    "fact": "killbill/killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill/killbill at both latest and 0.25.4."
+   },
+   {
+    "fact": "killbill/kaui",
+    "verdict": "found",
+    "reason": "The answer lists killbill/kaui at both latest and 5.0.2."
+   },
+   {
+    "fact": "killbill/mariadb",
+    "verdict": "found",
+    "reason": "The answer lists killbill/mariadb:0.25."
+   },
+   {
+    "fact": "killbill/postgresql",
+    "verdict": "found",
+    "reason": "The answer lists killbill/postgresql:0.25."
+   },
+   {
+    "fact": "It does not push them; it only checks that they build",
+    "verdict": "found",
+    "reason": "The answer says no images are pushed and that the workflow only checks the builds pass."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020851
+}

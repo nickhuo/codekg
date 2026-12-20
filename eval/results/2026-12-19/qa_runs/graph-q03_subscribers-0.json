@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "graph",
+ "sample": 0,
+ "answer": "Based on USES edges in graph.md, five modules receive InvoiceCreationInternalEvent (concrete published event: DefaultInvoiceCreationEvent, which has InvoiceCreationInternalEvent as a supertype).\n\nDirect subscribers (USES edge to InvoiceCreationInternalEvent, no supertype qualifier):\n- killbill-invoice: InvoiceListener.java:310\n- killbill-overdue: OverdueListener.java:151\n- killbill-payment: PaymentBusEventHandler.java:155\n\nSubscribers to all internal events (USES edge to BusInternalEvent; their edges to InvoiceCreationInternalEvent are marked via_supertype BusInternalEvent):\n- killbill-beatrix: BeatrixListener.java:107 (extbus listener)\n- killbill-jaxrs: KillbillEventHandler.java:59\n\nCaveat: I did not read graph.md line 734, an omitted long line that also mentions InvoiceCreationInternalEvent, so it could list further subscribers I missed.",
+ "answer_cost_usd": 0.0285589,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice under direct subscribers."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment under direct subscribers."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue under direct subscribers."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer lists killbill-beatrix under subscribers to all internal events, through BusInternalEvent."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer lists killbill-jaxrs under subscribers to all internal events, through BusInternalEvent."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.019051000000000002
+}

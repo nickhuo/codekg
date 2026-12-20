@@ -1,0 +1,34 @@
+{
+ "question_id": "q01_db_url",
+ "arm": "graph",
+ "sample": 0,
+ "answer": "Changing KILLBILL_DAO_URL changes the JDBC URL of the Kill Bill server's own database. It also changes the plugins' database URL, unless KILLBILL_OSGI_DAO_URL is set. It does not affect Kaui.\n\nProperties it maps to:\n- KILLBILL_DAO_URL maps to org.killbill.dao.url. The mapping is in killbill-cloud/docker/templates/killbill/latest/setenv2.sh, line 173.\n- It also maps to org.killbill.billing.osgi.dao.url (setenv2.sh, line 85). That mapping applies only when KILLBILL_OSGI_DAO_URL is unset. KILLBILL_OSGI_DAO_URL maps to the same property at line 83.\n- It is also set on the killbill service in docker-compose.kb.yml and docker-compose.ci.mysql.yml. In docker-compose.kb.yml the value is jdbc:mysql://db:3306/killbill, a MariaDB database.\n\nModule that reads it:\n- killbill-platform-server reads org.killbill.dao.url. KillbillPlatformModule (line 126) builds a DaoConfig from killbill-commons with AugmentedConfigurationObjectFactory.\n- The default in killbill-server.properties (module killbill-profiles-killbill) is jdbc:mysql://127.0.0.1:3306/killbill. setenv2.sh overrides it.\n\nPlugins' database connection:\n- Yes, indirectly. killbill-platform-osgi reads org.killbill.billing.osgi.dao.url in OSGIDataSourceConfig.java, line 37. This is the OSGI/plugin datasource property.\n- KILLBILL_DAO_URL feeds that property only as a fallback when KILLBILL_OSGI_DAO_URL is unset. If KILLBILL_OSGI_DAO_URL is set, it takes precedence and the plugins' connection does not change.\n\nKaui:\n- No. Kaui uses its own variable, KAUI_CONFIG_DAO_URL, which points to jdbc:mysql://db:3306/kaui.\n- Kaui reaches Kill Bill through KAUI_KILLBILL_URL=http://killbill:8080, which is a separate setting.\n- The graph has no relation between KILLBILL_DAO_URL and Kaui.",
+ "answer_cost_usd": 0.0484129,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "It maps to the property org.killbill.dao.url",
+    "verdict": "found",
+    "reason": "The answer states that KILLBILL_DAO_URL maps to org.killbill.dao.url."
+   },
+   {
+    "fact": "The killbill-platform-server module reads it for the main data source",
+    "verdict": "found",
+    "reason": "The answer says killbill-platform-server reads org.killbill.dao.url and uses it for the Kill Bill server's own database."
+   },
+   {
+    "fact": "The plugin (OSGi) data source also uses it by default, unless KILLBILL_OSGI_DAO_URL is set",
+    "verdict": "found",
+    "reason": "The answer says it feeds org.killbill.billing.osgi.dao.url as a fallback unless KILLBILL_OSGI_DAO_URL is set."
+   },
+   {
+    "fact": "Kaui is not affected; it uses its own KAUI_CONFIG_DAO_URL",
+    "verdict": "found",
+    "reason": "The answer says Kaui is not affected and uses its own KAUI_CONFIG_DAO_URL."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.023726999999999998
+}

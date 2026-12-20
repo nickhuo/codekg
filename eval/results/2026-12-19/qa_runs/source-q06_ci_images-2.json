@@ -1,0 +1,44 @@
+{
+ "question_id": "q06_ci_images",
+ "arm": "source",
+ "sample": 2,
+ "answer": "The docker_ci workflow (killbill-cloud/.github/workflows/docker_ci.yml; triggers: push, pull_request, workflow_dispatch; single job \"Build Docker images\" on ubuntu-latest) builds seven images and does NOT push any of them.\n\nImages built, in step order:\n1. killbill/base:latest — direct `docker build --no-cache` from docker/templates/base/latest, with build-arg KILLBILL_CLOUD_VERSION=$BRANCH_NAME.\n2. \"Build latest images\" step, via `make -e TARGET=<t> ... rebuild` in docker/:\n   - killbill/kaui (VERSION=latest)\n   - killbill/killbill (VERSION=latest)\n   - killbill/mariadb:0.25 (VERSION=$CURRENT_LTS)\n   - killbill/postgresql:0.25 (VERSION=$CURRENT_LTS)\n3. killbill/killbill:0.25.4 (VERSION=$KB_VERSION, with NEXUS_URL=https://repo1.maven.org/maven2).\n4. killbill/kaui:5.0.2 (VERSION=$KAUI_VERSION).\n\nVersions come from the workflow env block: CURRENT_LTS='0.25', KB_VERSION='0.25.4', KAUI_VERSION='5.0.2'.\n\nPushing: the workflow has no `docker push`, no registry login step and no `--push` flag. The Makefile `rebuild` target (docker/Makefile) runs dockerTemplate.sh -i, then `docker build --no-cache -t $(IMAGE) $(TEMPLATE)`, then dockerTemplate.sh -c. None of these push. The Makefile's separate `multi-arch` target does use `buildx build --push`, but the workflow never calls it. A comment in the workflow says the aim is only to verify that the builds pass.",
+ "answer_cost_usd": 0.0307827,
+ "turns": 7,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill/base",
+    "verdict": "found",
+    "reason": "The answer lists killbill/base:latest as the first image built."
+   },
+   {
+    "fact": "killbill/killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill/killbill at latest and at 0.25.4."
+   },
+   {
+    "fact": "killbill/kaui",
+    "verdict": "found",
+    "reason": "The answer lists killbill/kaui at latest and at 5.0.2."
+   },
+   {
+    "fact": "killbill/mariadb",
+    "verdict": "found",
+    "reason": "The answer lists killbill/mariadb:0.25."
+   },
+   {
+    "fact": "killbill/postgresql",
+    "verdict": "found",
+    "reason": "The answer lists killbill/postgresql:0.25."
+   },
+   {
+    "fact": "It does not push them; it only checks that they build",
+    "verdict": "found",
+    "reason": "The answer says nothing is pushed and the workflow only checks that the builds pass."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020663
+}

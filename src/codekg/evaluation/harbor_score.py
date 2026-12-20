@@ -15,13 +15,15 @@ def score(answered: list[str], seed_file: str, affected_files: list[str]) -> dic
     recall = len(hits) / len(affected_files)
     precision = len(hits) / (len(hits) + len(extras)) if hits else 0.0
     other_repo = [f for f in affected_files if f.split("/")[0] != seed_file.split("/")[0]]
+    rewards = {
+        "reward": 2 * precision * recall / (precision + recall) if hits else 0.0,
+        "file_recall": recall,
+        "file_precision": precision,
+    }
+    if other_repo:
+        rewards["other_repo_recall"] = sum(1 for f in other_repo if f in hits) / len(other_repo)
     return {
-        "rewards": {
-            "reward": 2 * precision * recall / (precision + recall) if hits else 0.0,
-            "file_recall": recall,
-            "file_precision": precision,
-            "other_repo_recall": sum(1 for f in other_repo if f in hits) / len(other_repo),
-        },
+        "rewards": rewards,
         "hits": hits,
         "misses": [f for f in affected_files if f not in hits],
         "extras": extras,

@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "graph_before",
+ "sample": 2,
+ "answer": "After InvoiceCreationInternalEvent (internal bus; supertype InvoiceInternalEvent; concrete impl DefaultInvoiceCreationEvent, created in DefaultInvoiceDao.java:1430) is published, five modules receive it.\n\nDirect subscribers (handlers taking InvoiceCreationInternalEvent):\n- killbill-invoice: InvoiceListener.java:310 (also linked to DefaultInvoiceCreationEvent)\n- killbill-overdue: org.killbill.billing.overdue.listener.OverdueListener.java:151\n- killbill-payment: org.killbill.billing.payment.bus.PaymentBusEventHandler.java:155\n\nSubscribers to all internal events (via the BusInternalEvent supertype):\n- killbill-beatrix: org.killbill.billing.beatrix.extbus.BeatrixListener.java:107\n- killbill-jaxrs: org.killbill.billing.jaxrs.util.KillbillEventHandler.java:59\n\nCaveat: this comes only from the graph's recorded usage relations, so a subscriber the graph doesn't record would not appear.",
+ "answer_cost_usd": 0.0230722,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "found",
+    "reason": "The answer names killbill-invoice (InvoiceListener) as a direct subscriber."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer names killbill-payment (PaymentBusEventHandler) as a direct subscriber."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "found",
+    "reason": "The answer names killbill-overdue (OverdueListener) as a direct subscriber."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer lists killbill-beatrix (BeatrixListener) under the modules that subscribe to all internal events."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer lists killbill-jaxrs (KillbillEventHandler) under the modules that subscribe to all internal events."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020051
+}

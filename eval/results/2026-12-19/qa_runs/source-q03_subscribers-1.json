@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "source",
+ "sample": 1,
+ "answer": "After InvoiceCreationInternalEvent is published on the internal bus, these modules receive it. I found them by searching for @Subscribe methods and subscriberQueueHandler.subscribe(...) calls. I did not trace the bus registration wiring, so I have not confirmed that each listener is registered at runtime.\n\nDirect subscribers (the handler parameter type is InvoiceCreationInternalEvent):\n- invoice module (killbill/invoice), class InvoiceListener:\n  - The @Subscribe method handleChildrenInvoiceCreationEvent(InvoiceCreationInternalEvent) calls handleEvent, which goes to the retryable subscriber.\n  - The class also registers a SubscriberAction<InvoiceCreationInternalEvent> via subscriberQueueHandler.subscribe(InvoiceCreationInternalEvent.class, ...).\n  - This handler is for parent/child invoice handling.\n- payment module (killbill/payment), class PaymentBusEventHandler:\n  - The @Subscribe method processInvoiceEvent(InvoiceCreationInternalEvent) goes through retryableSubscriber.handleEvent.\n  - The class also registers a SubscriberAction via subscriberQueueHandler.subscribe(InvoiceCreationInternalEvent.class, ...).\n  - This is the handler that triggers payment of the new invoice.\n- overdue module (killbill/overdue), class OverdueListener: the @Subscribe method handleInvoiceCreation(InvoiceCreationInternalEvent) checks busDispatcherOptimizer.shouldDispatch(event). If that is true, it calls insertBusEventIntoNotificationQueue(event.getAccountId(), event).\n\nSubscribers to all internal events (the handler parameter type is BusInternalEvent):\n- beatrix module (killbill/beatrix), class BeatrixListener: the @Subscribe method handleAllInternalKillbillEvents(BusInternalEvent) converts the internal event to an external bus event. For this event type it casts to InvoiceCreationInternalEvent (around line 216). The resulting ExtBusEvent is what ExtBusEvent listeners see. Those listeners are PushNotificationListener in profiles/killbill and the OSGI handlers in killbill-platform. They subscribe to ExtBusEvent, not to the internal event.\n- jaxrs module (killbill/jaxrs), class KillbillEventHandler: the @Subscribe method handleSubscriptionEvents(BusInternalEvent) notifies running CompletionUserRequestNotifier waiters. These waiters are in the util module: CompletionUserRequestBase dispatches onInvoiceCreation((InvoiceCreationInternalEvent) ev), and CompletionUserRequestWaiter declares that method.\n\nNot recipients of the internal event:\n- killbill-platform's OSGIListener and KillbillEventRetriableBusHandler subscribe to ExtBusEvent only.\n- killbill-cloud has no subscribers.",
+ "answer_cost_usd": 0.0692304,
+ "turns": 9,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists InvoiceListener in the invoice module as a direct subscriber."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists PaymentBusEventHandler in the payment module as a direct subscriber."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists OverdueListener in the overdue module as a direct subscriber."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says BeatrixListener in beatrix receives it through handleAllInternalKillbillEvents(BusInternalEvent)."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says KillbillEventHandler in jaxrs receives it through handleSubscriptionEvents(BusInternalEvent)."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.025311
+}

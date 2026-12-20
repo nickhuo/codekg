@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -8,13 +9,16 @@ from dotenv import load_dotenv
 
 from codekg.agent.orchestrator import enrich_graph
 from codekg.agent.runner import recorded_runner
+from codekg.evaluation.harbor_summary import load_trials, summarize_trials
 from codekg.evaluation.harbor_tasks import (
     build_image,
+    load_pull_request_tasks,
     load_tasks,
     save_tasks,
     write_job,
     write_tasks,
 )
+from codekg.evaluation.qa import load_questions, prepare_folders, run_all, summarize
 from codekg.evaluation.setting_tasks import draw_setting_tasks
 from codekg.extractors.skeleton import extract_skeleton, render_skeleton_index
 from codekg.graph.impact import ImpactAnalyzer
@@ -25,6 +29,9 @@ from codekg.report.renderer import render_html_report
 CONFIG = Path("repos.yaml")
 RECORDINGS = Path("recordings")
 TASKS = Path("eval/impact_tasks.json")
+PR_TASKS = Path("eval/history/pr_impact_tasks.json")
+COMPILER_TRUTH = Path("eval/history/compiler_truth_tasks.json")
+QUESTIONS = Path("eval/history/fact_questions.json")
 DOCKERFILE = Path("eval/harbor/Dockerfile")
 Live = Annotated[bool, typer.Option(help="Call the model for tasks whose recording is missing or out of date")]
 
@@ -103,8 +110,57 @@ def tasks() -> None:
 
 @app.command()
 def harbor(samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1) -> None:
-    """Build the task image and write the Harbor datasets and job file."""
+    """Build one task image per source snapshot and write the Harbor datasets and job file."""
     ws = load_workspace(CONFIG)
     out = ws.output_dir / "harbor"
-    datasets = write_tasks(load_tasks(TASKS), read_graph(ws.output_dir / "graph.json"), build_image(ws, DOCKERFILE), out / "tasks")
-    write_job(out, datasets, samples)
+    tasks = [*load_tasks(TASKS), *load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)]
+    built: dict[str, str] = {}
+    images: dict[str, str] = {}
+    for task in tasks:
+        key = json.dumps(task.snapshot, sort_keys=True)
+        if key not in built:
+            built[key] = build_image(ws, DOCKERFILE, task.snapshot)
+        images[task.id] = built[key]
+    arms = {"source": None, "graph": read_graph(ws.output_dir / "graph.json")}
+    write_job(out, write_tasks(tasks, arms, images, out / "tasks"), samples)
+
+
+@app.command()
+def qa(
+    samples: Annotated[int, typer.Option(help="Answers per question and arm")] = 3,
+    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to compare as the graph_before arm")] = None,
+) -> None:
+    """Answer the fact questions with only the graph, only the source or nothing, and grade each answer."""
+    load_dotenv()
+    ws = load_workspace(CONFIG)
+    check_pins(ws)
+    out = ws.output_dir / "qa"
+    graphs = {"graph": read_graph(ws.output_dir / "graph.json")}
+    if baseline is not None:
+        graphs["graph_before"] = read_graph(baseline)
+    questions = load_questions(QUESTIONS)
+    runs = asyncio.run(run_all(questions, prepare_folders(ws, graphs, out), samples, out))
+    summary = summarize(questions, runs)
+    (out / "summary.md").write_text(summary, encoding="utf-8")
+    typer.echo(summary)
+
+
+@app.command()
+def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job folder under output/harbor/jobs")]) -> None:
+    """Average a Harbor job per task, then over tasks, for each arm."""
+    setting_tasks = [t.id for t in load_tasks(TASKS)]
+    pr_tasks = load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)
+    cross_repo = [
+        t.id
+        for t in [*load_tasks(TASKS), *pr_tasks]
+        if any(f.split("/")[0] != t.seed_file.split("/")[0] for f in t.affected_files)
+    ]
+    groups = {
+        "all": [*setting_tasks, *(t.id for t in pr_tasks)],
+        "setting deletion": setting_tasks,
+        "merged pull request": [t.id for t in pr_tasks],
+        "needs another repository": cross_repo,
+    }
+    summary = summarize_trials(load_trials(job_dir), groups)
+    (job_dir / "summary.md").write_text(summary, encoding="utf-8")
+    typer.echo(summary)

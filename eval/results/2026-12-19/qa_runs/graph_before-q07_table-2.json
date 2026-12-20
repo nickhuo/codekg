@@ -1,0 +1,29 @@
+{
+ "question_id": "q07_table",
+ "arm": "graph_before",
+ "sample": 2,
+ "answer": "The killbill-entitlement module (org.kill-bill.billing:killbill-entitlement) defines the blocking_states table. The DDL is in entitlement/src/main/resources/org/killbill/billing/entitlement/ddl.sql, line 4. Its history table is blocking_state_history. Besides the defining module, killbill-util (org.kill-bill.billing:killbill-util) operates on the table. Its SQL scripts access it in read/write mode, and all of them are under util/src/main/resources/: accountRecordIdSanity.sql, trimAccount.sql, trimAccount-postgresql.sql and trimTenant-postgresql.sql. The graph does not list a trimTenant.sql variant, so I can't say whether it also touches the table. The entitlement module also accesses the table through its own DAO file, BlockingStateSqlDao.sql.stg, in read/write mode.",
+ "answer_cost_usd": 0.0114546,
+ "turns": 4,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-entitlement defines it",
+    "verdict": "found",
+    "reason": "The answer says the killbill-entitlement module defines the blocking_states table."
+   },
+   {
+    "fact": "The history table is blocking_state_history",
+    "verdict": "found",
+    "reason": "The answer gives the history table as blocking_state_history."
+   },
+   {
+    "fact": "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it",
+    "verdict": "found",
+    "reason": "The answer names killbill-util SQL scripts that operate on the table, including trimAccount.sql and trimTenant-postgresql.sql."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.016123
+}

@@ -1,0 +1,34 @@
+{
+ "question_id": "q09_influx",
+ "arm": "graph",
+ "sample": 2,
+ "answer": "No. With docker-compose.kb.yml, Kill Bill does not report to InfluxDB by default. Reporting is switched on by KILLBILL_METRICS_INFLUXDB (maps to Java property org.killbill.metrics.influxDb), which is false in that compose file (docker-compose.kb.yml:16). The killbill service's dependency on the influxdb service is marked optional: true and enabled_by_default: false.\n\nTarget address: the compose file also sets KILLBILL_METRICS_INFLUXDB_HOST and KILLBILL_METRICS_INFLUXDB_PORT, but the graph does not record their values, so I can't state them. The graph's note mentions port 8086. If they are unset, the reporting module's defaults apply: host localhost (org.killbill.metrics.influxDb.host) and port 8086 (org.killbill.metrics.influxDb.port), read in Activator.java lines 54-55. The InfluxDB service itself is defined in docker-compose.gi.yml (influxdb:1.8.3-alpine, ports 8083 and 8086), not in the kb file.\n\nModule doing the reporting: killbill-platform-osgi-bundles-influxdb (group org.kill-bill.billing), an OSGi bundle at killbill-platform/osgi-bundles/bundles/influxdb. Its class org.killbill.billing.osgi.bundles.influxdb.Activator turns on the InfluxDB reporter only if org.killbill.metrics.influxDb is \"true\" (default false, Activator.java:48).\n\nIn defaultbundles? No, as far as the graph shows. killbill-platform-osgi-bundles-defaultbundles has compile dependencies on kpm, logger and metrics (among others I saw), but I found no dependency on the influxdb bundle. I only matched the defaultbundles dependency lines and did not verify the full list, so a small uncertainty remains. The metrics bundle is a different module from influxdb.",
+ "answer_cost_usd": 0.041854,
+ "turns": 8,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "It does not report by default (KILLBILL_METRICS_INFLUXDB=false)",
+    "verdict": "found",
+    "reason": "The answer says reporting is off by default because KILLBILL_METRICS_INFLUXDB is false in docker-compose.kb.yml."
+   },
+   {
+    "fact": "The target address is host.docker.internal:8086",
+    "verdict": "missed",
+    "reason": "The answer says it cannot give the configured host value and suggests localhost as the fallback default, so it never names host.docker.internal:8086."
+   },
+   {
+    "fact": "killbill-platform-osgi-bundles-influxdb does the reporting",
+    "verdict": "found",
+    "reason": "The answer names killbill-platform-osgi-bundles-influxdb as the reporting module."
+   },
+   {
+    "fact": "It is not in the default bundles, which contain only kpm, logger and metrics",
+    "verdict": "found",
+    "reason": "The answer says the influxdb bundle is not in defaultbundles and that defaultbundles depends on kpm, logger and metrics, though it hedges that there may be other dependencies."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.025163
+}

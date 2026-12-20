@@ -1,0 +1,29 @@
+{
+ "question_id": "q07_table",
+ "arm": "source",
+ "sample": 0,
+ "answer": "Defining module: `entitlement`. The table is created in killbill/entitlement/src/main/resources/org/killbill/billing/entitlement/ddl.sql, with indexes blocking_states_id, blocking_states_id_real and blocking_states_tenant_account_record_id. Migration V20161208173547__blocking_states_id_idx.sql also touches it, and BlockingStateSqlDao.sql.stg holds the queries.\n\nHistory table: `blocking_state_history`. The `util` module's TableName.java maps BLOCKING_STATES(\"blocking_states\", ObjectType.BLOCKING_STATES, BLOCKING_STATE_HISTORY) to BLOCKING_STATE_HISTORY(\"blocking_state_history\"). I did not search for the CREATE TABLE of the history table, so this comes from the enum mapping only.\n\nOther module whose scripts operate on it: `util`. In killbill/util/src/main/resources/, accountRecordIdSanity.sql, trimAccount.sql, trimAccount-postgresql.sql, trimTenant.sql and trimTenant-postgresql.sql reference blocking_states.\n\nPossible alternative: killbill-cloud/kpm/lib/kpm/account.rb (KPM) also references blocking_states. It is Ruby code, not a SQL script. It maps id to blocking_states_id and sets blockable_id to nil.",
+ "answer_cost_usd": 0.033832799999999996,
+ "turns": 8,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-entitlement defines it",
+    "verdict": "found",
+    "reason": "The answer names the entitlement module as the defining module and points to entitlement/.../ddl.sql."
+   },
+   {
+    "fact": "The history table is blocking_state_history",
+    "verdict": "found",
+    "reason": "The answer gives the history table as blocking_state_history."
+   },
+   {
+    "fact": "SQL scripts in killbill-util (such as trimAccount or trimTenant) also operate on it",
+    "verdict": "found",
+    "reason": "The answer names the util module's trimAccount.sql and trimTenant.sql scripts as ones that reference blocking_states."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.017515
+}

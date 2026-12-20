@@ -1,0 +1,34 @@
+{
+ "question_id": "q01_db_url",
+ "arm": "none",
+ "sample": 2,
+ "answer": "Based on my memory of Kill Bill (I did not check the code here), so details are partly unverified.\n\n**Mapping:** killbill-cloud's Docker images and Kubernetes/Helm deployments use the KILLBILL_* convention. At startup, the Kill Bill server turns environment variables like KILLBILL_DAO_URL into system properties by lowercasing the name, replacing \"_\" with \".\", and dropping the prefix in the usual way. KILLBILL_DAO_URL therefore maps to the property **org.killbill.dao.url**. The default is jdbc:h2:file:/var/tmp/killbill;MODE=MYSQL;..., and the Docker image sets it to a MySQL or Postgres JDBC URL. Its siblings are org.killbill.dao.user (KILLBILL_DAO_USER) and org.killbill.dao.password (KILLBILL_DAO_PASSWORD).\n\n**Module that reads it:** The property is read through the config-magic `@Config` interface `org.killbill.commons.jdbi.guice.DaoConfig`, which is in killbill-commons. It declares getJdbcUrl() for `org.killbill.dao.url`, along with the user, password and pool settings. The killbill (core) module consumes it through `org.killbill.billing.platform.jndi`/`EmbeddedDBProvider` and DBI providers such as `DBIProvider`. In the killbill-platform repo, `killbill-platform-base` and `killbill-platform-osgi` (and the `KillbillPlatformModule`/`PlatformDBI` setup) use it to build the main DataSource, which is the main Kill Bill database (the `killbill` schema). A change to the URL only takes effect after a restart.\n\n**Plugins' database connection:** The change does not directly affect plugins. Plugins that use the DB get a DataSource from the OSGI `OSGIKillbillDataSource`. It is configured separately through the `org.killbill.billing.osgi.dao.url` property, which is **KILLBILL_OSGI_DAO_URL**, along with `org.killbill.billing.osgi.dao.user` and `.password`. In the default configs, the OSGI properties are often set equal to the main DAO ones, but they are not derived from KILLBILL_DAO_URL. If you want plugins to follow the main DB, you must change KILLBILL_OSGI_DAO_URL too. Ruby plugins have their own settings in the killbill.properties/plugin config as well. I am not fully sure of every default.\n\n**Kaui:** Kaui is not affected. Kaui is a separate Rails app that talks to Kill Bill over the REST API (`KAUI_KILLBILL_URL`). It also has its own database (`KAUI_DB_*`, for example `KAUI_DB_ADAPTER` and `KAUI_DB_URL`) for its users and tenants. It never reads KILLBILL_DAO_URL. Changing it only matters to Kaui if it points the server at a different database, because the data Kaui sees through the API would then differ.",
+ "answer_cost_usd": 0.013145600000000004,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "It maps to the property org.killbill.dao.url",
+    "verdict": "found",
+    "reason": "The answer says outright that KILLBILL_DAO_URL maps to org.killbill.dao.url."
+   },
+   {
+    "fact": "The killbill-platform-server module reads it for the main data source",
+    "verdict": "missed",
+    "reason": "The answer credits killbill-commons' DaoConfig and killbill-platform-base/osgi, and never mentions killbill-platform-server."
+   },
+   {
+    "fact": "The plugin (OSGi) data source also uses it by default, unless KILLBILL_OSGI_DAO_URL is set",
+    "verdict": "contradicted",
+    "reason": "The answer says the OSGi data source is not derived from KILLBILL_DAO_URL and that changing it does not affect plugins."
+   },
+   {
+    "fact": "Kaui is not affected; it uses its own KAUI_CONFIG_DAO_URL",
+    "verdict": "found",
+    "reason": "The answer says Kaui is not affected because it has its own database settings, although it calls the variable KAUI_DB_URL instead of KAUI_CONFIG_DAO_URL."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.032771
+}

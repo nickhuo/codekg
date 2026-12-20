@@ -1,0 +1,44 @@
+{
+ "question_id": "q06_ci_images",
+ "arm": "graph_before",
+ "sample": 0,
+ "answer": "The docker_ci workflow (killbill-cloud/.github/workflows/docker_ci.yml, job docker_ci) builds:\n\n1. killbill/base:latest, built from docker/templates/base/latest with KILLBILL_CLOUD_VERSION set to the branch name (line 30).\n2. killbill/killbill, via `make TARGET=killbill` run twice (line 35, using docker/Makefile:12): with VERSION=latest (templates/killbill/latest) and with VERSION=$KB_VERSION (0.25.4, templates/killbill/tagged). The Makefile picks the template from VERSION.\n3. killbill/kaui, in two builds: `make TARGET=kaui VERSION=latest` builds the shell image (line 38). `make TARGET=kaui VERSION=$KAUI_VERSION` (5.0.2) builds from templates/kaui/tagged (Dockerfile.template, line 48).\n\nTooling is make plus docker build, except the base image, which is a plain docker build.\n\nDoes it push them? No, as far as the graph shows. The killbill/killbill build edge is explicitly marked push: false. The graph records no push for the base or kaui builds, and no registry login or push step in the workflow. So they most likely aren't pushed either, but I can't confirm that without the workflow file.",
+ "answer_cost_usd": 0.020718399999999998,
+ "turns": 4,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill/base",
+    "verdict": "found",
+    "reason": "The answer lists killbill/base:latest as one of the images built."
+   },
+   {
+    "fact": "killbill/killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill/killbill, built with make TARGET=killbill."
+   },
+   {
+    "fact": "killbill/kaui",
+    "verdict": "found",
+    "reason": "The answer lists killbill/kaui, built in two make builds."
+   },
+   {
+    "fact": "killbill/mariadb",
+    "verdict": "missed",
+    "reason": "The answer never mentions a killbill/mariadb image."
+   },
+   {
+    "fact": "killbill/postgresql",
+    "verdict": "missed",
+    "reason": "The answer never mentions a killbill/postgresql image."
+   },
+   {
+    "fact": "It does not push them; it only checks that they build",
+    "verdict": "found",
+    "reason": "The answer says no, they are not pushed, noting push: false and that the workflow has no login or push step, though it hedges a little."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.021767
+}

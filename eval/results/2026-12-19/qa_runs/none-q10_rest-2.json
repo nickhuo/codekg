@@ -1,0 +1,29 @@
+{
+ "question_id": "q10_rest",
+ "arm": "none",
+ "sample": 2,
+ "answer": "The account REST endpoints are provided by the class `AccountResource` (org.killbill.billing.jaxrs.resources.AccountResource), in the `killbill-jaxrs` module of the killbill repository (killbill/jaxrs). It is annotated with `@Path(JaxrsResource.ACCOUNTS_PATH)`. `ACCOUNTS_PATH` is `PREFIX + \"/\" + ACCOUNTS`, where PREFIX is `/1.0/kb` and ACCOUNTS is `accounts`. The full base path is therefore `/1.0/kb/accounts`. For example, `GET /1.0/kb/accounts/{accountId}` and `POST /1.0/kb/accounts`. I'm fairly confident of this, but I haven't checked it against the current source.",
+ "answer_cost_usd": 0.0033298,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The AccountResource class",
+    "verdict": "found",
+    "reason": "The answer names AccountResource as the class that provides the account endpoints."
+   },
+   {
+    "fact": "It is in the killbill-jaxrs module",
+    "verdict": "found",
+    "reason": "The answer says the class is in the killbill-jaxrs module."
+   },
+   {
+    "fact": "The base path is /1.0/kb/accounts",
+    "verdict": "found",
+    "reason": "The answer gives /1.0/kb/accounts as the full base path."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.014823000000000003
+}

@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "graph_before",
+ "sample": 0,
+ "answer": "After InvoiceCreationInternalEvent is published, five modules receive it, according to graph.md.\n\nDirect subscribers (USES edges to evt:bus:InvoiceCreationInternalEvent):\n- killbill-invoice: InvoiceListener.java:310\n- killbill-overdue: OverdueListener.java:151 (killbill/overdue/.../listener/)\n- killbill-payment: PaymentBusEventHandler.java:155 (killbill/payment/.../bus/)\nEach of these also references DefaultInvoiceCreationEvent, the concrete implementation, through the InvoiceCreationInternalEvent supertype. It is in killbill/invoice/.../api/user/DefaultInvoiceCreationEvent.java.\n\nSubscribers to all internal events (USES edges to BusInternalEvent, linked to InvoiceCreationInternalEvent via_supertype \"BusInternalEvent\"):\n- killbill-beatrix: BeatrixListener.java:107 (killbill/beatrix/.../extbus/)\n- killbill-jaxrs: KillbillEventHandler.java:59 (killbill/jaxrs/.../util/)\nThese two have no direct subscription to InvoiceCreationInternalEvent in the graph.\n\nCaveats: I did not read line 735, the InvoiceCreationInternalEvent node itself, because the search output omitted it as too long. The list comes only from the graph's USES edges. Listeners registered some other way, such as plugins, would not appear.",
+ "answer_cost_usd": 0.033893,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice as a direct subscriber via InvoiceListener."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment as a direct subscriber via PaymentBusEventHandler."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue as a direct subscriber via OverdueListener."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says killbill-beatrix receives it by subscribing to BusInternalEvent, which covers all internal events."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says killbill-jaxrs receives it by subscribing to BusInternalEvent, which covers all internal events."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.020995
+}

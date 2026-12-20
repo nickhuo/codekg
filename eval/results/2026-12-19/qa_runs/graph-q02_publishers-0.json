@@ -1,0 +1,54 @@
+{
+ "question_id": "q02_publishers",
+ "arm": "graph",
+ "sample": 0,
+ "answer": "Per graph.md, 8 Maven modules (group org.kill-bill.billing) have -PROVIDES-> relations to evt:bus:* nodes with {\"bus\": \"internal\"} (22 relations in total):\n\n1. killbill-account: DefaultAccountChangeEvent, DefaultAccountCreationEvent\n2. killbill-entitlement: DefaultBlockingTransitionInternalEvent\n3. killbill-invoice: BusInternalEvent, DefaultInvoiceAdjustmentEvent, DefaultInvoiceCreationEvent, DefaultInvoiceNotificationInternalEvent, DefaultInvoicePaymentErrorEvent, DefaultInvoicePaymentInfoEvent\n4. killbill-overdue: OverdueChangeInternalEvent\n5. killbill-payment: DefaultPaymentErrorEvent, DefaultPaymentInfoEvent, DefaultPaymentPluginErrorEvent\n6. killbill-subscription: DefaultEffectiveSubscriptionEvent, DefaultRequestedSubscriptionEvent\n7. killbill-tenant: DefaultTenantConfigChangeInternalEvent, DefaultTenantConfigDeletionInternalEvent\n8. killbill-util: DefaultBroadcastInternalEvent, DefaultCustomFieldCreationEvent, DefaultCustomFieldDeletionEvent, TagDefinitionInternalEvent, TagInternalEvent\n\nkillbill-beatrix is not a publisher in the graph. It only USES the bus event types, through BeatrixListener, which forwards internal events to the external bus. It also holds the bus_ext_events tables.\n\nThe graph only records resolved relations, so I can't rule out other modules that post to the bus without one.",
+ "answer_cost_usd": 0.08703050000000001,
+ "turns": 10,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-account",
+    "verdict": "found",
+    "reason": "The answer lists killbill-account as a publisher."
+   },
+   {
+    "fact": "killbill-entitlement",
+    "verdict": "found",
+    "reason": "The answer lists killbill-entitlement as a publisher."
+   },
+   {
+    "fact": "killbill-invoice",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice as a publisher."
+   },
+   {
+    "fact": "killbill-overdue",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue as a publisher."
+   },
+   {
+    "fact": "killbill-payment",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment as a publisher."
+   },
+   {
+    "fact": "killbill-subscription",
+    "verdict": "found",
+    "reason": "The answer lists killbill-subscription as a publisher."
+   },
+   {
+    "fact": "killbill-tenant",
+    "verdict": "found",
+    "reason": "The answer lists killbill-tenant as a publisher."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as a publisher."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.021467
+}

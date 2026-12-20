@@ -1,0 +1,29 @@
+{
+ "question_id": "q10_rest",
+ "arm": "graph",
+ "sample": 1,
+ "answer": "The account REST endpoints are provided by the class `AccountResource`. It is in the `killbill-jaxrs` module (Maven artifact `org.kill-bill.billing:killbill-jaxrs`) of the `killbill` repo. The file is `killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java`, and the relevant entry is at line 155. The full base path is `/1.0/kb/accounts`. In the code this is the constant `JaxrsResource.ACCOUNTS_PATH`.",
+ "answer_cost_usd": 0.0084676,
+ "turns": 3,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "The AccountResource class",
+    "verdict": "found",
+    "reason": "The answer names `AccountResource` as the class that provides the endpoints."
+   },
+   {
+    "fact": "It is in the killbill-jaxrs module",
+    "verdict": "found",
+    "reason": "The answer says the class is in the `killbill-jaxrs` module."
+   },
+   {
+    "fact": "The base path is /1.0/kb/accounts",
+    "verdict": "found",
+    "reason": "The answer gives the full base path as `/1.0/kb/accounts`."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.014291000000000002
+}

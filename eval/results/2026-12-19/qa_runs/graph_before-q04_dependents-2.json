@@ -1,0 +1,39 @@
+{
+ "question_id": "q04_dependents",
+ "arm": "graph_before",
+ "sample": 2,
+ "answer": "Five Maven modules depend directly on org.kill-bill.billing:killbill-platform-osgi, all with compile scope (no non-test dependents beyond these appear in the graph):\n1. killbill-beatrix (killbill/beatrix/pom.xml)\n2. killbill-platform-server (killbill-platform/server/pom.xml)\n3. killbill-platform-test (killbill-platform/platform-test/pom.xml)\n4. killbill-profiles-killbill (killbill/profiles/killbill/pom.xml)\n5. killbill-util (killbill/util/pom.xml)\nNote: killbill-platform-osgi itself depends on killbill-platform-api, killbill-platform-base and killbill-platform-osgi-api (a different module).",
+ "answer_cost_usd": 0.0364405,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-beatrix",
+    "verdict": "found",
+    "reason": "The answer lists killbill-beatrix as item 1."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as item 5."
+   },
+   {
+    "fact": "killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill-profiles-killbill as item 4."
+   },
+   {
+    "fact": "killbill-platform-server",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-server as item 2."
+   },
+   {
+    "fact": "killbill-platform-test",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-test as item 3."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.016198999999999998
+}

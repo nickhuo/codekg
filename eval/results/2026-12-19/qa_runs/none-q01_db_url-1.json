@@ -1,0 +1,34 @@
+{
+ "question_id": "q01_db_url",
+ "arm": "none",
+ "sample": 1,
+ "answer": "Answer from memory of Kill Bill (not verified against the code here), so treat the details as likely but not certain.\n\n**Property mapping:** In killbill-cloud (the Docker images and Kubernetes/Helm deployments) and in killbill's Docker setup, KILLBILL_DAO_URL is the environment-variable form of the system property `org.killbill.dao.url`. The convention is that the entrypoint, or the config loader, turns an upper-case, underscore-separated `KILLBILL_*` variable into a lower-case, dot-separated `org.killbill.*` property. It is the JDBC URL of the main Kill Bill database, for example `jdbc:mysql://127.0.0.1:3306/killbill`. The related properties are `org.killbill.dao.user` (KILLBILL_DAO_USER) and `org.killbill.dao.password` (KILLBILL_DAO_PASSWORD).\n\n**Module that reads it:** The property is read through the configuration-skeleton `DaoConfig` interface (`org.killbill.commons.jdbi.guice.DaoConfig`, from killbill-commons). It is read at startup, when the platform builds the main data source. In killbill-platform this happens in the `killbill-platform-base` / `killbill-platform-osgi` Guice modules. The killbill server's `KillbillServerModule` and `org.killbill.billing.platform.glue.*` DAO modules, such as `EmbeddedDBModule` and `DataSourceProvider`, build the `HikariCP` or `BoneCP` pool from it. Kill Bill core (the killbill repo) then uses that data source for its own DAOs (accounts, invoices, payments and so on). A change needs a restart, because it is read once at startup.\n\n**Plugins' database connection:** It does not directly affect them. Plugins that use a database, such as those based on `OSGIKillbillDataSource`, get their data source from the platform's OSGI data-source service. By default that service is built from the same `org.killbill.dao.*` settings, so a plugin that uses the default injected data source ends up pointing at the new database as well. The `org.killbill.billing.osgi.dao.*` properties (`org.killbill.billing.osgi.dao.url`, `.user`, `.password`) configure the OSGI bundle database, which is separate from the main one. Plugins that manage their own connection do not follow it. Examples are Ruby plugins that have their own `database` settings in `killbill.properties`, and plugins that use properties like `org.killbill.billing.plugin.xxx.*`. I am not fully sure whether the default data source falls back to `org.killbill.dao.url`.\n\n**Kaui:** It is not affected. Kaui is a separate Rails application. It talks to Kill Bill over the REST API, and it uses its own database, configured through `KAUI_DB_*` / `KAUI_CONFIG_DAO_URL` (the `KAUI_CONFIG_DAO_URL` variable maps to the `config/database.yml` URL). Changing KILLBILL_DAO_URL changes only the Kill Bill server's database. Kaui's own database stays the same unless you also change the Kaui variables.",
+ "answer_cost_usd": 0.013525600000000002,
+ "turns": 2,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "It maps to the property org.killbill.dao.url",
+    "verdict": "found",
+    "reason": "The answer says KILLBILL_DAO_URL is the environment-variable form of `org.killbill.dao.url`."
+   },
+   {
+    "fact": "The killbill-platform-server module reads it for the main data source",
+    "verdict": "missed",
+    "reason": "The answer credits killbill-platform-base / killbill-platform-osgi and KillbillServerModule, and never names killbill-platform-server."
+   },
+   {
+    "fact": "The plugin (OSGi) data source also uses it by default, unless KILLBILL_OSGI_DAO_URL is set",
+    "verdict": "missed",
+    "reason": "The answer says plugins are not directly affected, describes the OSGi database as separate, and admits it is unsure whether the plugin data source falls back to org.killbill.dao.url, so it never clearly states the default-with-override behaviour."
+   },
+   {
+    "fact": "Kaui is not affected; it uses its own KAUI_CONFIG_DAO_URL",
+    "verdict": "found",
+    "reason": "The answer says Kaui is not affected and uses its own database, configured through KAUI_CONFIG_DAO_URL."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.031595
+}

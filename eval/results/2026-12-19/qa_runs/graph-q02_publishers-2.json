@@ -1,0 +1,54 @@
+{
+ "question_id": "q02_publishers",
+ "arm": "graph",
+ "sample": 2,
+ "answer": "According to graph.md, eight Maven modules (group org.kill-bill.billing) publish events to the internal event bus. The graph marks this with PROVIDES edges to evt:bus:* nodes with \"bus\": \"internal\". There are 22 such edges, and all are internal.\n\n1. killbill-account: DefaultAccountChangeEvent, DefaultAccountCreationEvent (both from DefaultAccountDao).\n2. killbill-entitlement: DefaultBlockingTransitionInternalEvent.\n3. killbill-invoice: DefaultInvoiceAdjustmentEvent, DefaultInvoiceCreationEvent, DefaultInvoiceNotificationInternalEvent, DefaultInvoicePaymentErrorEvent, DefaultInvoicePaymentInfoEvent. It also has a PROVIDES edge to the generic BusInternalEvent.\n4. killbill-overdue: OverdueChangeInternalEvent.\n5. killbill-payment: DefaultPaymentErrorEvent, DefaultPaymentInfoEvent, DefaultPaymentPluginErrorEvent.\n6. killbill-subscription: DefaultEffectiveSubscriptionEvent, DefaultRequestedSubscriptionEvent.\n7. killbill-tenant: DefaultTenantConfigChangeInternalEvent, DefaultTenantConfigDeletionInternalEvent.\n8. killbill-util: DefaultBroadcastInternalEvent, DefaultCustomFieldCreationEvent, DefaultCustomFieldDeletionEvent, TagDefinitionInternalEvent, TagInternalEvent.\n\nkillbill-beatrix is not a publisher to the internal bus. The graph only has USES edges from it to the internal event types, all from BeatrixListener, which forwards them to the external bus. I searched only the PROVIDES edges. A module that posts to the bus without such an edge would not appear here.",
+ "answer_cost_usd": 0.0848336,
+ "turns": 10,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-account",
+    "verdict": "found",
+    "reason": "The answer lists killbill-account as module 1, with its account events."
+   },
+   {
+    "fact": "killbill-entitlement",
+    "verdict": "found",
+    "reason": "The answer lists killbill-entitlement as module 2, with DefaultBlockingTransitionInternalEvent."
+   },
+   {
+    "fact": "killbill-invoice",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice as module 3, with its invoice events."
+   },
+   {
+    "fact": "killbill-overdue",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue as module 4, with OverdueChangeInternalEvent."
+   },
+   {
+    "fact": "killbill-payment",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment as module 5, with its payment events."
+   },
+   {
+    "fact": "killbill-subscription",
+    "verdict": "found",
+    "reason": "The answer lists killbill-subscription as module 6, with its subscription events."
+   },
+   {
+    "fact": "killbill-tenant",
+    "verdict": "found",
+    "reason": "The answer lists killbill-tenant as module 7, with its tenant config events."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as module 8, with broadcast, custom field and tag events."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.023355
+}

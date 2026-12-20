@@ -1,0 +1,39 @@
+{
+ "question_id": "q04_dependents",
+ "arm": "graph_before",
+ "sample": 0,
+ "answer": "Five modules depend directly on org.kill-bill.billing:killbill-platform-osgi, all with compile scope (per graph.md DEPENDS_ON edges):\n1. killbill-beatrix (killbill/beatrix/pom.xml)\n2. killbill-platform-server (killbill-platform/server/pom.xml)\n3. killbill-platform-test (killbill-platform/platform-test/pom.xml)\n4. killbill-profiles-killbill (killbill/profiles/killbill/pom.xml)\n5. killbill-util (killbill/util/pom.xml)\nNo test-scope edges to this module were found. The search could miss an edge if graph.md writes it in a different form than my pattern expected.",
+ "answer_cost_usd": 0.0235523,
+ "turns": 5,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-beatrix",
+    "verdict": "found",
+    "reason": "The answer lists killbill-beatrix as item 1."
+   },
+   {
+    "fact": "killbill-util",
+    "verdict": "found",
+    "reason": "The answer lists killbill-util as item 5."
+   },
+   {
+    "fact": "killbill-profiles-killbill",
+    "verdict": "found",
+    "reason": "The answer lists killbill-profiles-killbill as item 4."
+   },
+   {
+    "fact": "killbill-platform-server",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-server as item 2."
+   },
+   {
+    "fact": "killbill-platform-test",
+    "verdict": "found",
+    "reason": "The answer lists killbill-platform-test as item 3."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.016071000000000002
+}

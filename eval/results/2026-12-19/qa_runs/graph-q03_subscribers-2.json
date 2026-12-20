@@ -1,0 +1,39 @@
+{
+ "question_id": "q03_subscribers",
+ "arm": "graph",
+ "sample": 2,
+ "answer": "After InvoiceCreationInternalEvent is published on the internal bus, five modules receive it.\n\nDirect subscribers (the graph links each to InvoiceCreationInternalEvent, and to the implementing class DefaultInvoiceCreationEvent):\n- killbill-invoice, in InvoiceListener (killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceListener.java:310)\n- killbill-overdue, in OverdueListener (killbill/overdue/src/main/java/org/killbill/billing/overdue/listener/OverdueListener.java:151)\n- killbill-payment, in PaymentBusEventHandler (killbill/payment/src/main/java/org/killbill/billing/payment/bus/PaymentBusEventHandler.java:155)\n\nSubscribers to all internal events (they use the BusInternalEvent supertype; the graph records the link as via_supertype BusInternalEvent):\n- killbill-beatrix, in BeatrixListener (killbill/beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java:107)\n- killbill-jaxrs, in KillbillEventHandler (killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/util/KillbillEventHandler.java:59)\n\nThe event is declared in killbill/api/src/main/java/org/killbill/billing/events/InvoiceCreationInternalEvent.java:24. The graph doesn't say what each listener does with the event.",
+ "answer_cost_usd": 0.023656999999999997,
+ "turns": 6,
+ "reads_outside_folder": [],
+ "judgement": {
+  "facts": [
+   {
+    "fact": "killbill-invoice subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-invoice as a direct subscriber through InvoiceListener."
+   },
+   {
+    "fact": "killbill-payment subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-payment as a direct subscriber through PaymentBusEventHandler."
+   },
+   {
+    "fact": "killbill-overdue subscribes directly",
+    "verdict": "found",
+    "reason": "The answer lists killbill-overdue as a direct subscriber through OverdueListener."
+   },
+   {
+    "fact": "killbill-beatrix receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says killbill-beatrix receives it by subscribing to all internal events through the BusInternalEvent supertype."
+   },
+   {
+    "fact": "killbill-jaxrs receives it by subscribing to all internal events",
+    "verdict": "found",
+    "reason": "The answer says killbill-jaxrs receives it by subscribing to all internal events through the BusInternalEvent supertype."
+   }
+  ]
+ },
+ "judge_cost_usd": 0.021155
+}
