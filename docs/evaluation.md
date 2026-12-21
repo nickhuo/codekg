@@ -132,6 +132,36 @@ noise. The impact notes for the two graphs are identical on 3 of the 18 tasks an
 and no question asks about the relations the change added. Per task:
 [`eval/results/2026-12-20/`](../eval/results/2026-12-20/).
 
+### Links in the graph
+
+Neither evaluation above asks about the links the change targets, so this check looks at the graph itself. The agent's
+patterns fill four relations. Two came out the same before and after: events (199 edges) and SQL tables (48). The other
+two changed, and for both the full list of links can be read from the source without the graph:
+
+- **Code reads a setting:** every `getProperty` or `getString` call in non-test Java whose name resolves to
+  `org.killbill...`, following string constants. 56 links from a module to a setting.
+- **Deploy file sets a setting:** every `export KB_...=$VAR` in `setenv2.sh` and `ENV KB_org_killbill_...` in the
+  Dockerfile templates. 229 links from a variable to a setting.
+
+A link counts only if both ends match. The after graph was built three times, each time calling the model again.
+
+| Link | Expected | Before | After | After, run 2 | After, run 3 |
+|---|---|---|---|---|---|
+| Code reads a setting | 56 | 10 | 22 | 41 | 24 |
+| Deploy file sets a setting | 229 | 229 | 221 | 221 | 221 |
+| Pattern edges not in the list (wrong) | 0 | 1 | 0 | 0 | 0 |
+
+- The change finds 12 to 31 more reads, and none of the pattern edges is wrong.
+- How many it finds depends on the run. Only run 2 found the 15 KPM settings whose prefix is built from another constant.
+- It loses the same 8 Dockerfile links in every run.
+- The check covers settings read by a direct call. Settings bound through `@Config` interfaces come from rules, and those
+  read inside the killbill-commons library can't be checked from these three repositories.
+
+`uv run codekg links <graph.json>...` rebuilds the list and prints the scores. The list with file and line is in
+[`eval/link_checklist.json`](../eval/link_checklist.json); every missed link is in
+[`eval/results/2026-12-20/links.md`](../eval/results/2026-12-20/links.md). The before graph is `results/graph.json` on
+`main`. The graphs of runs 2 and 3 are not committed.
+
 ## Run
 
 ```sh
@@ -141,6 +171,7 @@ uv run codekg harbor --samples 3 --baseline <earlier graph.json>
 uv run --group eval harbor run -c output/harbor/job.yaml --env-file .env
 uv run --group eval harbor view jobs
 uv run codekg harbor-summary jobs/<job>
+uv run codekg links <graph.json>...
 ```
 
 Both evaluations are Harbor datasets in one job: `impact-source`, `impact-graph` and `impact-graph_before` under `output/harbor/tasks/`, and

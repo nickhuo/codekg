@@ -1,0 +1,1716 @@
+{
+ "reads": [
+  {
+   "source": "killbill-catalog",
+   "setting": "org.killbill.catalog.frequentValuesCacheSize",
+   "file": "killbill/catalog/src/main/java/org/killbill/billing/catalog/DefaultPrice.java",
+   "line": 44
+  },
+  {
+   "source": "killbill-catalog",
+   "setting": "org.killbill.catalog.validation.ignoreSelfReferencingProducts",
+   "file": "killbill/catalog/src/main/java/org/killbill/billing/catalog/DefaultProduct.java",
+   "line": 49
+  },
+  {
+   "source": "killbill-catalog",
+   "setting": "org.killbill.catalog.price.override.delimiter.REC-xml-names-19990114.compliant",
+   "file": "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "line": 62
+  },
+  {
+   "source": "killbill-util",
+   "setting": "org.killbill.security.skipAuthForPlugins",
+   "file": "killbill/util/src/main/java/org/killbill/billing/util/security/PermissionAnnotationMethodInterceptor.java",
+   "line": 67
+  },
+  {
+   "source": "killbill-platform-base",
+   "setting": "org.killbill.server.lookupEnvironmentVariables",
+   "file": "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "line": 114
+  },
+  {
+   "source": "killbill-platform-base",
+   "setting": "org.killbill.server.enableJasypt",
+   "file": "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "line": 118
+  },
+  {
+   "source": "killbill-platform-base",
+   "setting": "org.killbill.server.properties",
+   "file": "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "line": 269
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-eureka",
+   "setting": "org.killbill.eureka",
+   "file": "killbill-platform/osgi-bundles/bundles/eureka/src/main/java/org/killbill/billing/osgi/bundles/eureka/Activator.java",
+   "line": 63
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-graphite",
+   "setting": "org.killbill.metrics.graphite",
+   "file": "killbill-platform/osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
+   "line": 50
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-graphite",
+   "setting": "org.killbill.metrics.graphite.host",
+   "file": "killbill-platform/osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
+   "line": 53
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-graphite",
+   "setting": "org.killbill.metrics.graphite.port",
+   "file": "killbill-platform/osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
+   "line": 54
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-graphite",
+   "setting": "org.killbill.metrics.graphite.interval",
+   "file": "killbill-platform/osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
+   "line": 57
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-graphite",
+   "setting": "org.killbill.metrics.graphite.prefix",
+   "file": "killbill-platform/osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
+   "line": 59
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 48
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.host",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 54
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.port",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 55
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.socketTimeout",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 56
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.database",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 57
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.prefix",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 58
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.senderType",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 59
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.organization",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 60
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.bucket",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 61
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.token",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 62
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-influxdb",
+   "setting": "org.killbill.metrics.influxDb.interval",
+   "file": "killbill-platform/osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
+   "line": 64
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.osgi.bundle.install.dir",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 47
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.adminUsername",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 55
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.adminPassword",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 62
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusUrl",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 69
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusRepository",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 76
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusMavenMetadataUrl",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 85
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusAuthMethod",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 93
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusAuthUsername",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 100
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusAuthPassword",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 107
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.nexusAuthToken",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 114
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.strictSSL",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 121
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.readTimeoutSec",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 128
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.connectTimeoutSec",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 135
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.availablePlugins.cache.size",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 166
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.availablePlugins.cache.expirationSecs",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 173
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.availablePlugins.cache.enabled",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 180
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginsDirectory.url",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 194
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginsDirectory.authMethod",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 202
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginsDirectory.authUsername",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 209
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginsDirectory.authPassword",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 216
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginsDirectory.authToken",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 223
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.isVerifySHA1",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 241
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.url",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 250
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.authMethod",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 258
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.authUsername",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 265
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.authPassword",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 272
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.authToken",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 279
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-kpm",
+   "setting": "org.killbill.billing.plugin.kpm.pluginInstall.coordinate.alwaysTryPublicRepository",
+   "file": "killbill-platform/osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+   "line": 286
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-logger",
+   "setting": "org.killbill.sse.cache.size",
+   "file": "killbill-platform/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogEntriesManager.java",
+   "line": 63
+  },
+  {
+   "source": "killbill-platform-osgi-bundles-lib-killbill",
+   "setting": "org.killbill.billing.osgi.bundles.restart.delay.secs",
+   "file": "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java",
+   "line": 158
+  },
+  {
+   "source": "killbill-platform-server",
+   "setting": "org.killbill.dao.seedFile",
+   "file": "killbill-platform/server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+   "line": 108
+  },
+  {
+   "source": "killbill-platform-server",
+   "setting": "org.killbill.dao.additionalSeedFiles",
+   "file": "killbill-platform/server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+   "line": 113
+  }
+ ],
+ "writes": [
+  {
+   "source": "KILLBILL_JRUBY_CONF_DIR",
+   "setting": "org.killbill.billing.osgi.bundles.jruby.conf.dir",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 15
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_CACHE_PREP_STMTS",
+   "setting": "org.killbill.billing.osgi.dao.cachePrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 18
+  },
+  {
+   "source": "KILLBILL_DAO_CACHE_PREP_STMTS",
+   "setting": "org.killbill.billing.osgi.dao.cachePrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 20
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_CONNECTION_TIMEOUT",
+   "setting": "org.killbill.billing.osgi.dao.connectionTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 23
+  },
+  {
+   "source": "KILLBILL_DAO_CONNECTION_TIMEOUT",
+   "setting": "org.killbill.billing.osgi.dao.connectionTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 25
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_IDLE_CONNECTION_TEST_PERIOD",
+   "setting": "org.killbill.billing.osgi.dao.idleConnectionTestPeriod",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 28
+  },
+  {
+   "source": "KILLBILL_DAO_IDLE_CONNECTION_TEST_PERIOD",
+   "setting": "org.killbill.billing.osgi.dao.idleConnectionTestPeriod",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 30
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_IDLE_MAX_AGE",
+   "setting": "org.killbill.billing.osgi.dao.idleMaxAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 33
+  },
+  {
+   "source": "KILLBILL_DAO_IDLE_MAX_AGE",
+   "setting": "org.killbill.billing.osgi.dao.idleMaxAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 35
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_LOG_LEVEL",
+   "setting": "org.killbill.billing.osgi.dao.logLevel",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 38
+  },
+  {
+   "source": "KILLBILL_DAO_LOG_LEVEL",
+   "setting": "org.killbill.billing.osgi.dao.logLevel",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 40
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_MAX_ACTIVE",
+   "setting": "org.killbill.billing.osgi.dao.maxActive",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 43
+  },
+  {
+   "source": "KILLBILL_DAO_MAX_ACTIVE",
+   "setting": "org.killbill.billing.osgi.dao.maxActive",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 45
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_MAX_CONNECTION_AGE",
+   "setting": "org.killbill.billing.osgi.dao.maxConnectionAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 48
+  },
+  {
+   "source": "KILLBILL_DAO_MAX_CONNECTION_AGE",
+   "setting": "org.killbill.billing.osgi.dao.maxConnectionAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 50
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_MIN_IDLE",
+   "setting": "org.killbill.billing.osgi.dao.minIdle",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 53
+  },
+  {
+   "source": "KILLBILL_DAO_MIN_IDLE",
+   "setting": "org.killbill.billing.osgi.dao.minIdle",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 55
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_MYSQL_SERVER_VERSION",
+   "setting": "org.killbill.billing.osgi.dao.mysqlServerVersion",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 58
+  },
+  {
+   "source": "KILLBILL_DAO_MYSQL_SERVER_VERSION",
+   "setting": "org.killbill.billing.osgi.dao.mysqlServerVersion",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 60
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_PASSWORD",
+   "setting": "org.killbill.billing.osgi.dao.password",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 63
+  },
+  {
+   "source": "KILLBILL_DAO_PASSWORD",
+   "setting": "org.killbill.billing.osgi.dao.password",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 65
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_POOLING_TYPE",
+   "setting": "org.killbill.billing.osgi.dao.poolingType",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 68
+  },
+  {
+   "source": "KILLBILL_DAO_POOLING_TYPE",
+   "setting": "org.killbill.billing.osgi.dao.poolingType",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 70
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_PREP_STMT_CACHE_SIZE",
+   "setting": "org.killbill.billing.osgi.dao.prepStmtCacheSize",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 73
+  },
+  {
+   "source": "KILLBILL_DAO_PREP_STMT_CACHE_SIZE",
+   "setting": "org.killbill.billing.osgi.dao.prepStmtCacheSize",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 75
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_PREP_STMT_CACHE_SQL_LIMIT",
+   "setting": "org.killbill.billing.osgi.dao.prepStmtCacheSqlLimit",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 78
+  },
+  {
+   "source": "KILLBILL_DAO_PREP_STMT_CACHE_SQL_LIMIT",
+   "setting": "org.killbill.billing.osgi.dao.prepStmtCacheSqlLimit",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 80
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_URL",
+   "setting": "org.killbill.billing.osgi.dao.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 83
+  },
+  {
+   "source": "KILLBILL_DAO_URL",
+   "setting": "org.killbill.billing.osgi.dao.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 85
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_USE_SERVER_PREP_STMTS",
+   "setting": "org.killbill.billing.osgi.dao.useServerPrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 88
+  },
+  {
+   "source": "KILLBILL_DAO_USE_SERVER_PREP_STMTS",
+   "setting": "org.killbill.billing.osgi.dao.useServerPrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 90
+  },
+  {
+   "source": "KILLBILL_OSGI_DAO_USER",
+   "setting": "org.killbill.billing.osgi.dao.user",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 93
+  },
+  {
+   "source": "KILLBILL_DAO_USER",
+   "setting": "org.killbill.billing.osgi.dao.user",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 95
+  },
+  {
+   "source": "KILLBILL_SERVER_NOTIFICATIONS_RETRIES",
+   "setting": "org.killbill.billing.server.notifications.retries",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 98
+  },
+  {
+   "source": "KILLBILL_SERVER_EVENT_BULK_SUBSCRIPTION_AGGREGATE",
+   "setting": "org.killbill.billing.server.event.bulk.subscription.aggregate",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 101
+  },
+  {
+   "source": "KILLBILL_SERVER_EVENT_DISPATCH_TYPE_SKIP",
+   "setting": "org.killbill.billing.server.event.dispatch.type.skip",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 104
+  },
+  {
+   "source": "KILLBILL_SERVER_EVENT_POST_TYPE_SKIP",
+   "setting": "org.killbill.billing.server.event.post.type.skip",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 107
+  },
+  {
+   "source": "KILLBILL_UTIL_BROADCAST_RATE",
+   "setting": "org.killbill.billing.util.broadcast.rate",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 110
+  },
+  {
+   "source": "KILLBILL_CACHE_CONFIG_LOCATION",
+   "setting": "org.killbill.cache.config.location",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 113
+  },
+  {
+   "source": "KILLBILL_CATALOG_BUNDLE_PATH",
+   "setting": "org.killbill.catalog.bundlePath",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 116
+  },
+  {
+   "source": "KILLBILL_CATALOG_LOADER_THREADS_POOL_NB",
+   "setting": "org.killbill.catalog.loader.threads.pool.nb",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 119
+  },
+  {
+   "source": "KILLBILL_CATALOG_URI",
+   "setting": "org.killbill.catalog.uri",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 122
+  },
+  {
+   "source": "KILLBILL_CURRENCY_PROVIDER_DEFAULT",
+   "setting": "org.killbill.currency.provider.default",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 125
+  },
+  {
+   "source": "KILLBILL_DAO_CACHE_PREP_STMTS",
+   "setting": "org.killbill.dao.cachePrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 128
+  },
+  {
+   "source": "KILLBILL_DAO_CONNECTION_TIMEOUT",
+   "setting": "org.killbill.dao.connectionTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 131
+  },
+  {
+   "source": "KILLBILL_DAO_HEALTH_CHECK_CONNECTION_TIMEOUT",
+   "setting": "org.killbill.dao.healthCheckConnectionTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 134
+  },
+  {
+   "source": "KILLBILL_DAO_HEALTH_CHECK_EXPECTED99TH_PERCENTILE",
+   "setting": "org.killbill.dao.healthCheckExpected99thPercentile",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 137
+  },
+  {
+   "source": "KILLBILL_DAO_IDLE_CONNECTION_TEST_PERIOD",
+   "setting": "org.killbill.dao.idleConnectionTestPeriod",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 140
+  },
+  {
+   "source": "KILLBILL_DAO_IDLE_MAX_AGE",
+   "setting": "org.killbill.dao.idleMaxAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 143
+  },
+  {
+   "source": "KILLBILL_DAO_LOG_LEVEL",
+   "setting": "org.killbill.dao.logLevel",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 146
+  },
+  {
+   "source": "KILLBILL_DAO_MAX_ACTIVE",
+   "setting": "org.killbill.dao.maxActive",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 149
+  },
+  {
+   "source": "KILLBILL_DAO_MAX_CONNECTION_AGE",
+   "setting": "org.killbill.dao.maxConnectionAge",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 152
+  },
+  {
+   "source": "KILLBILL_DAO_MIN_IDLE",
+   "setting": "org.killbill.dao.minIdle",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 155
+  },
+  {
+   "source": "KILLBILL_DAO_MYSQL_SERVER_VERSION",
+   "setting": "org.killbill.dao.mysqlServerVersion",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 158
+  },
+  {
+   "source": "KILLBILL_DAO_PASSWORD",
+   "setting": "org.killbill.dao.password",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 161
+  },
+  {
+   "source": "KILLBILL_DAO_POOLING_TYPE",
+   "setting": "org.killbill.dao.poolingType",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 164
+  },
+  {
+   "source": "KILLBILL_DAO_PREP_STMT_CACHE_SIZE",
+   "setting": "org.killbill.dao.prepStmtCacheSize",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 167
+  },
+  {
+   "source": "KILLBILL_DAO_PREP_STMT_CACHE_SQL_LIMIT",
+   "setting": "org.killbill.dao.prepStmtCacheSqlLimit",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 170
+  },
+  {
+   "source": "KILLBILL_DAO_URL",
+   "setting": "org.killbill.dao.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 173
+  },
+  {
+   "source": "KILLBILL_DAO_USE_SERVER_PREP_STMTS",
+   "setting": "org.killbill.dao.useServerPrepStmts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 176
+  },
+  {
+   "source": "KILLBILL_DAO_USER",
+   "setting": "org.killbill.dao.user",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 179
+  },
+  {
+   "source": "KILLBILL_DEFAULT_LOCALE",
+   "setting": "org.killbill.default.locale",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 182
+  },
+  {
+   "source": "KILLBILL_INVOICE_DISABLE_USAGE_ZERO_AMOUNT",
+   "setting": "org.killbill.invoice.disable.usage.zero.amount",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 185
+  },
+  {
+   "source": "KILLBILL_INVOICE_DRY_RUN_NOTIFICATION_SCHEDULE",
+   "setting": "org.killbill.invoice.dryRunNotificationSchedule",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 188
+  },
+  {
+   "source": "KILLBILL_INVOICE_EMAIL_NOTIFICATIONS_ENABLED",
+   "setting": "org.killbill.invoice.emailNotificationsEnabled",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 191
+  },
+  {
+   "source": "KILLBILL_INVOICE_ENABLED",
+   "setting": "org.killbill.invoice.enabled",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 194
+  },
+  {
+   "source": "KILLBILL_INVOICE_GLOBAL_LOCK_RETRIES",
+   "setting": "org.killbill.invoice.globalLock.retries",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 197
+  },
+  {
+   "source": "KILLBILL_INVOICE_MAX_DAILY_NUMBER_OF_ITEMS_SAFETY_BOUND",
+   "setting": "org.killbill.invoice.maxDailyNumberOfItemsSafetyBound",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 200
+  },
+  {
+   "source": "KILLBILL_INVOICE_MAX_INVOICE_LIMIT",
+   "setting": "org.killbill.invoice.maxInvoiceLimit",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 203
+  },
+  {
+   "source": "KILLBILL_INVOICE_MAX_NUMBER_OF_MONTHS_IN_FUTURE",
+   "setting": "org.killbill.invoice.maxNumberOfMonthsInFuture",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 206
+  },
+  {
+   "source": "KILLBILL_INVOICE_PARK_ACCOUNTS_WITH_UNKNOWN_USAGE",
+   "setting": "org.killbill.invoice.parkAccountsWithUnknownUsage",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 209
+  },
+  {
+   "source": "KILLBILL_INVOICE_READ_MAX_RAW_USAGE_PREVIOUS_PERIOD",
+   "setting": "org.killbill.invoice.readMaxRawUsagePreviousPeriod",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 212
+  },
+  {
+   "source": "KILLBILL_INVOICE_RESCHEDULE_INTERVAL_ON_LOCK",
+   "setting": "org.killbill.invoice.rescheduleIntervalOnLock",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 215
+  },
+  {
+   "source": "KILLBILL_INVOICE_SANITY_SAFETY_BOUND_ENABLED",
+   "setting": "org.killbill.invoice.sanitySafetyBoundEnabled",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 218
+  },
+  {
+   "source": "KILLBILL_LOCATION_FULL_URL",
+   "setting": "org.killbill.jaxrs.location.full.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 221
+  },
+  {
+   "source": "KILLBILL_JAXRS_LOCATION_HOST",
+   "setting": "org.killbill.jaxrs.location.host",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 224
+  },
+  {
+   "source": "KILLBILL_JAXRS_LOCATION_USE_FORWARD_HEADERS",
+   "setting": "org.killbill.jaxrs.location.useForwardHeaders",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 227
+  },
+  {
+   "source": "KILLBILL_THREADS_POOL_NB",
+   "setting": "org.killbill.jaxrs.threads.pool.nb",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 230
+  },
+  {
+   "source": "KILLBILL_JAXRS_TIMEOUT",
+   "setting": "org.killbill.jaxrs.timeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 233
+  },
+  {
+   "source": "KILLBILL_JRUBY_CONTEXT_SCOPE",
+   "setting": "org.killbill.jruby.context.scope",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 236
+  },
+  {
+   "source": "KILLBILL_MANUAL_PAY_TEMPLATE_NAME",
+   "setting": "org.killbill.manualPayTemplate.name",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 239
+  },
+  {
+   "source": "KILLBILL_METRICS_GRAPHITE_HOST",
+   "setting": "org.killbill.metrics.graphite.host",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 242
+  },
+  {
+   "source": "KILLBILL_METRICS_GRAPHITE_INTERVAL",
+   "setting": "org.killbill.metrics.graphite.interval",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 245
+  },
+  {
+   "source": "KILLBILL_METRICS_GRAPHITE_PORT",
+   "setting": "org.killbill.metrics.graphite.port",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 248
+  },
+  {
+   "source": "KILLBILL_METRICS_GRAPHITE_PREFIX",
+   "setting": "org.killbill.metrics.graphite.prefix",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 251
+  },
+  {
+   "source": "KILLBILL_METRICS_GRAPHITE",
+   "setting": "org.killbill.metrics.graphite",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 254
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_DATABASE",
+   "setting": "org.killbill.metrics.influxDb.database",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 257
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_HOST",
+   "setting": "org.killbill.metrics.influxDb.host",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 260
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_INTERVAL",
+   "setting": "org.killbill.metrics.influxDb.interval",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 263
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_PORT",
+   "setting": "org.killbill.metrics.influxDb.port",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 266
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_PREFIX",
+   "setting": "org.killbill.metrics.influxDb.prefix",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 269
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_SENDER_TYPE",
+   "setting": "org.killbill.metrics.influxDb.senderType",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 272
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB_SOCKET_TIMEOUT",
+   "setting": "org.killbill.metrics.influxDb.socketTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 275
+  },
+  {
+   "source": "KILLBILL_METRICS_INFLUXDB",
+   "setting": "org.killbill.metrics.influxDb",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 278
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_CLAIMED",
+   "setting": "org.killbill.notificationq.analytics.claimed",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 281
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_HISTORY_TABLE_NAME",
+   "setting": "org.killbill.notificationq.analytics.historyTableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 284
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_IN_MEMORY",
+   "setting": "org.killbill.notificationq.analytics.inMemory",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 287
+  },
+  {
+   "source": "KILLBILL_MAX_FAILURE_RETRY",
+   "setting": "org.killbill.notificationq.analytics.max.failure.retry",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 290
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_NOTIFICATION_NB_THREADS",
+   "setting": "org.killbill.notificationq.analytics.notification.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 293
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_LIFECYCLE_DISPATCH_NBTHREADS",
+   "setting": "org.killbill.notificationq.analytics.lifecycle.dispatch.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 296
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_LIFECYCLE_COMPLETE_NBTHREADS",
+   "setting": "org.killbill.notificationq.analytics.lifecycle.complete.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 299
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_QUEUE_CAPACITY",
+   "setting": "org.killbill.notificationq.analytics.queue.capacity",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 302
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_REAP_THRESHOLD",
+   "setting": "org.killbill.notificationq.analytics.reapThreshold",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 305
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_MAX_REDISPATCH_COUNT",
+   "setting": "org.killbill.notificationq.analytics.maxReDispatchCount",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 308
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_REAP_SCHEDULE",
+   "setting": "org.killbill.notificationq.analytics.reapSchedule",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 311
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_SLEEP",
+   "setting": "org.killbill.notificationq.analytics.sleep",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 314
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_TABLE_NAME",
+   "setting": "org.killbill.notificationq.analytics.tableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 317
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_ANALYTICS_SHUTDOWN_TIMEOUT",
+   "setting": "org.killbill.notificationq.analytics.shutdownTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 320
+  },
+  {
+   "source": "KILLBILL_MAIN_CLAIM_TIME",
+   "setting": "org.killbill.notificationq.main.claim.time",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 323
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_CLAIMED",
+   "setting": "org.killbill.notificationq.main.claimed",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 326
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_HISTORY_TABLE_NAME",
+   "setting": "org.killbill.notificationq.main.historyTableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 329
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_IN_MEMORY",
+   "setting": "org.killbill.notificationq.main.inMemory",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 332
+  },
+  {
+   "source": "KILLBILL_MAX_FAILURE_RETRY",
+   "setting": "org.killbill.notificationq.main.max.failure.retry",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 335
+  },
+  {
+   "source": "KILLBILL_MAIN_NOTIFICATION_NB_THREADS",
+   "setting": "org.killbill.notificationq.main.notification.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 338
+  },
+  {
+   "source": "KILLBILL_MAIN_NOTIFICATION_OFF",
+   "setting": "org.killbill.notificationq.main.notification.off",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 341
+  },
+  {
+   "source": "KILLBILL_MAIN_LIFECYCLE_DISPATCH_NBTHREADS",
+   "setting": "org.killbill.notificationq.main.lifecycle.dispatch.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 344
+  },
+  {
+   "source": "KILLBILL_MAIN_LIFECYCLE_COMPLETE_NBTHREADS",
+   "setting": "org.killbill.notificationq.main.lifecycle.complete.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 347
+  },
+  {
+   "source": "KILLBILL_MAIN_QUEUE_CAPACITY",
+   "setting": "org.killbill.notificationq.main.queue.capacity",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 350
+  },
+  {
+   "source": "KILLBILL_MAIN_REAP_THRESHOLD",
+   "setting": "org.killbill.notificationq.main.reapThreshold",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 353
+  },
+  {
+   "source": "KILLBILL_MAIN_MAX_REDISPATCH_COUNT",
+   "setting": "org.killbill.notificationq.main.maxReDispatchCount",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 356
+  },
+  {
+   "source": "KILLBILL_MAIN_REAP_SCHEDULE",
+   "setting": "org.killbill.notificationq.main.reapSchedule",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 359
+  },
+  {
+   "source": "KILLBILL_MAIN_QUEUE_MODE",
+   "setting": "org.killbill.notificationq.main.queue.mode",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 362
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_SLEEP",
+   "setting": "org.killbill.notificationq.main.sleep",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 365
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_TABLE_NAME",
+   "setting": "org.killbill.notificationq.main.tableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 368
+  },
+  {
+   "source": "KILLBILL_NOTIFICATIONQ_MAIN_SHUTDOWN_TIMEOUT",
+   "setting": "org.killbill.notificationq.main.shutdownTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 371
+  },
+  {
+   "source": "KILLBILL_BUNDLE_CACHE_NAME",
+   "setting": "org.killbill.osgi.bundle.cache.name",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 374
+  },
+  {
+   "source": "KILLBILL_BUNDLE_INSTALL_DIR",
+   "setting": "org.killbill.osgi.bundle.install.dir",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 377
+  },
+  {
+   "source": "KILLBILL_BUNDLE_PROPERTY_NAME",
+   "setting": "org.killbill.osgi.bundle.property.name",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 380
+  },
+  {
+   "source": "KILLBILL_OSGI_ROOT_DIR",
+   "setting": "org.killbill.osgi.root.dir",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 383
+  },
+  {
+   "source": "KILLBILL_EXPORT_PACKAGES_API",
+   "setting": "org.killbill.osgi.system.bundle.export.packages.api",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 386
+  },
+  {
+   "source": "KILLBILL_EXPORT_PACKAGES_EXTRA",
+   "setting": "org.killbill.osgi.system.bundle.export.packages.extra",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 389
+  },
+  {
+   "source": "KILLBILL_EXPORT_PACKAGES_JAVA",
+   "setting": "org.killbill.osgi.system.bundle.export.packages.java",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 392
+  },
+  {
+   "source": "KILLBILL_OVERDUE_URI",
+   "setting": "org.killbill.overdue.uri",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 395
+  },
+  {
+   "source": "KILLBILL_RETRY_MAX_ATTEMPTS",
+   "setting": "org.killbill.payment.failure.retry.max.attempts",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 398
+  },
+  {
+   "source": "KILLBILL_FAILURE_RETRY_MULTIPLIER",
+   "setting": "org.killbill.payment.failure.retry.multiplier",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 401
+  },
+  {
+   "source": "KILLBILL_RETRY_START_SEC",
+   "setting": "org.killbill.payment.failure.retry.start.sec",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 404
+  },
+  {
+   "source": "KILLBILL_PAYMENT_GLOBAL_LOCK_RETRIES",
+   "setting": "org.killbill.payment.globalLock.retries",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 407
+  },
+  {
+   "source": "KILLBILL_PAYMENT_INVOICE_PLUGIN",
+   "setting": "org.killbill.payment.invoice.plugin",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 410
+  },
+  {
+   "source": "KILLBILL_JANITOR_ATTEMPTS_DELAY",
+   "setting": "org.killbill.payment.janitor.attempts.delay",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 413
+  },
+  {
+   "source": "KILLBILL_JANITOR_PENDING_RETRIES",
+   "setting": "org.killbill.payment.janitor.pending.retries",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 416
+  },
+  {
+   "source": "KILLBILL_PAYMENT_JANITOR_RATE",
+   "setting": "org.killbill.payment.janitor.rate",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 419
+  },
+  {
+   "source": "KILLBILL_JANITOR_UNKNOWN_RETRIES",
+   "setting": "org.killbill.payment.janitor.unknown.retries",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 422
+  },
+  {
+   "source": "KILLBILL_PLUGIN_THREADS_NB",
+   "setting": "org.killbill.payment.plugin.threads.nb",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 425
+  },
+  {
+   "source": "KILLBILL_PAYMENT_PLUGIN_TIMEOUT",
+   "setting": "org.killbill.payment.plugin.timeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 428
+  },
+  {
+   "source": "KILLBILL_PAYMENT_PROVIDER_DEFAULT",
+   "setting": "org.killbill.payment.provider.default",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 431
+  },
+  {
+   "source": "KILLBILL_PAYMENT_RETRY_DAYS",
+   "setting": "org.killbill.payment.retry.days",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 434
+  },
+  {
+   "source": "KILLBILL_EXTERNAL_CLAIM_TIME",
+   "setting": "org.killbill.persistent.bus.external.claim.time",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 437
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_HISTORY_TABLE_NAME",
+   "setting": "org.killbill.persistent.bus.external.historyTableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 440
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_IN_MEMORY",
+   "setting": "org.killbill.persistent.bus.external.inMemory",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 443
+  },
+  {
+   "source": "KILLBILL_EXTERNAL_INFLIGHT_CLAIMED",
+   "setting": "org.killbill.persistent.bus.external.inflight.claimed",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 446
+  },
+  {
+   "source": "KILLBILL_MAX_FAILURE_RETRY",
+   "setting": "org.killbill.persistent.bus.external.max.failure.retry",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 449
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_NB_THREADS",
+   "setting": "org.killbill.persistent.bus.external.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 452
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_LIFECYCLE_DISPATCH_NBTHREADS",
+   "setting": "org.killbill.persistent.bus.external.lifecycle.dispatch.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 455
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_LIFECYCLE_COMPLETE_NBTHREADS",
+   "setting": "org.killbill.persistent.bus.external.lifecycle.complete.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 458
+  },
+  {
+   "source": "KILLBILL_EXTERNAL_QUEUE_CAPACITY",
+   "setting": "org.killbill.persistent.bus.external.queue.capacity",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 461
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_REAP_THRESHOLD",
+   "setting": "org.killbill.persistent.bus.external.reapThreshold",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 464
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_MAX_REDISPATCH_COUNT",
+   "setting": "org.killbill.persistent.bus.external.maxReDispatchCount",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 467
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_REAP_SCHEDULE",
+   "setting": "org.killbill.persistent.bus.external.reapSchedule",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 470
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_SLEEP",
+   "setting": "org.killbill.persistent.bus.external.sleep",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 473
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_TABLE_NAME",
+   "setting": "org.killbill.persistent.bus.external.tableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 476
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_USE_INFLIGHT_Q",
+   "setting": "org.killbill.persistent.bus.external.useInflightQ",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 479
+  },
+  {
+   "source": "KILLBILL_BUS_EXTERNAL_SHUTDOWN_TIMEOUT",
+   "setting": "org.killbill.persistent.bus.external.shutdownTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 482
+  },
+  {
+   "source": "KILLBILL_MAIN_CLAIM_TIME",
+   "setting": "org.killbill.persistent.bus.main.claim.time",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 485
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_CLAIMED",
+   "setting": "org.killbill.persistent.bus.main.claimed",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 488
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_HISTORY_TABLE_NAME",
+   "setting": "org.killbill.persistent.bus.main.historyTableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 491
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_IN_MEMORY",
+   "setting": "org.killbill.persistent.bus.main.inMemory",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 494
+  },
+  {
+   "source": "KILLBILL_MAX_FAILURE_RETRY",
+   "setting": "org.killbill.persistent.bus.main.max.failure.retry",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 497
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_NB_THREADS",
+   "setting": "org.killbill.persistent.bus.main.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 500
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_OFF",
+   "setting": "org.killbill.persistent.bus.main.off",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 503
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_LIFECYCLE_DISPATCH_NBTHREADS",
+   "setting": "org.killbill.persistent.bus.main.lifecycle.dispatch.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 506
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_LIFECYCLE_COMPLETE_NBTHREADS",
+   "setting": "org.killbill.persistent.bus.main.lifecycle.complete.nbThreads",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 509
+  },
+  {
+   "source": "KILLBILL_MAIN_QUEUE_CAPACITY",
+   "setting": "org.killbill.persistent.bus.main.queue.capacity",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 512
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_REAP_THRESHOLD",
+   "setting": "org.killbill.persistent.bus.main.reapThreshold",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 515
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_MAX_REDISPATCH_COUNT",
+   "setting": "org.killbill.persistent.bus.main.maxReDispatchCount",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 518
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_REAP_SCHEDULE",
+   "setting": "org.killbill.persistent.bus.main.reapSchedule",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 521
+  },
+  {
+   "source": "KILLBILL_MAIN_QUEUE_MODE",
+   "setting": "org.killbill.persistent.bus.main.queue.mode",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 524
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_SLEEP",
+   "setting": "org.killbill.persistent.bus.main.sleep",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 527
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_TABLE_NAME",
+   "setting": "org.killbill.persistent.bus.main.tableName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 530
+  },
+  {
+   "source": "KILLBILL_BUS_MAIN_SHUTDOWN_TIMEOUT",
+   "setting": "org.killbill.persistent.bus.main.shutdownTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 533
+  },
+  {
+   "source": "KILLBILL_RBAC_GLOBAL_SESSION_TIMEOUT",
+   "setting": "org.killbill.rbac.globalSessionTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 536
+  },
+  {
+   "source": "KILLBILL_SECURITY_SHIRO_NB_HASH_ITERATIONS",
+   "setting": "org.killbill.security.shiroNbHashIterations",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 539
+  },
+  {
+   "source": "KILLBILL_SECURITY_SHIRO_RESOURCE_PATH",
+   "setting": "org.killbill.security.shiroResourcePath",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 542
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_URL",
+   "setting": "org.killbill.security.auth0.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 545
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_CLIENT_ID",
+   "setting": "org.killbill.security.auth0.clientId",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 548
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_CLIENT_SECRET",
+   "setting": "org.killbill.security.auth0.clientSecret",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 551
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_API_IDENTIFIER",
+   "setting": "org.killbill.security.auth0.apiIdentifier",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 554
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_ISSUER",
+   "setting": "org.killbill.security.auth0.issuer",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 557
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_AUDIENCE",
+   "setting": "org.killbill.security.auth0.audience",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 560
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_USERNAME_CLAIM",
+   "setting": "org.killbill.security.auth0.usernameClaim",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 563
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_DATABASE_CONNECTION_NAME",
+   "setting": "org.killbill.security.auth0.databaseConnectionName",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 566
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_CONNECT_TIMEOUT",
+   "setting": "org.killbill.security.auth0.connectTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 569
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_READ_TIMEOUT",
+   "setting": "org.killbill.security.auth0.readTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 572
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_REQUEST_TIMEOUT",
+   "setting": "org.killbill.security.auth0.requestTimeout",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 575
+  },
+  {
+   "source": "KILLBILL_SECURITY_AUTH0_ALLOWED_CLOCK_SKEW",
+   "setting": "org.killbill.security.auth0.allowedClockSkew",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 578
+  },
+  {
+   "source": "KILLBILL_SERVER_BASE_URL",
+   "setting": "org.killbill.server.baseUrl",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 581
+  },
+  {
+   "source": "KILLBILL_SERVER_HTTP_GZIP",
+   "setting": "org.killbill.server.http.gzip",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 584
+  },
+  {
+   "source": "KILLBILL_SERVER_MULTITENANT",
+   "setting": "org.killbill.server.multitenant",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 587
+  },
+  {
+   "source": "KILLBILL_SERVER_REGION",
+   "setting": "org.killbill.server.region",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 590
+  },
+  {
+   "source": "KILLBILL_SERVER_SHUTDOWN_DELAY",
+   "setting": "org.killbill.server.shutdownDelay",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 593
+  },
+  {
+   "source": "KILLBILL_SERVER_TEST_MODE",
+   "setting": "org.killbill.server.test.mode",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 596
+  },
+  {
+   "source": "KILLBILL_TEMPLATE_BUNDLE_PATH",
+   "setting": "org.killbill.template.bundlePath",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 599
+  },
+  {
+   "source": "KILLBILL_TEMPLATE_INVOICE_FORMATTER_FACTORY_CLASS",
+   "setting": "org.killbill.template.invoiceFormatterFactoryClass",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 602
+  },
+  {
+   "source": "KILLBILL_TEMPLATE_NAME",
+   "setting": "org.killbill.template.name",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 605
+  },
+  {
+   "source": "KILLBILL_TENANT_BROADCAST_RATE",
+   "setting": "org.killbill.tenant.broadcast.rate",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 608
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_REFRESH_DELAY",
+   "setting": "org.killbill.billing.plugin.analytics.refreshDelay",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 611
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_BLACKLIST",
+   "setting": "org.killbill.billing.plugin.analytics.blacklist",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 614
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_IGNORED_GROUP",
+   "setting": "org.killbill.billing.plugin.analytics.ignoredGroups",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 617
+  },
+  {
+   "source": "KILLBILL_ANALYTICS_LOCK_SLEEP_MILLISECONDS",
+   "setting": "org.killbill.billing.plugin.analytics.lockSleepMilliSeconds",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 620
+  },
+  {
+   "source": "KILLBILL_KPM_USERNAME",
+   "setting": "org.killbill.billing.plugin.kpm.adminUsername",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 623
+  },
+  {
+   "source": "KILLBILL_KPM_PASSWORD",
+   "setting": "org.killbill.billing.plugin.kpm.adminPassword",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 626
+  },
+  {
+   "source": "KILLBILL_KPM_PATH",
+   "setting": "org.killbill.billing.plugin.kpm.kpmPath",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 629
+  },
+  {
+   "source": "KILLBILL_KPM_BUNDLES_PATH",
+   "setting": "org.killbill.billing.plugin.kpm.bundlesPath",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 632
+  },
+  {
+   "source": "KILLBILL_KPM_NEXUS_URL",
+   "setting": "org.killbill.billing.plugin.kpm.nexusUrl",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 635
+  },
+  {
+   "source": "KILLBILL_KPM_NEXUS_REPOSITORY",
+   "setting": "org.killbill.billing.plugin.kpm.nexusRepository",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 638
+  },
+  {
+   "source": "KILLBILL_KPM_STRICT_SSL",
+   "setting": "org.killbill.billing.plugin.kpm.strictSSL",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 641
+  },
+  {
+   "source": "KILLBILL_KPM_READ_TIMEOUT_SEC",
+   "setting": "org.killbill.billing.plugin.kpm.readTimeoutSec",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 644
+  },
+  {
+   "source": "KILLBILL_KPM_CONNECT_TIMEOUT_SEC",
+   "setting": "org.killbill.billing.plugin.kpm.connectTimeoutSec",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 647
+  },
+  {
+   "source": "KILLBILL_CACHE_CONFIG_REDIS",
+   "setting": "org.killbill.cache.config.redis",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 650
+  },
+  {
+   "source": "KILLBILL_CACHE_CONFIG_REDIS_URL",
+   "setting": "org.killbill.cache.config.redis.url",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 653
+  },
+  {
+   "source": "KILLBILL_CACHE_CONFIG_REDIS_PASSWORD",
+   "setting": "org.killbill.cache.config.redis.password",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 656
+  },
+  {
+   "source": "KILLBILL_CACHE_CONFIG_REDIS_CONNECTION_MINIMUM_IDLE_SIZE",
+   "setting": "org.killbill.cache.config.redis.connectionMinimumIdleSize",
+   "file": "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "line": 659
+  },
+  {
+   "source": "KB_org_killbill_osgi_bundle_install_dir",
+   "setting": "org.killbill.osgi.bundle.install.dir",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 143
+  },
+  {
+   "source": "KB_org_killbill_billing_osgi_bundles_jruby_conf_dir",
+   "setting": "org.killbill.billing.osgi.bundles.jruby.conf.dir",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 144
+  },
+  {
+   "source": "KB_org_killbill_server_baseUrl",
+   "setting": "org.killbill.server.baseUrl",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 145
+  },
+  {
+   "source": "KB_org_killbill_billing_plugin_kpm_kpmPath",
+   "setting": "org.killbill.billing.plugin.kpm.kpmPath",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 146
+  },
+  {
+   "source": "KB_org_killbill_billing_plugin_kpm_bundlesPath",
+   "setting": "org.killbill.billing.plugin.kpm.bundlesPath",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 147
+  },
+  {
+   "source": "KB_org_killbill_security_shiroResourcePath",
+   "setting": "org.killbill.security.shiroResourcePath",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 148
+  },
+  {
+   "source": "KB_org_killbill_notificationq_main_queue_mode",
+   "setting": "org.killbill.notificationq.main.queue.mode",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 149
+  },
+  {
+   "source": "KB_org_killbill_notificationq_analytics_queue_mode",
+   "setting": "org.killbill.notificationq.analytics.queue.mode",
+   "file": "killbill-cloud/docker/templates/killbill/beta/Dockerfile.template",
+   "line": 150
+  }
+ ]
+}

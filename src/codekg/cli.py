@@ -19,6 +19,11 @@ from codekg.evaluation.harbor_tasks import (
     write_job,
     write_tasks,
 )
+from codekg.evaluation.link_check import (
+    expected_reads,
+    expected_writes,
+    summarize_links,
+)
 from codekg.evaluation.qa import load_questions, render_graph, write_qa_tasks
 from codekg.evaluation.setting_tasks import draw_setting_tasks
 from codekg.extractors.skeleton import extract_skeleton, render_skeleton_index
@@ -32,6 +37,7 @@ RECORDINGS = Path("recordings")
 TASKS = Path("eval/impact_tasks.json")
 PR_TASKS = Path("eval/history/pr_impact_tasks.json")
 COMPILER_TRUTH = Path("eval/history/compiler_truth_tasks.json")
+LINK_CHECKLIST = Path("eval/link_checklist.json")
 QUESTIONS = Path("eval/history/fact_questions.json")
 DOCKERFILE = Path("eval/harbor/Dockerfile")
 Live = Annotated[bool, typer.Option(help="Call the model for tasks whose recording is missing or out of date")]
@@ -162,3 +168,14 @@ def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job 
     summary = summarize_trials(load_trials(job_dir), groups)
     (job_dir / "summary.md").write_text(summary, encoding="utf-8")
     typer.echo(summary)
+
+
+@app.command()
+def links(graphs: Annotated[list[Path], typer.Argument(help="graph.json files to compare")]) -> None:
+    """Count how many setting links found in the source each graph has."""
+    ws = load_workspace(CONFIG)
+    check_pins(ws)
+    reads, writes = expected_reads(ws.root), expected_writes(ws.root)
+    checklist = {"reads": [link.model_dump() for link in reads], "writes": [link.model_dump() for link in writes]}
+    LINK_CHECKLIST.write_text(json.dumps(checklist, indent=1) + "\n", encoding="utf-8")
+    typer.echo(summarize_links({str(path): read_graph(path) for path in graphs}, reads, writes))
