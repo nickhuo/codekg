@@ -116,6 +116,22 @@ Per question: [`qa_summary.md`](../eval/results/2026-12-19/qa_summary.md). Every
 - Without any files the agent states 9 wrong facts per run, and 2 of its 30 trials answered only in the final message
   instead of the file. When `answer.md` is missing, the verifier grades the agent's last message instead.
 
+## Before and after the conventions change
+
+Run on 2026-12-20 as four Harbor jobs, 3 trials per task, 168 trials, none failed. Graph v1 is the graph on `main`
+before the conventions change; the source-only column is from 2026-12-19, since it does not use a graph.
+
+| Metric | Source only | Graph v1 | Graph after | Jobs |
+|---|---|---|---|---|
+| Q&A facts found (of 46) | 45.7 | 43.0 | 43.0 | `qa-graph-v1`, `qa-graph-pr4` |
+| Impact F1 (18 tasks) | 0.60 | 0.61 | 0.62 | `impact-graph-v1`, `impact-graph-pr4` |
+| Impact other-repo recall (9 tasks) | 0.41 | 0.67 | 0.67 | same |
+
+The conventions change moves neither evaluation. The 2026-12-19 run of the same graph scored F1 0.61, so 0.01 is
+noise. The impact notes for the two graphs are identical on 3 of the 18 tasks and differ by a few lines on the others,
+and no question asks about the relations the change added. Per task:
+[`eval/results/2026-12-20/`](../eval/results/2026-12-20/).
+
 ## Run
 
 ```sh
@@ -127,7 +143,7 @@ uv run --group eval harbor view jobs
 uv run codekg harbor-summary jobs/<job>
 ```
 
-Both evaluations are Harbor datasets in one job: `impact-source` and `impact-graph` under `output/harbor/tasks/`, and
+Both evaluations are Harbor datasets in one job: `impact-source`, `impact-graph` and `impact-graph_before` under `output/harbor/tasks/`, and
 `qa-graph`, `qa-graph_before`, `qa-source` and `qa-none` under `output/harbor/qa_tasks/`. Every trial lands in `jobs/`,
 where `harbor view jobs` shows the instruction, the agent's trajectory and the verifier's output.
 

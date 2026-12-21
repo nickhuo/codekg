@@ -112,7 +112,7 @@ def tasks() -> None:
 @app.command()
 def harbor(
     samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1,
-    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to add as the graph_before Q&A arm")] = None,
+    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to add as the graph_before arm")] = None,
 ) -> None:
     """Build the task images and write the impact and Q&A datasets and one Harbor job file."""
     ws = load_workspace(CONFIG)
@@ -131,10 +131,12 @@ def harbor(
         "source": build_image(ws, DOCKERFILE, {}),
         "none": build_files_image(DOCKERFILE, {}),
     }
+    impact_arms = {"source": None, "graph": kg}
     if baseline is not None:
-        qa_images["graph_before"] = build_files_image(DOCKERFILE, {"graph.md": render_graph(read_graph(baseline))})
+        impact_arms["graph_before"] = read_graph(baseline)
+        qa_images["graph_before"] = build_files_image(DOCKERFILE, {"graph.md": render_graph(impact_arms["graph_before"])})
     datasets = [
-        *write_tasks(tasks, {"source": None, "graph": kg}, images, out / "tasks"),
+        *write_tasks(tasks, impact_arms, images, out / "tasks"),
         *write_qa_tasks(load_questions(QUESTIONS), qa_images, out / "qa_tasks"),
     ]
     write_job(out, datasets, samples)
