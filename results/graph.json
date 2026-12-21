@@ -58,7 +58,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill-cloud/beta",
-      "summary": "Self-contained multi-stage image (base, shell and final stages) for Kill Bill beta/RC releases, with the WAR baked in by KPM at build time. Its release workflow is now deprecated.",
+      "summary": "Self-contained multi-stage image (base, shell, final) for beta/RC Kill Bill releases with the WAR installed at build time; its publishing workflow is now deprecated.",
       "properties": {
         "repo": "killbill-cloud",
         "dockerfile": "docker/templates/killbill/beta/Dockerfile.template",
@@ -98,7 +98,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill-cloud/build",
-      "summary": "Developer build image (Ubuntu 24.04 with JDK 21, Maven, RVM with JRuby and the MySQL/PostgreSQL clients) for building Kill Bill from source. No CI workflow in killbill-cloud builds it.",
+      "summary": "Developer build-toolchain image (Ubuntu 24.04, JDK 21, Maven, RVM/JRuby, MySQL and PostgreSQL clients) for building Kill Bill from source; it is built by hand with docker build and has no CI workflow.",
       "properties": {
         "repo": "killbill-cloud",
         "dockerfile": "docker/templates/build/Dockerfile",
@@ -122,6 +122,12 @@
             "file_path": "docker/templates/build/Dockerfile",
             "line_start": 1,
             "line_end": 82
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/build/README.md",
+            "line_start": 6,
+            "line_end": null
           }
         ]
       }
@@ -132,7 +138,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill-cloud/cloudsmith",
-      "summary": "Self-contained multi-stage JDK 21 / Tomcat 11 image for Kill Bill versions that are only published to a private Cloudsmith Maven repository. The repository URL is passed as a BuildKit secret, and the image is built by an external workflow in killbill-ee-profile.",
+      "summary": "Self-contained multi-stage JDK 21/Tomcat 11 image for Kill Bill versions published only to a private Cloudsmith repo; the repo URL and an optional artifacts hook are passed as BuildKit secrets, and the image is built by killbill-ee-profile's kb_docker_private_release.yml.",
       "properties": {
         "repo": "killbill-cloud",
         "dockerfile": "docker/templates/killbill/cloudsmith/Dockerfile.template",
@@ -172,7 +178,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill-cloud/latest",
-      "summary": "killbill/base image: Ubuntu 24.04 with OpenJDK 21, Ansible, the KPM tool and Tomcat with native libraries, all installed with killbill-cloud Ansible roles. Its default command runs catalina.sh.",
+      "summary": "killbill/base image: Ubuntu 24.04 with OpenJDK 21, KPM and Tomcat (including native libs), all installed by the killbill-cloud Ansible roles.",
       "properties": {
         "repo": "killbill-cloud",
         "dockerfile": "docker/templates/base/latest/Dockerfile",
@@ -222,7 +228,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill-cloud/tagged",
-      "summary": "Pinned-version Kaui image built FROM killbill/kaui, with the Kaui WAR installed by KPM at build time.",
+      "summary": "Version-pinned image built FROM the latest killbill or kaui image; it runs the KPM install during docker build so the WAR is baked in.",
       "properties": {
         "repo": "killbill-cloud",
         "dockerfile": "docker/templates/kaui/tagged/Dockerfile.template",
@@ -252,6 +258,12 @@
             "file_path": "docker/templates/killbill/tagged/Dockerfile.template",
             "line_start": null,
             "line_end": null
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/tagged/Dockerfile.template",
+            "line_start": 1,
+            "line_end": 13
           },
           {
             "repo": "killbill-cloud",
@@ -297,7 +309,7 @@
       "kind": "docker_image",
       "plane": "build",
       "name": "killbill/killbill",
-      "summary": "Kill Bill server image built on killbill/base. The latest variant installs the Kill Bill WAR and plugins with KPM at container startup, while tagged variants install a pinned version at build time.",
+      "summary": "Kill Bill 'latest' shell image built on killbill/base; at container start, killbill.sh installs the Kill Bill WAR and plugins with KPM, waits for MySQL, then starts Tomcat.",
       "properties": {
         "image_ref": "killbill/killbill:latest"
       },
@@ -316,6 +328,12 @@
             "file_path": "docker/templates/killbill/latest/Dockerfile.template",
             "line_start": 1,
             "line_end": 80
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/latest/killbill.sh",
+            "line_start": 8,
+            "line_end": 27
           },
           {
             "repo": "killbill-cloud",
@@ -356,19 +374,25 @@
       "kind": "war",
       "plane": "build",
       "name": "killbill-profiles-killbill.war",
-      "summary": null,
+      "summary": "The Kill Bill server WAR; KPM downloads it by default (KILLBILL_ARTIFACT_ID) and deploys it as Tomcat ROOT.war in the Docker images.",
       "properties": {
         "group_id": "org.kill-bill.billing",
         "artifact_id": "killbill-profiles-killbill"
       },
       "provenance": {
-        "method": "deterministic",
+        "method": "hybrid",
         "extractor": "maven_pom_extractor",
         "evidence": [
           {
             "repo": "killbill",
             "file_path": "profiles/killbill/pom.xml",
             "line_start": null,
+            "line_end": null
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "kpm/lib/kpm/base_artifact.rb",
+            "line_start": 16,
             "line_end": null
           }
         ]
@@ -393,39 +417,6 @@
             "repo": "killbill",
             "file_path": "profiles/killpay/pom.xml",
             "line_start": null,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:ADMIN.PASSWORD",
-      "type": "ConfigItem",
-      "kind": "java_property",
-      "plane": "design",
-      "name": "ADMIN.PASSWORD",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 151,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 154,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 19,
             "line_end": null
           }
         ]
@@ -1034,7 +1025,7 @@
         "default": "password"
       },
       "provenance": {
-        "method": "hybrid",
+        "method": "deterministic",
         "extractor": "deploy_manifest_extractor",
         "evidence": [
           {
@@ -1053,270 +1044,6 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/Dockerfile.template",
             "line_start": 19,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_osgi_bundles_jruby_conf_dir",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_billing_osgi_bundles_jruby_conf_dir",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 144,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 12,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_plugin_kpm_bundlesPath",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_billing_plugin_kpm_bundlesPath",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 15,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_plugin_kpm_kpmPath",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_billing_plugin_kpm_kpmPath",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 14,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_notificationq_analytics_queue_mode",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_notificationq_analytics_queue_mode",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 153,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 18,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_notificationq_main_queue_mode",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_notificationq_main_queue_mode",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 152,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 17,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_osgi_bundle_install_dir",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_osgi_bundle_install_dir",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 143,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 11,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_security_shiroResourcePath",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_security_shiroResourcePath",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 151,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 16,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_server_baseUrl",
-      "type": "ConfigItem",
-      "kind": "env_var",
-      "plane": "deploy",
-      "name": "KB_org_killbill_server_baseUrl",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 145,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 13,
             "line_end": null
           }
         ]
@@ -7127,24 +6854,6 @@
         "evidence": [
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 144,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 12,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 15,
             "line_end": null
@@ -7963,6 +7672,12 @@
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 626,
             "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 62,
+            "line_end": null
           }
         ]
       }
@@ -7984,6 +7699,12 @@
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 623,
             "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 55,
+            "line_end": null
           }
         ]
       }
@@ -8000,24 +7721,6 @@
         "method": "hybrid",
         "extractor": "llm_conventions_agent",
         "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 15,
-            "line_end": null
-          },
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
@@ -8044,6 +7747,12 @@
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 647,
             "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 135,
+            "line_end": null
           }
         ]
       }
@@ -8062,26 +7771,113 @@
         "evidence": [
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 14,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 629,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.billing.plugin.kpm.nexusAuthMethod",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.billing.plugin.kpm.nexusAuthMethod",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 93,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.billing.plugin.kpm.nexusAuthPassword",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.billing.plugin.kpm.nexusAuthPassword",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 107,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.billing.plugin.kpm.nexusAuthToken",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.billing.plugin.kpm.nexusAuthToken",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 114,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.billing.plugin.kpm.nexusAuthUsername",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.billing.plugin.kpm.nexusAuthUsername",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 100,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.billing.plugin.kpm.nexusMavenMetadataUrl",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.billing.plugin.kpm.nexusMavenMetadataUrl",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 85,
             "line_end": null
           }
         ]
@@ -8104,6 +7900,12 @@
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 638,
             "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 76,
+            "line_end": null
           }
         ]
       }
@@ -8124,6 +7926,12 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 635,
+            "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 69,
             "line_end": null
           }
         ]
@@ -8146,6 +7954,12 @@
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 644,
             "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 128,
+            "line_end": null
           }
         ]
       }
@@ -8166,6 +7980,12 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 641,
+            "line_end": null
+          },
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 121,
             "line_end": null
           }
         ]
@@ -8555,6 +8375,27 @@
       }
     },
     {
+      "id": "cfg:org.killbill.catalog.frequentValuesCacheSize",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.catalog.frequentValuesCacheSize",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill",
+            "file_path": "catalog/src/main/java/org/killbill/billing/catalog/DefaultPrice.java",
+            "line_start": 44,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
       "id": "cfg:org.killbill.catalog.loader.threads.pool.nb",
       "type": "ConfigItem",
       "kind": "java_property",
@@ -8619,6 +8460,27 @@
       }
     },
     {
+      "id": "cfg:org.killbill.catalog.validation.ignoreSelfReferencingProducts",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.catalog.validation.ignoreSelfReferencingProducts",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill",
+            "file_path": "catalog/src/main/java/org/killbill/billing/catalog/DefaultProduct.java",
+            "line_start": 49,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
       "id": "cfg:org.killbill.currency.provider.default",
       "type": "ConfigItem",
       "kind": "java_property",
@@ -8642,6 +8504,27 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 125,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.dao.additionalSeedFiles",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.dao.additionalSeedFiles",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+            "line_start": 113,
             "line_end": null
           }
         ]
@@ -8969,6 +8852,27 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 170,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfg:org.killbill.dao.seedFile",
+      "type": "ConfigItem",
+      "kind": "java_property",
+      "plane": "design",
+      "name": "org.killbill.dao.seedFile",
+      "summary": null,
+      "properties": {},
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+            "line_start": 108,
             "line_end": null
           }
         ]
@@ -10428,39 +10332,6 @@
       }
     },
     {
-      "id": "cfg:org.killbill.notificationq.analytics.queue.mode",
-      "type": "ConfigItem",
-      "kind": "java_property",
-      "plane": "design",
-      "name": "org.killbill.notificationq.analytics.queue.mode",
-      "summary": null,
-      "properties": {},
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 153,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 18,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
       "id": "cfg:org.killbill.notificationq.analytics.reapSchedule",
       "type": "ConfigItem",
       "kind": "java_property",
@@ -10834,24 +10705,6 @@
           },
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 152,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 17,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 362,
             "line_end": null
@@ -11013,24 +10866,6 @@
         "method": "hybrid",
         "extractor": "config_extractor",
         "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 143,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 11,
-            "line_end": null
-          },
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
@@ -13458,24 +13293,6 @@
           },
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 151,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 16,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
             "line_start": 542,
             "line_end": null
@@ -13497,24 +13314,6 @@
         "method": "hybrid",
         "extractor": "config_extractor",
         "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 145,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 13,
-            "line_end": null
-          },
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/setenv2.sh",
@@ -20060,35 +19859,12 @@
       }
     },
     {
-      "id": "infra:killbill-cloud:graphite",
-      "type": "InfraDependency",
-      "kind": "metrics_backend",
-      "plane": "deploy",
-      "name": "Graphite metrics server",
-      "summary": "Optional Graphite server. The graphite OSGi bundle streams metrics to it only when org.killbill.metrics.graphite=true. The default host is localhost and the default port is 2003.",
-      "properties": {
-        "default_port": 2003
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
-            "line_start": 50,
-            "line_end": 55
-          }
-        ]
-      }
-    },
-    {
-      "id": "infra:killbill-cloud:tomcat",
+      "id": "infra:tomcat",
       "type": "InfraDependency",
       "kind": "servlet_container",
       "plane": "deploy",
       "name": "Apache Tomcat",
-      "summary": "Tomcat servlet container installed in the Kill Bill base image by the killbill-cloud tomcat.yml Ansible playbook. The container starts it with catalina.sh run and deploys the Kill Bill WAR as ROOT.war.",
+      "summary": "Servlet container that the killbill-cloud Ansible tomcat role installs into the base image; it runs the Kill Bill and Kaui WARs as ROOT.war on port 8080.",
       "properties": {
         "catalina_home": "/usr/share/tomcat",
         "catalina_base": "/var/lib/tomcat",
@@ -20103,6 +19879,12 @@
             "file_path": "docker/templates/base/latest/Dockerfile",
             "line_start": 84,
             "line_end": 122
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "ansible/group_vars/all.yml",
+            "line_start": 55,
+            "line_end": null
           }
         ]
       }
@@ -21788,7 +21570,7 @@
       "kind": "compose_service",
       "plane": "deploy",
       "name": "grafana",
-      "summary": "Grafana 7.2 dashboard service on port 3000. It visualises the Kill Bill metrics stored in InfluxDB.",
+      "summary": "Grafana 7.2 dashboard service on port 3000 that charts Kill Bill metrics stored in InfluxDB.",
       "properties": {
         "image": "grafana/grafana:7.2.0",
         "ports": [
@@ -21820,7 +21602,7 @@
       "kind": "compose_service",
       "plane": "deploy",
       "name": "influxdb",
-      "summary": "InfluxDB 1.8 time-series store in the metrics compose stack. It provides the killbill database on port 8086 to receive Kill Bill metrics.",
+      "summary": "InfluxDB 1.8 time-series database in the optional metrics stack, holding the killbill metrics database on port 8086.",
       "properties": {
         "image": "influxdb:1.8.3-alpine",
         "ports": [
@@ -21853,7 +21635,7 @@
       "kind": "compose_service",
       "plane": "deploy",
       "name": "kaui",
-      "summary": "Kaui admin UI container from killbill/kaui:latest, mapped to host port 9090. It calls the Kill Bill REST API at http://killbill:8080 and keeps its own data in the kaui MariaDB database.",
+      "summary": "The Kaui admin UI container, exposed on host port 9090, which talks to the killbill service at http://killbill:8080 and keeps its own data in the kaui database.",
       "properties": {
         "image": "killbill/kaui:latest",
         "ports": [
@@ -21885,7 +21667,7 @@
       "kind": "compose_service",
       "plane": "deploy",
       "name": "killbill",
-      "summary": "Kill Bill billing server container from the killbill/killbill:latest image. At startup KPM installs the latest Kill Bill WAR into Tomcat, which then serves it on port 8080. It uses the MariaDB db service and can optionally push metrics to InfluxDB.",
+      "summary": "The Kill Bill billing server container in the compose stack, which serves the REST API on 8080 and uses the MariaDB 'db' service as its database.",
       "properties": {
         "image": "killbill/killbill:latest",
         "ports": [
@@ -21927,10 +21709,10 @@
       "target": "art:war:org.kill-bill.billing:killbill-profiles-killbill",
       "type": "CONTAINS",
       "plane": "cross_plane",
-      "description": "During the image build, KPM (via ansible-playbook killbill.yml) installs Kill Bill and the default OSGi bundles, using the pinned version in tagged/kpm.yml.",
+      "description": "The final stage installs Kill Bill and the default bundles at build time with KPM (KPM_INSTALL_CMD)",
       "properties": {
         "installed_at": "build",
-        "tool": "kpm (via ansible-playbook killbill.yml)"
+        "tool": "kpm via ansible-playbook"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -21939,31 +21721,8 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 183,
+            "line_start": 185,
             "line_end": 186
-          }
-        ]
-      }
-    },
-    {
-      "id": "art:docker:killbill-cloud/beta--DEPENDS_ON-->infra:killbill-cloud:tomcat",
-      "source": "art:docker:killbill-cloud/beta",
-      "target": "infra:killbill-cloud:tomcat",
-      "type": "DEPENDS_ON",
-      "plane": "deploy",
-      "description": "In its self-contained base stage, the beta image installs Tomcat with the Ansible tomcat.yml playbook.",
-      "properties": {
-        "installed_by": "ansible tomcat.yml"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 96,
-            "line_end": 113
           }
         ]
       }
@@ -21974,10 +21733,10 @@
       "target": "art:war:org.kill-bill.billing:killbill-profiles-killbill",
       "type": "CONTAINS",
       "plane": "cross_plane",
-      "description": "During the image build, KPM (via ansible-playbook killbill.yml) installs Kill Bill. If the optional nexus_url BuildKit secret is set, it downloads from the private Cloudsmith repository.",
+      "description": "KPM installs the Kill Bill WAR at build time, optionally from a private Cloudsmith repo passed in as the nexus_url BuildKit secret",
       "properties": {
         "installed_at": "build",
-        "tool": "kpm (via ansible-playbook killbill.yml)"
+        "tool": "kpm via ansible-playbook"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -21986,22 +21745,20 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 188,
+            "line_start": 193,
             "line_end": 207
           }
         ]
       }
     },
     {
-      "id": "art:docker:killbill-cloud/cloudsmith--DEPENDS_ON-->infra:killbill-cloud:tomcat",
+      "id": "art:docker:killbill-cloud/cloudsmith--DEPENDS_ON-->infra:tomcat",
       "source": "art:docker:killbill-cloud/cloudsmith",
-      "target": "infra:killbill-cloud:tomcat",
+      "target": "infra:tomcat",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "The cloudsmith image installs Tomcat (JDK 21 / Tomcat 11) with the Ansible tomcat.yml playbook.",
-      "properties": {
-        "installed_by": "ansible tomcat.yml"
-      },
+      "description": "A self-contained multi-stage build that installs Tomcat (11, Jakarta) through Ansible",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -22009,22 +21766,20 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 99,
+            "line_start": 107,
             "line_end": 116
           }
         ]
       }
     },
     {
-      "id": "art:docker:killbill-cloud/latest--DEPENDS_ON-->infra:killbill-cloud:tomcat",
+      "id": "art:docker:killbill-cloud/latest--DEPENDS_ON-->infra:tomcat",
       "source": "art:docker:killbill-cloud/latest",
-      "target": "infra:killbill-cloud:tomcat",
+      "target": "infra:tomcat",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "The base image installs Tomcat with the Ansible tomcat.yml playbook, builds the native libraries in a separate stage, and its default CMD is catalina.sh run.",
-      "properties": {
-        "installed_by": "ansible tomcat.yml"
-      },
+      "description": "The base image installs Tomcat with the Ansible tomcat.yml playbook and runs catalina.sh",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -22039,15 +21794,15 @@
       }
     },
     {
-      "id": "art:docker:killbill-cloud/latest--RELATES_TO-->mod:org.kill-bill.billing.installer:kpm",
-      "source": "art:docker:killbill-cloud/latest",
-      "target": "mod:org.kill-bill.billing.installer:kpm",
-      "type": "RELATES_TO",
+      "id": "art:docker:killbill-cloud/tagged--CONTAINS-->art:war:org.kill-bill.billing:killbill-profiles-killbill",
+      "source": "art:docker:killbill-cloud/tagged",
+      "target": "art:war:org.kill-bill.billing:killbill-profiles-killbill",
+      "type": "CONTAINS",
       "plane": "cross_plane",
-      "description": "The base image installs the KPM tool (built from killbill-cloud/kpm) at /opt/kpm-latest with the Ansible kpm.yml playbook and puts it on PATH. RELATES_TO is used because CONTAINS only allows Artifact to Artifact, and KPM is modelled as a CodeModule.",
+      "description": "The killbill tagged template runs KPM_INSTALL_CMD (KPM via Ansible) at build time, using a pinned kpm.yml with webapp_path ROOT.war",
       "properties": {
         "installed_at": "build",
-        "path": "/opt/kpm-latest"
+        "tool": "kpm via ansible-playbook"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -22055,32 +21810,36 @@
         "evidence": [
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/base/latest/Dockerfile",
-            "line_start": 69,
-            "line_end": 82
+            "file_path": "docker/templates/killbill/tagged/Dockerfile.template",
+            "line_start": 10,
+            "line_end": null
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/tagged/kpm.yml.template",
+            "line_start": 9,
+            "line_end": null
           }
         ]
       }
     },
     {
-      "id": "art:docker:killbill-cloud/tagged--DEPENDS_ON-->art:docker:killbill/kaui",
+      "id": "art:docker:killbill-cloud/tagged--DEPENDS_ON-->art:docker:killbill/killbill",
       "source": "art:docker:killbill-cloud/tagged",
-      "target": "art:docker:killbill/kaui",
+      "target": "art:docker:killbill/killbill",
       "type": "DEPENDS_ON",
-      "plane": "build",
-      "description": "The tagged Kaui image is built FROM killbill/kaui:__PARENT_VERSION__.",
-      "properties": {
-        "relation": "docker_base_image"
-      },
+      "plane": "deploy",
+      "description": "The tagged killbill image is built FROM killbill/killbill:<parent>",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
         "evidence": [
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/kaui/tagged/Dockerfile.template",
+            "file_path": "docker/templates/killbill/tagged/Dockerfile.template",
             "line_start": 1,
-            "line_end": 1
+            "line_end": null
           }
         ]
       }
@@ -22091,12 +21850,10 @@
       "target": "art:war:org.kill-bill.billing:killbill-profiles-killbill",
       "type": "CONTAINS",
       "plane": "cross_plane",
-      "description": "KPM, run by the Ansible killbill.yml playbook ($KPM_INSTALL_CMD), installs the killbill-profiles-killbill WAR as /var/lib/tomcat/webapps/ROOT.war. In the latest image this happens at container startup in killbill.sh, using version LATEST from kpm.yml. In tagged images it happens at build time.",
+      "description": "The latest shell image runs KPM_INSTALL_CMD (an Ansible killbill role that calls KPM install) in killbill.sh at container start. KPM downloads killbill-profiles-killbill as ROOT.war.",
       "properties": {
         "installed_at": "startup",
-        "tool": "kpm (via ansible-playbook killbill.yml)",
-        "tagged_variant_installed_at": "build",
-        "webapp_path": "/var/lib/tomcat/webapps/ROOT.war"
+        "tool": "kpm via ansible-playbook"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -22105,26 +21862,20 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/killbill.sh",
-            "line_start": 7,
-            "line_end": 8
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/kpm.yml",
-            "line_start": 2,
-            "line_end": 6
+            "line_start": 8,
+            "line_end": null
           },
           {
             "repo": "killbill-cloud",
             "file_path": "kpm/lib/kpm/base_artifact.rb",
-            "line_start": 14,
-            "line_end": 17
+            "line_start": 16,
+            "line_end": null
           },
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/tagged/Dockerfile.template",
-            "line_start": 9,
-            "line_end": 10
+            "file_path": "ansible/roles/killbill/tasks/main.yml",
+            "line_start": 71,
+            "line_end": 77
           }
         ]
       }
@@ -22134,11 +21885,9 @@
       "source": "art:docker:killbill/killbill",
       "target": "art:docker:killbill-cloud/latest",
       "type": "DEPENDS_ON",
-      "plane": "build",
-      "description": "The killbill shell image is built FROM killbill/base:__PARENT_VERSION__, which is the base image built from templates/base/latest.",
-      "properties": {
-        "relation": "docker_base_image"
-      },
+      "plane": "deploy",
+      "description": "Built FROM killbill/base (the base/latest image that provides Tomcat, JDK 21 and KPM)",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -22146,8 +21895,50 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 1,
-            "line_end": 2
+            "line_start": 2,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "art:docker:killbill/killbill--DEPENDS_ON-->infra:killbill-cloud:db",
+      "source": "art:docker:killbill/killbill",
+      "target": "infra:killbill-cloud:db",
+      "type": "DEPENDS_ON",
+      "plane": "deploy",
+      "description": "The startup script waits for MySQL/MariaDB on port 3306, then installs plugins against the killbill DB",
+      "properties": {},
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/latest/killbill.sh",
+            "line_start": 10,
+            "line_end": 20
+          }
+        ]
+      }
+    },
+    {
+      "id": "art:docker:killbill/killbill--DEPENDS_ON-->infra:tomcat",
+      "source": "art:docker:killbill/killbill",
+      "target": "infra:tomcat",
+      "type": "DEPENDS_ON",
+      "plane": "deploy",
+      "description": "killbill.sh ends with exec catalina.sh run, serving the Kill Bill WAR in Tomcat",
+      "properties": {},
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/latest/killbill.sh",
+            "line_start": 27,
+            "line_end": null
           }
         ]
       }
@@ -23050,321 +22841,6 @@
             "repo": "killbill-cloud",
             "file_path": "docker/templates/killbill/latest/Dockerfile.template",
             "line_start": 19,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_ADMIN_PASSWORD--CONFIGURES-->cfg:ADMIN.PASSWORD",
-      "source": "cfg:KB_ADMIN_PASSWORD",
-      "target": "cfg:ADMIN.PASSWORD",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 151,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 154,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 19,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_osgi_bundles_jruby_conf_dir--CONFIGURES-->cfg:org.killbill.billing.osgi.bundles.jruby.conf.dir",
-      "source": "cfg:KB_org_killbill_billing_osgi_bundles_jruby_conf_dir",
-      "target": "cfg:org.killbill.billing.osgi.bundles.jruby.conf.dir",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 144,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 12,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_plugin_kpm_bundlesPath--CONFIGURES-->cfg:org.killbill.billing.plugin.kpm.bundlesPath",
-      "source": "cfg:KB_org_killbill_billing_plugin_kpm_bundlesPath",
-      "target": "cfg:org.killbill.billing.plugin.kpm.bundlesPath",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 147,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 15,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_billing_plugin_kpm_kpmPath--CONFIGURES-->cfg:org.killbill.billing.plugin.kpm.kpmPath",
-      "source": "cfg:KB_org_killbill_billing_plugin_kpm_kpmPath",
-      "target": "cfg:org.killbill.billing.plugin.kpm.kpmPath",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 14,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_notificationq_analytics_queue_mode--CONFIGURES-->cfg:org.killbill.notificationq.analytics.queue.mode",
-      "source": "cfg:KB_org_killbill_notificationq_analytics_queue_mode",
-      "target": "cfg:org.killbill.notificationq.analytics.queue.mode",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 150,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 153,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 18,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_notificationq_main_queue_mode--CONFIGURES-->cfg:org.killbill.notificationq.main.queue.mode",
-      "source": "cfg:KB_org_killbill_notificationq_main_queue_mode",
-      "target": "cfg:org.killbill.notificationq.main.queue.mode",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 149,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 152,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 17,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_osgi_bundle_install_dir--CONFIGURES-->cfg:org.killbill.osgi.bundle.install.dir",
-      "source": "cfg:KB_org_killbill_osgi_bundle_install_dir",
-      "target": "cfg:org.killbill.osgi.bundle.install.dir",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 143,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 146,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 11,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_security_shiroResourcePath--CONFIGURES-->cfg:org.killbill.security.shiroResourcePath",
-      "source": "cfg:KB_org_killbill_security_shiroResourcePath",
-      "target": "cfg:org.killbill.security.shiroResourcePath",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 151,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 16,
-            "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "cfg:KB_org_killbill_server_baseUrl--CONFIGURES-->cfg:org.killbill.server.baseUrl",
-      "source": "cfg:KB_org_killbill_server_baseUrl",
-      "target": "cfg:org.killbill.server.baseUrl",
-      "type": "CONFIGURES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "via": "project env mapping convention"
-      },
-      "provenance": {
-        "method": "hybrid",
-        "extractor": "llm_conventions_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 145,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/cloudsmith/Dockerfile.template",
-            "line_start": 148,
-            "line_end": null
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
-            "line_start": 13,
             "line_end": null
           }
         ]
@@ -30157,9 +29633,9 @@
       "target": "art:docker:killbill-cloud/latest",
       "type": "BUILDS",
       "plane": "cross_plane",
-      "description": "Builds killbill/base:latest from docker/templates/base/latest with KILLBILL_CLOUD_VERSION set to the branch name.",
+      "description": "docker_ci builds killbill/base:latest from docker/templates/base/latest",
       "properties": {
-        "image_tag": "killbill/base:latest"
+        "tag": "killbill/base:latest"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -30180,10 +29656,10 @@
       "target": "art:docker:killbill-cloud/tagged",
       "type": "BUILDS",
       "plane": "cross_plane",
-      "description": "Runs make TARGET=kaui VERSION=$KAUI_VERSION, which builds from the templates/kaui/tagged Dockerfile.template.",
+      "description": "make with VERSION=<x> uses templates/<target>/tagged; CI builds killbill:0.25.4 and kaui:5.0.2 tagged images",
       "properties": {
-        "tool": "make + docker build",
-        "version": "5.0.2"
+        "kb_version": "0.25.4",
+        "kaui_version": "5.0.2"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -30192,8 +29668,14 @@
           {
             "repo": "killbill-cloud",
             "file_path": ".github/workflows/docker_ci.yml",
-            "line_start": 48,
+            "line_start": 42,
             "line_end": 51
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/Makefile",
+            "line_start": 16,
+            "line_end": 18
           }
         ]
       }
@@ -30204,10 +29686,8 @@
       "target": "art:docker:killbill/kaui",
       "type": "BUILDS",
       "plane": "cross_plane",
-      "description": "Runs make TARGET=kaui VERSION=latest to build the killbill/kaui shell image.",
-      "properties": {
-        "tool": "make + docker build"
-      },
+      "description": "make TARGET=kaui VERSION=latest builds killbill/kaui from templates/kaui/latest",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -30216,7 +29696,7 @@
             "repo": "killbill-cloud",
             "file_path": ".github/workflows/docker_ci.yml",
             "line_start": 38,
-            "line_end": 38
+            "line_end": null
           }
         ]
       }
@@ -30227,14 +29707,9 @@
       "target": "art:docker:killbill/killbill",
       "type": "BUILDS",
       "plane": "cross_plane",
-      "description": "Runs make TARGET=killbill for VERSION=latest (templates/killbill/latest) and for VERSION=$KB_VERSION (templates/killbill/tagged). The Makefile picks the template from VERSION.",
+      "description": "make TARGET=killbill VERSION=latest builds killbill/killbill from templates/killbill/latest",
       "properties": {
-        "tool": "make + docker build",
-        "versions": [
-          "latest",
-          "0.25.4"
-        ],
-        "push": false
+        "tool": "make + docker build"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -30243,14 +29718,14 @@
           {
             "repo": "killbill-cloud",
             "file_path": ".github/workflows/docker_ci.yml",
-            "line_start": 35,
-            "line_end": 47
+            "line_start": 39,
+            "line_end": null
           },
           {
             "repo": "killbill-cloud",
             "file_path": "docker/Makefile",
-            "line_start": 12,
-            "line_end": 19
+            "line_start": 13,
+            "line_end": 26
           }
         ]
       }
@@ -30261,7 +29736,7 @@
       "target": "art:docker:killbill-cloud/beta",
       "type": "BUILDS",
       "plane": "cross_plane",
-      "description": "This workflow used to publish the pinned beta image from templates/killbill/beta/Dockerfile.template. It is now deprecated and does nothing.",
+      "description": "kb_beta_release used to publish the beta Dockerfile.template image. The workflow is now deprecated and does nothing.",
       "properties": {
         "deprecated": true
       },
@@ -30274,12 +29749,6 @@
             "file_path": ".github/workflows/kb_beta_release.yml",
             "line_start": 3,
             "line_end": 5
-          },
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/beta/Dockerfile.template",
-            "line_start": 67,
-            "line_end": 69
           }
         ]
       }
@@ -32596,6 +32065,52 @@
             "repo": "killbill",
             "file_path": "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
             "line_start": 107,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-catalog--ACCESSES-->cfg:org.killbill.catalog.frequentValuesCacheSize",
+      "source": "mod:org.kill-bill.billing:killbill-catalog",
+      "target": "cfg:org.killbill.catalog.frequentValuesCacheSize",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill",
+            "file_path": "catalog/src/main/java/org/killbill/billing/catalog/DefaultPrice.java",
+            "line_start": 44,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-catalog--ACCESSES-->cfg:org.killbill.catalog.validation.ignoreSelfReferencingProducts",
+      "source": "mod:org.kill-bill.billing:killbill-catalog",
+      "target": "cfg:org.killbill.catalog.validation.ignoreSelfReferencingProducts",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill",
+            "file_path": "catalog/src/main/java/org/killbill/billing/catalog/DefaultProduct.java",
+            "line_start": 49,
             "line_end": null
           }
         ]
@@ -38120,16 +37635,15 @@
       }
     },
     {
-      "id": "mod:org.kill-bill.billing:killbill-platform-base--ACCESSES-->cfg:org.killbill.notificationq.main.historyTableName",
+      "id": "mod:org.kill-bill.billing:killbill-platform-base--ACCESSES-->cfg:org.killbill.notificationq.main.claimed",
       "source": "mod:org.kill-bill.billing:killbill-platform-base",
-      "target": "cfg:org.killbill.notificationq.main.historyTableName",
+      "target": "cfg:org.killbill.notificationq.main.claimed",
       "type": "ACCESSES",
       "plane": "cross_plane",
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
+        "config_class": "NotificationQueueConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38139,7 +37653,31 @@
             "repo": "killbill-platform",
             "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
             "line_start": 47,
-            "line_end": 49
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-base--ACCESSES-->cfg:org.killbill.notificationq.main.historyTableName",
+      "source": "mod:org.kill-bill.billing:killbill-platform-base",
+      "target": "cfg:org.killbill.notificationq.main.historyTableName",
+      "type": "ACCESSES",
+      "plane": "cross_plane",
+      "description": null,
+      "properties": {
+        "mode": "read",
+        "config_class": "NotificationQueueConfig"
+      },
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+            "line_start": 47,
+            "line_end": null
           }
         ]
       }
@@ -38153,8 +37691,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
+        "config_class": "NotificationQueueConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38164,7 +37701,7 @@
             "repo": "killbill-platform",
             "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
             "line_start": 47,
-            "line_end": 49
+            "line_end": null
           }
         ]
       }
@@ -38178,8 +37715,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
+        "config_class": "NotificationQueueConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38189,57 +37725,7 @@
             "repo": "killbill-platform",
             "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
             "line_start": 47,
-            "line_end": 49
-          }
-        ]
-      }
-    },
-    {
-      "id": "mod:org.kill-bill.billing:killbill-platform-base--ACCESSES-->cfg:org.killbill.notificationq.main.notification.nbThreads",
-      "source": "mod:org.kill-bill.billing:killbill-platform-base",
-      "target": "cfg:org.killbill.notificationq.main.notification.nbThreads",
-      "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
-            "line_start": 47,
-            "line_end": 49
-          }
-        ]
-      }
-    },
-    {
-      "id": "mod:org.kill-bill.billing:killbill-platform-base--ACCESSES-->cfg:org.killbill.notificationq.main.notification.off",
-      "source": "mod:org.kill-bill.billing:killbill-platform-base",
-      "target": "cfg:org.killbill.notificationq.main.notification.off",
-      "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
-            "line_start": 47,
-            "line_end": 49
+            "line_end": null
           }
         ]
       }
@@ -38250,11 +37736,10 @@
       "target": "cfg:org.killbill.notificationq.main.queue.mode",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": "NotificationQueueModule builds the killbill-commons NotificationQueueConfig with instanceName=main. The Docker image sets this property to POLLING by default.",
+      "description": "The Docker image sets this to POLLING by default",
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
+        "config_class": "NotificationQueueConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38264,7 +37749,13 @@
             "repo": "killbill-platform",
             "file_path": "base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
             "line_start": 47,
-            "line_end": 49
+            "line_end": null
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/templates/killbill/latest/Dockerfile.template",
+            "line_start": 17,
+            "line_end": null
           }
         ]
       }
@@ -38275,11 +37766,10 @@
       "target": "cfg:org.killbill.notificationq.main.tableName",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": null,
+      "description": "NotificationQueueModule builds NotificationQueueConfig with instanceName=main",
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.notificationq.api.NotificationQueueConfig",
-        "instanceName": "main"
+        "config_class": "NotificationQueueConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38349,8 +37839,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "external"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38360,7 +37849,7 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
             "line_start": 53,
-            "line_end": 54
+            "line_end": null
           }
         ]
       }
@@ -38374,8 +37863,31 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "external"
+        "config_class": "PersistentBusConfig"
+      },
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+            "line_start": 58,
+            "line_end": 59
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.external.nbThreads",
+      "source": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
+      "target": "cfg:org.killbill.persistent.bus.external.nbThreads",
+      "type": "ACCESSES",
+      "plane": "cross_plane",
+      "description": null,
+      "properties": {
+        "mode": "read",
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38385,7 +37897,7 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
             "line_start": 53,
-            "line_end": 59
+            "line_end": null
           }
         ]
       }
@@ -38399,8 +37911,31 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "external"
+        "config_class": "PersistentBusConfig"
+      },
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+            "line_start": 53,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.external.tableName",
+      "source": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
+      "target": "cfg:org.killbill.persistent.bus.external.tableName",
+      "type": "ACCESSES",
+      "plane": "cross_plane",
+      "description": "ExternalPersistentBusConfig builds PersistentBusConfig with instanceName=external and falls back to bus_ext_events",
+      "properties": {
+        "mode": "read",
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38416,16 +37951,15 @@
       }
     },
     {
-      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.external.tableName",
+      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.main.claimed",
       "source": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
-      "target": "cfg:org.killbill.persistent.bus.external.tableName",
+      "target": "cfg:org.killbill.persistent.bus.main.claimed",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": "ExternalPersistentBusConfig builds the main and external PersistentBusConfig instances. It throws an error if both resolve to the same non-default table name.",
+      "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "external"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38433,9 +37967,9 @@
         "evidence": [
           {
             "repo": "killbill-platform",
-            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
-            "line_start": 51,
-            "line_end": 54
+            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+            "line_start": 63,
+            "line_end": null
           }
         ]
       }
@@ -38449,8 +37983,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38460,7 +37993,7 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
             "line_start": 63,
-            "line_end": 64
+            "line_end": null
           }
         ]
       }
@@ -38474,8 +38007,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38485,7 +38017,31 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
             "line_start": 63,
-            "line_end": 64
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.main.max.failure.retry",
+      "source": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
+      "target": "cfg:org.killbill.persistent.bus.main.max.failure.retry",
+      "type": "ACCESSES",
+      "plane": "cross_plane",
+      "description": null,
+      "properties": {
+        "mode": "read",
+        "config_class": "PersistentBusConfig"
+      },
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+            "line_start": 63,
+            "line_end": null
           }
         ]
       }
@@ -38499,8 +38055,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38510,32 +38065,7 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
             "line_start": 63,
-            "line_end": 64
-          }
-        ]
-      }
-    },
-    {
-      "id": "mod:org.kill-bill.billing:killbill-platform-lifecycle--ACCESSES-->cfg:org.killbill.persistent.bus.main.off",
-      "source": "mod:org.kill-bill.billing:killbill-platform-lifecycle",
-      "target": "cfg:org.killbill.persistent.bus.main.off",
-      "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
-            "line_start": 63,
-            "line_end": 64
+            "line_end": null
           }
         ]
       }
@@ -38549,8 +38079,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -38560,7 +38089,7 @@
             "repo": "killbill-platform",
             "file_path": "lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
             "line_start": 63,
-            "line_end": 64
+            "line_end": null
           }
         ]
       }
@@ -38571,11 +38100,10 @@
       "target": "cfg:org.killbill.persistent.bus.main.tableName",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": "BusModule builds the killbill-commons PersistentBusConfig with instanceName=main or instanceName=external.",
+      "description": "BusModule builds PersistentBusConfig with instanceName=main",
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.bus.api.PersistentBusConfig",
-        "instanceName": "main"
+        "config_class": "PersistentBusConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -39595,7 +39123,7 @@
       "target": "cfg:org.killbill.metrics.graphite",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": null,
+      "description": "The Activator turns on the Graphite reporter only when this flag is \"true\" (default false)",
       "properties": {
         "mode": "read",
         "default": "false"
@@ -39608,7 +39136,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
             "line_start": 50,
-            "line_end": 50
+            "line_end": null
           }
         ]
       }
@@ -39632,31 +39160,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
             "line_start": 53,
-            "line_end": 53
-          }
-        ]
-      }
-    },
-    {
-      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-graphite--ACCESSES-->cfg:org.killbill.metrics.graphite.port",
-      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-graphite",
-      "target": "cfg:org.killbill.metrics.graphite.port",
-      "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "mode": "read",
-        "default": "2003"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
-            "line_start": 54,
-            "line_end": 54
+            "line_end": null
           }
         ]
       }
@@ -39713,7 +39217,7 @@
       "target": "cfg:org.killbill.metrics.influxDb",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": "The InfluxDB bundle Activator reads this flag from OSGI config properties. It defaults to false.",
+      "description": "The Activator turns on the InfluxDB reporter only when this flag is \"true\" (default false)",
       "properties": {
         "mode": "read",
         "default": "false"
@@ -39726,31 +39230,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
             "line_start": 48,
-            "line_end": 48
-          }
-        ]
-      }
-    },
-    {
-      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-influxdb--ACCESSES-->cfg:org.killbill.metrics.influxDb.database",
-      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-influxdb",
-      "target": "cfg:org.killbill.metrics.influxDb.database",
-      "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": null,
-      "properties": {
-        "mode": "read",
-        "default": "killbill"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-platform",
-            "file_path": "osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
-            "line_start": 57,
-            "line_end": 57
+            "line_end": null
           }
         ]
       }
@@ -39774,7 +39254,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
             "line_start": 54,
-            "line_end": 54
+            "line_end": null
           }
         ]
       }
@@ -39798,7 +39278,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
             "line_start": 55,
-            "line_end": 55
+            "line_end": null
           }
         ]
       }
@@ -39854,21 +39334,181 @@
       "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
       "target": "cfg:org.killbill.billing.plugin.kpm.adminPassword",
       "type": "ACCESSES",
-      "plane": "cross_plane",
+      "plane": "design",
       "description": null,
       "properties": {
-        "mode": "read",
-        "default": "password"
+        "mode": "read"
       },
       "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
         "evidence": [
           {
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
             "line_start": 62,
-            "line_end": 62
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.adminUsername",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.adminUsername",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 55,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.connectTimeoutSec",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.connectTimeoutSec",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 135,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.nexusAuthMethod",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.nexusAuthMethod",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 93,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.nexusAuthPassword",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.nexusAuthPassword",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 107,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.nexusAuthToken",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.nexusAuthToken",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 114,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.nexusAuthUsername",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.nexusAuthUsername",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 100,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.nexusMavenMetadataUrl",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.nexusMavenMetadataUrl",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 85,
+            "line_end": null
           }
         ]
       }
@@ -39878,21 +39518,20 @@
       "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
       "target": "cfg:org.killbill.billing.plugin.kpm.nexusRepository",
       "type": "ACCESSES",
-      "plane": "cross_plane",
+      "plane": "design",
       "description": null,
       "properties": {
-        "mode": "read",
-        "default": "/maven2"
+        "mode": "read"
       },
       "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
         "evidence": [
           {
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
             "line_start": 76,
-            "line_end": 76
+            "line_end": null
           }
         ]
       }
@@ -39902,21 +39541,89 @@
       "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
       "target": "cfg:org.killbill.billing.plugin.kpm.nexusUrl",
       "type": "ACCESSES",
-      "plane": "cross_plane",
-      "description": "KpmProperties reads the org.killbill.billing.plugin.kpm.* properties from the Kill Bill properties.",
+      "plane": "design",
+      "description": null,
       "properties": {
-        "mode": "read",
-        "default": "https://repo1.maven.org"
+        "mode": "read"
       },
       "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
         "evidence": [
           {
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
             "line_start": 69,
-            "line_end": 69
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.readTimeoutSec",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.readTimeoutSec",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 128,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.billing.plugin.kpm.strictSSL",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.billing.plugin.kpm.strictSSL",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 121,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm--ACCESSES-->cfg:org.killbill.osgi.bundle.install.dir",
+      "source": "mod:org.kill-bill.billing:killbill-platform-osgi-bundles-kpm",
+      "target": "cfg:org.killbill.osgi.bundle.install.dir",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "osgi-bundles/bundles/kpm/src/main/java/org/killbill/billing/osgi/bundles/kpm/KpmProperties.java",
+            "line_start": 47,
+            "line_end": null
           }
         ]
       }
@@ -40750,6 +40457,29 @@
       }
     },
     {
+      "id": "mod:org.kill-bill.billing:killbill-platform-server--ACCESSES-->cfg:org.killbill.dao.additionalSeedFiles",
+      "source": "mod:org.kill-bill.billing:killbill-platform-server",
+      "target": "cfg:org.killbill.dao.additionalSeedFiles",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+            "line_start": 113,
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
       "id": "mod:org.kill-bill.billing:killbill-platform-server--ACCESSES-->cfg:org.killbill.dao.connectionTimeout",
       "source": "mod:org.kill-bill.billing:killbill-platform-server",
       "target": "cfg:org.killbill.dao.connectionTimeout",
@@ -40758,7 +40488,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40768,7 +40498,7 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
           }
         ]
       }
@@ -40782,7 +40512,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40792,7 +40522,31 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-server--ACCESSES-->cfg:org.killbill.dao.maxConnectionAge",
+      "source": "mod:org.kill-bill.billing:killbill-platform-server",
+      "target": "cfg:org.killbill.dao.maxConnectionAge",
+      "type": "ACCESSES",
+      "plane": "cross_plane",
+      "description": null,
+      "properties": {
+        "mode": "read",
+        "config_class": "DaoConfig"
+      },
+      "provenance": {
+        "method": "llm_inferred",
+        "extractor": "llm_cross_plane_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
+            "line_start": 126,
+            "line_end": null
           }
         ]
       }
@@ -40806,7 +40560,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40816,7 +40570,7 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
           }
         ]
       }
@@ -40830,7 +40584,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40840,7 +40594,7 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
           }
         ]
       }
@@ -40854,7 +40608,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40864,7 +40618,30 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "mod:org.kill-bill.billing:killbill-platform-server--ACCESSES-->cfg:org.killbill.dao.seedFile",
+      "source": "mod:org.kill-bill.billing:killbill-platform-server",
+      "target": "cfg:org.killbill.dao.seedFile",
+      "type": "ACCESSES",
+      "plane": "design",
+      "description": null,
+      "properties": {
+        "mode": "read"
+      },
+      "provenance": {
+        "method": "hybrid",
+        "extractor": "llm_conventions_agent",
+        "evidence": [
+          {
+            "repo": "killbill-platform",
+            "file_path": "server/src/main/java/org/killbill/billing/server/modules/EmbeddedDBProvider.java",
+            "line_start": 108,
+            "line_end": null
           }
         ]
       }
@@ -40875,10 +40652,10 @@
       "target": "cfg:org.killbill.dao.url",
       "type": "ACCESSES",
       "plane": "cross_plane",
-      "description": "KillbillPlatformModule.configureDao builds the killbill-commons DaoConfig with AugmentedConfigurationObjectFactory.",
+      "description": "KillbillPlatformModule builds DaoConfig (killbill-commons) with AugmentedConfigurationObjectFactory",
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40902,7 +40679,7 @@
       "description": null,
       "properties": {
         "mode": "read",
-        "config_object": "org.killbill.commons.jdbi.guice.DaoConfig"
+        "config_class": "DaoConfig"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -40912,7 +40689,7 @@
             "repo": "killbill-platform",
             "file_path": "server/src/main/java/org/killbill/billing/server/modules/KillbillPlatformModule.java",
             "line_start": 126,
-            "line_end": 127
+            "line_end": null
           }
         ]
       }
@@ -53191,10 +52968,10 @@
       "target": "svc:killbill-cloud:influxdb",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": null,
+      "description": "Grafana dashboards read the metrics stored in InfluxDB (compose depends_on)",
       "properties": {},
       "provenance": {
-        "method": "deterministic",
+        "method": "hybrid",
         "extractor": "deploy_manifest_extractor",
         "evidence": [
           {
@@ -53202,6 +52979,12 @@
             "file_path": "docker/compose/docker-compose.gi.yml",
             "line_start": null,
             "line_end": null
+          },
+          {
+            "repo": "killbill-cloud",
+            "file_path": "docker/compose/docker-compose.gi.yml",
+            "line_start": 25,
+            "line_end": 26
           }
         ]
       }
@@ -53229,8 +53012,8 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/compose/docker-compose.gi.yml",
-            "line_start": 21,
-            "line_end": 22
+            "line_start": 22,
+            "line_end": null
           }
         ]
       }
@@ -53258,8 +53041,8 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/compose/docker-compose.gi.yml",
-            "line_start": 6,
-            "line_end": 7
+            "line_start": 7,
+            "line_end": null
           }
         ]
       }
@@ -53270,11 +53053,8 @@
       "target": "infra:killbill-cloud:db",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "Kaui stores its own data in the kaui database on the shared MariaDB service.",
-      "properties": {
-        "protocol": "jdbc:mysql",
-        "database": "kaui"
-      },
+      "description": "KAUI_CONFIG_DAO_URL points to jdbc:mysql://db:3306/kaui",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -53283,7 +53063,7 @@
             "repo": "killbill-cloud",
             "file_path": "docker/compose/docker-compose.kb.yml",
             "line_start": 24,
-            "line_end": 26
+            "line_end": null
           }
         ]
       }
@@ -53294,11 +53074,8 @@
       "target": "svc:killbill-cloud:killbill",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "Kaui calls the Kill Bill REST API at KAUI_KILLBILL_URL=http://killbill:8080, using the bob/lazar tenant API key and secret.",
-      "properties": {
-        "protocol": "http",
-        "url": "http://killbill:8080"
-      },
+      "description": "Kaui calls the Kill Bill REST API at KAUI_KILLBILL_URL=http://killbill:8080",
+      "properties": {},
       "provenance": {
         "method": "llm_inferred",
         "extractor": "llm_cross_plane_agent",
@@ -53319,9 +53096,7 @@
       "type": "RUNS",
       "plane": "cross_plane",
       "description": null,
-      "properties": {
-        "tag": "latest"
-      },
+      "properties": {},
       "provenance": {
         "method": "hybrid",
         "extractor": "deploy_manifest_extractor",
@@ -53335,8 +53110,8 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/compose/docker-compose.kb.yml",
-            "line_start": 19,
-            "line_end": 20
+            "line_start": 20,
+            "line_end": null
           }
         ]
       }
@@ -53347,11 +53122,8 @@
       "target": "infra:killbill-cloud:db",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "KILLBILL_DAO_URL points to jdbc:mysql://db:3306/killbill. setenv2.sh maps this to org.killbill.dao.url and org.killbill.billing.osgi.dao.url.",
-      "properties": {
-        "protocol": "jdbc:mysql",
-        "database": "killbill"
-      },
+      "description": "KILLBILL_DAO_URL points to jdbc:mysql://db:3306/killbill (MariaDB)",
+      "properties": {},
       "provenance": {
         "method": "hybrid",
         "extractor": "deploy_manifest_extractor",
@@ -53364,67 +53136,9 @@
           },
           {
             "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/setenv2.sh",
-            "line_start": 172,
-            "line_end": 174
-          },
-          {
-            "repo": "killbill-cloud",
             "file_path": "kpm/docker/docker-compose.ci.mysql.yml",
             "line_start": null,
             "line_end": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "svc:killbill-cloud:killbill--DEPENDS_ON-->infra:killbill-cloud:graphite",
-      "source": "svc:killbill-cloud:killbill",
-      "target": "infra:killbill-cloud:graphite",
-      "type": "DEPENDS_ON",
-      "plane": "deploy",
-      "description": "Optional Graphite metrics reporter. setenv2.sh maps KILLBILL_METRICS_GRAPHITE to org.killbill.metrics.graphite, which defaults to false in the graphite bundle.",
-      "properties": {
-        "optional": true,
-        "enabled_by_default": false,
-        "flag": "org.killbill.metrics.graphite"
-      },
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/setenv2.sh",
-            "line_start": 253,
-            "line_end": 255
-          },
-          {
-            "repo": "killbill-platform",
-            "file_path": "osgi-bundles/bundles/graphite/src/main/java/org/killbill/billing/osgi/bundles/graphite/Activator.java",
-            "line_start": 50,
-            "line_end": 51
-          }
-        ]
-      }
-    },
-    {
-      "id": "svc:killbill-cloud:killbill--DEPENDS_ON-->infra:killbill-cloud:tomcat",
-      "source": "svc:killbill-cloud:killbill",
-      "target": "infra:killbill-cloud:tomcat",
-      "type": "DEPENDS_ON",
-      "plane": "deploy",
-      "description": "The killbill container start script ends with exec catalina.sh run. Tomcat serves Kill Bill on port 8080.",
-      "properties": {},
-      "provenance": {
-        "method": "llm_inferred",
-        "extractor": "llm_cross_plane_agent",
-        "evidence": [
-          {
-            "repo": "killbill-cloud",
-            "file_path": "docker/templates/killbill/latest/killbill.sh",
-            "line_start": 27,
-            "line_end": 27
           }
         ]
       }
@@ -53435,12 +53149,11 @@
       "target": "svc:killbill-cloud:influxdb",
       "type": "DEPENDS_ON",
       "plane": "deploy",
-      "description": "Optional metrics push to InfluxDB on port 8086, done by the killbill-platform influxdb OSGi bundle. The compose file disables it with KILLBILL_METRICS_INFLUXDB=false, and the bundle defaults to false.",
+      "description": "Metrics reporting to InfluxDB on port 8086, switched on by KILLBILL_METRICS_INFLUXDB, which is false in this compose file",
       "properties": {
         "optional": true,
         "enabled_by_default": false,
-        "flag": "org.killbill.metrics.influxDb",
-        "port": 8086
+        "flag": "KILLBILL_METRICS_INFLUXDB / org.killbill.metrics.influxDb"
       },
       "provenance": {
         "method": "llm_inferred",
@@ -53456,7 +53169,7 @@
             "repo": "killbill-platform",
             "file_path": "osgi-bundles/bundles/influxdb/src/main/java/org/killbill/billing/osgi/bundles/influxdb/Activator.java",
             "line_start": 48,
-            "line_end": 55
+            "line_end": null
           }
         ]
       }
@@ -53468,9 +53181,7 @@
       "type": "RUNS",
       "plane": "cross_plane",
       "description": null,
-      "properties": {
-        "tag": "latest"
-      },
+      "properties": {},
       "provenance": {
         "method": "hybrid",
         "extractor": "deploy_manifest_extractor",
@@ -53484,8 +53195,8 @@
           {
             "repo": "killbill-cloud",
             "file_path": "docker/compose/docker-compose.kb.yml",
-            "line_start": 6,
-            "line_end": 7
+            "line_start": 7,
+            "line_end": null
           },
           {
             "repo": "killbill-cloud",
@@ -53529,38 +53240,415 @@
     "conventions": [
       {
         "kind": "event_bus",
+        "label": "internal",
         "matches": 47,
+        "unknown_endpoints": 0,
         "error": null
       },
       {
         "kind": "event_bus",
+        "label": "external",
         "matches": 3,
+        "unknown_endpoints": 0,
         "error": null
       },
       {
         "kind": "env_mapping",
+        "label": "docker/templates/killbill/**/setenv2.sh",
         "matches": 221,
-        "error": null
-      },
-      {
-        "kind": "env_mapping",
-        "matches": 27,
+        "unknown_endpoints": 0,
         "error": null
       },
       {
         "kind": "table_template",
+        "label": "**/src/main/resources/**/*.sql.stg",
         "matches": 54,
+        "unknown_endpoints": 0,
+        "error": null
+      },
+      {
+        "kind": "pattern",
+        "label": "CodeModule-ACCESSES->ConfigItem",
+        "matches": 5,
+        "unknown_endpoints": 0,
+        "error": null
+      },
+      {
+        "kind": "pattern",
+        "label": "CodeModule-ACCESSES->ConfigItem",
+        "matches": 12,
+        "unknown_endpoints": 0,
         "error": null
       }
     ],
+    "relation_coverage": [
+      {
+        "relation": "Repository-CONTAINS->BuildPipeline",
+        "rule_edges": 18,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "CircleCI and GitHub workflow files at the repository root.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Repository-CONTAINS->CodeModule",
+        "rule_edges": 44,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Maven pom.xml modules (and the kpm pom) inside each repository.",
+        "remaining_gaps": "code_module_without_links: modules such as killbill-platform-api, -osgi-api, -osgi-bundles-lib-*, -logger, -metrics, -graphite, -influxdb, -prometheus, -eureka and test-* bundles are API jars or OSGi library and metrics bundles. They have no DDL, no @Config, no REST resource and no bus subscribers, so having no links is expected. killbill-currency and killbill-junction only implement internal Java APIs."
+      },
+      {
+        "relation": "Repository-CONTAINS->DataStore",
+        "rule_edges": 43,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "DDL files (ddl.sql, ansible *_ddl.sql) define tables in each repository.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Repository-CONTAINS->InfraDependency",
+        "rule_edges": 1,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Database service in docker compose files.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Repository-CONTAINS->RuntimeService",
+        "rule_edges": 4,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Services in docker compose files.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Subsystem-CONTAINS->CodeModule",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Code declares no subsystems. Later agents decide how modules group into subsystems.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-CONTAINS->DataStore",
+        "rule_edges": 76,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Each module ships its own ddl.sql under src/main/resources/org/killbill/billing/<module>/.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Artifact-CONTAINS->Artifact",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Kill Bill docker images install the killbill-profiles-killbill war at build time through kpm and templates. There are only a few such image-to-war links.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-DEPENDS_ON->CodeModule",
+        "rule_edges": 155,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Maven <dependency> entries between project modules.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-DEPENDS_ON->InfraDependency",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "not_expressible",
+        "problem": null,
+        "how_written": "Modules reach the database only through runtime JDBC configuration (org.killbill.dao.url), which is set per deployment. Code never names the compose db service.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "RuntimeService-DEPENDS_ON->InfraDependency",
+        "rule_edges": 1,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Compose depends_on (found by rules), plus JDBC URLs in environment values that point at the db service.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "RuntimeService-DEPENDS_ON->RuntimeService",
+        "rule_edges": 1,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Compose depends_on (found by rules), plus URL environment values such as KAUI_KILLBILL_URL=http://killbill:8080.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Artifact-DEPENDS_ON->Artifact",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Dockerfile templates build on parent images with FROM killbill/base:__PARENT_VERSION__ and similar lines. There are only a handful.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Artifact-DEPENDS_ON->InfraDependency",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "absent",
+        "problem": null,
+        "how_written": "Images do not declare infrastructure dependencies. The database dependency is only stated at compose-service level.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "InfraDependency-DEPENDS_ON->InfraDependency",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "absent",
+        "problem": null,
+        "how_written": "The only infrastructure node is the mariadb db service, which depends on nothing.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-PROVIDES->Event",
+        "rule_edges": 0,
+        "convention_edges": 22,
+        "agent_edges": 0,
+        "handling": "pattern",
+        "problem": null,
+        "how_written": "Modules post event objects with eventBus.post(event) / postFromTransaction(event, conn) on a PersistentBus. Internal events implement BusInternalEvent; external events implement ExtBusEvent and are posted by BeatrixListener.",
+        "remaining_gaps": "event_without_publisher is expected for most events. Publishers usually post a local variable whose declared type is a broad supertype (BusEvent, BusInternalEvent, ExtBusEvent, TagInternalEvent). The variable is filled through a factory or conditional expression (TagEventBuilder.newControlTagCreationEvent, tagEvent = isControlTag ? ... : ..., createOverdueEvent, BeatrixListener.computeExtBusEventEntryFromBusInternalEvent), so the concrete event type is not visible at the post call. Subscribers also listen on interface types that are matched to the Default* implementations. These links are only known at runtime."
+      },
+      {
+        "relation": "CodeModule-PROVIDES->Interface",
+        "rule_edges": 26,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "JAX-RS resource classes annotated with @Path in killbill-jaxrs.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-USES->Event",
+        "rule_edges": 0,
+        "convention_edges": 177,
+        "agent_edges": 0,
+        "handling": "pattern",
+        "problem": null,
+        "how_written": "Subscriber methods are annotated with @Subscribe (org.killbill.commons.eventbus.Subscribe), usually alongside @AllowConcurrentEvents. The method's single parameter type is the event type.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-USES->Interface",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "No Java module calls the REST resources outside tests. The kpm Ruby module calls a few of them through killbill-client-ruby.",
+        "remaining_gaps": "Most REST resources are called by external clients (Kaui, client SDKs) that are not in these repositories, so interface_without_caller is expected."
+      },
+      {
+        "relation": "RuntimeService-USES->Event",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "absent",
+        "problem": null,
+        "how_written": "Services never subscribe to bus events directly; only Java modules inside the killbill service do.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "RuntimeService-USES->Interface",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "The kaui service calls the Kill Bill REST API through KAUI_KILLBILL_URL=http://killbill:8080. Which resources it uses is not visible in these repositories.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-ACCESSES->ConfigItem",
+        "rule_edges": 171,
+        "convention_edges": 17,
+        "agent_edges": 0,
+        "handling": "pattern",
+        "problem": null,
+        "how_written": "Mostly @Config interfaces (found by rules). Some modules read literal keys with System.getProperty(\"org.killbill...\") / properties.getProperty(\"org.killbill...\"). KpmProperties reads properties.getProperty(PROPERTY_PREFIX + \"name\") with PROPERTY_PREFIX = \"org.killbill.billing.plugin.kpm.\".",
+        "remaining_gaps": "The other unread properties fall into three groups. org.killbill.dao.*, org.killbill.notificationq.*, org.killbill.persistent.bus.* and org.killbill.billing.main.ro.dao.* are read by @Config interfaces in the external killbill-commons library. org.killbill.billing.plugin.analytics.* is read by the external analytics plugin. org.killbill.billing.osgi.bundles.jruby.*, org.killbill.jruby.* and kpm.kpmPath/bundlesPath are read by the external Ruby/JRuby plugin stack. None of these readers are in the workspace, so the gap is expected."
+      },
+      {
+        "relation": "CodeModule-ACCESSES->DataStore",
+        "rule_edges": 57,
+        "convention_edges": 48,
+        "agent_edges": 0,
+        "handling": "pattern",
+        "problem": null,
+        "how_written": "Each *SqlDao.java annotated with @KillBillSqlDaoStringTemplate has a matching .sql.stg template. The template declares tableName() and historyTableName() and imports EntitySqlDao.sql.stg for generic CRUD statements.",
+        "remaining_gaps": "Tables from killbill-cloud ansible DDLs (analytics_*, adyen_*, stripe_*, deposit_*, hyperswitch_*, email_notifications_configuration) belong to external plugins. Bus and notification queue tables are used by external killbill-commons, and sessions by Shiro. These gaps are expected."
+      },
+      {
+        "relation": "ConfigItem-CONFIGURES->Artifact",
+        "rule_edges": 95,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "ENV lines in Dockerfiles and Dockerfile templates.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "ConfigItem-CONFIGURES->ConfigItem",
+        "rule_edges": 2,
+        "convention_edges": 221,
+        "agent_edges": 0,
+        "handling": "pattern",
+        "problem": null,
+        "how_written": "setenv2.sh exports KB_<property_with_underscores>=$ENV_VAR. DefaultKillbillConfigSource strips KB_ and replaces '_' with '.' to get the Java property.",
+        "remaining_gaps": "Env vars such as CATALINA_*, TOMCAT_*, JAVA_HOME, INFLUXDB_*, KAUI_*, ANSIBLE_OPTS and LANG configure Tomcat, InfluxDB, Kaui, Ansible or the OS, not Kill Bill Java properties. They are expected to stay unmapped."
+      },
+      {
+        "relation": "ConfigItem-CONFIGURES->InfraDependency",
+        "rule_edges": 1,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Environment entries on the compose db service.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "ConfigItem-CONFIGURES->RuntimeService",
+        "rule_edges": 21,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Environment entries on compose services.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-CONFIGURES->ConfigItem",
+        "rule_edges": 30,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "Mostly bundled .properties files (found by rules). The only code that sets defaults is getDefaultProperties() in DefaultKillbillConfigSource (two literal properties.put(\"org.killbill.persistent.bus.external.tableName\"/\"historyTableName\", ...)) and in the platform-test module's TestKillbillConfigSource, which is test scaffolding. That is too few instances for a pattern.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "BuildPipeline-BUILDS->Artifact",
+        "rule_edges": 0,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "one_off",
+        "problem": null,
+        "how_written": "GitHub workflows (docker_ci, kb_beta_release, release) build and push the Docker images. There are only a few pipelines.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "CodeModule-BUILDS->Artifact",
+        "rule_edges": 3,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Maven modules with war packaging.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "Repository-BUILDS->Artifact",
+        "rule_edges": 5,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "Dockerfiles and templates in killbill-cloud build docker images.",
+        "remaining_gaps": ""
+      },
+      {
+        "relation": "RuntimeService-RUNS->Artifact",
+        "rule_edges": 4,
+        "convention_edges": 0,
+        "agent_edges": 0,
+        "handling": "rules",
+        "problem": null,
+        "how_written": "image: keys of compose services.",
+        "remaining_gaps": ""
+      }
+    ],
+    "gap_probes": {
+      "rules": {
+        "property_set_but_never_read": 20,
+        "event_without_publisher": 0,
+        "event_without_subscriber": 0,
+        "table_without_reader_or_writer": 49,
+        "interface_without_caller": 26,
+        "env_var_not_mapped_to_property": 58,
+        "code_module_without_links": 28
+      },
+      "first_answer": {
+        "property_set_but_never_read": 115,
+        "event_without_publisher": 48,
+        "event_without_subscriber": 0,
+        "table_without_reader_or_writer": 44,
+        "interface_without_caller": 26,
+        "env_var_not_mapped_to_property": 48,
+        "code_module_without_links": 17
+      },
+      "revised_answer": {
+        "property_set_but_never_read": 108,
+        "event_without_publisher": 48,
+        "event_without_subscriber": 0,
+        "table_without_reader_or_writer": 44,
+        "interface_without_caller": 26,
+        "env_var_not_mapped_to_property": 48,
+        "code_module_without_links": 17
+      }
+    },
     "agent_tasks": {
       "conventions": {
-        "cost_usd": 0.6529428,
+        "cost_usd": 1.6480538,
         "usage": {
-          "input_tokens": 26,
-          "cache_creation_input_tokens": 55878,
-          "cache_read_input_tokens": 382574,
-          "output_tokens": 6465
+          "input_tokens": 60,
+          "cache_creation_input_tokens": 102837,
+          "cache_read_input_tokens": 1959889,
+          "output_tokens": 21657
+        }
+      },
+      "conventions_revision": {
+        "cost_usd": 0.6189468,
+        "usage": {
+          "input_tokens": 16,
+          "cache_creation_input_tokens": 38242,
+          "cache_read_input_tokens": 233434,
+          "output_tokens": 13313
         }
       },
       "subsystems": {
@@ -53573,15 +53661,15 @@
         }
       },
       "cross_plane": {
-        "cost_usd": 1.4157692000000002,
+        "cost_usd": 1.2317716,
         "usage": {
-          "input_tokens": 30,
-          "cache_creation_input_tokens": 87137,
-          "cache_read_input_tokens": 843266,
-          "output_tokens": 27495
+          "input_tokens": 28,
+          "cache_creation_input_tokens": 76046,
+          "cache_read_input_tokens": 719158,
+          "output_tokens": 23973
         }
       }
     },
-    "llm_cost_usd": 2.533236
+    "llm_cost_usd": 3.963297
   }
 }

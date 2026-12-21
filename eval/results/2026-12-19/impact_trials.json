@@ -1,0 +1,2281 @@
+[
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.012733000000000001,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0178329,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.014192799999999998,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0365918,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0538884,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "billing_server_notifications_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0222066,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/config/MultiTenantNotificationConfig.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/notifications/PushNotificationListener.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.026299200000000002,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0206813,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0507962,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0211895,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.020585,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "cache_config_redis",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.046454600000000006,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SessionDAOProvider.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.888888888888889,
+   "file_recall": 1.0,
+   "file_precision": 0.8,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.014101000000000002,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+  ]
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.888888888888889,
+   "file_recall": 1.0,
+   "file_precision": 0.8,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0561407,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+  ]
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.020049800000000003,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.888888888888889,
+   "file_recall": 1.0,
+   "file_precision": 0.8,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0228493,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+  ]
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.888888888888889,
+   "file_recall": 1.0,
+   "file_precision": 0.8,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0169493,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+  ]
+ },
+ {
+  "task": "invoice_disable_usage_zero_amount",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.888888888888889,
+   "file_recall": 1.0,
+   "file_precision": 0.8,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0376303,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/config/MultiTenantInvoiceConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/generator/DefaultInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/usage/RawUsageOptimizer.java"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+  ]
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.6666666666666666,
+   "file_recall": 0.5,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.11091409999999999,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.6666666666666666,
+   "file_recall": 0.5,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0313515,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.6666666666666666,
+   "file_recall": 0.5,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.1213627,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.5,
+   "file_precision": 0.5
+  },
+  "cost_usd": 0.029115300000000004,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": [
+   "killbill/profiles/killbill/src/main/resources/killbill-server.properties"
+  ]
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.5,
+   "file_precision": 0.5
+  },
+  "cost_usd": 0.0175707,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": [
+   "killbill/profiles/killbill/src/main/resources/killbill-server.properties"
+  ]
+ },
+ {
+  "task": "killbill-cloud_284",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.6666666666666666,
+   "file_recall": 0.5,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.011311000000000002,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/Dockerfile.template"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.045776199999999996,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0286674,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.040838,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.03621340000000001,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0518004,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-cloud_347",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0355328,
+  "hits": [
+   "killbill-cloud/ansible/java.yml",
+   "killbill-cloud/docker/templates/base/latest/Dockerfile",
+   "killbill-cloud/docker/templates/build/Dockerfile"
+  ],
+  "misses": [
+   "killbill-cloud/ansible/roles/tomcat/tasks/native.yml",
+   "killbill-cloud/ansible/templates/tomcat/conf/web.xml.j2"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.10845070000000001,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.05176730000000001,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.1171218,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0564867,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.044731400000000004,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_180",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.06045570000000001,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/KillbillActivatorBase.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0400285,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.040715299999999996,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0669352,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0737444,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0236585,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill-platform_181",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.032388600000000003,
+  "hits": [],
+  "misses": [
+   "killbill-platform/osgi-api/src/main/java/org/killbill/billing/osgi/api/OSGIConfigProperties.java",
+   "killbill-platform/osgi-bundles/libs/killbill/src/main/java/org/killbill/billing/osgi/libs/killbill/OSGIConfigPropertiesService.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-api/src/main/java/org/killbill/billing/platform/api/KillbillConfigSource.java"
+  ]
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0
+  },
+  "cost_usd": 0.0341063,
+  "hits": [],
+  "misses": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.7499999999999999,
+   "file_recall": 0.6,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0910002,
+  "hits": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "misses": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.9090909090909091,
+   "file_recall": 1.0,
+   "file_precision": 0.8333333333333334
+  },
+  "cost_usd": 0.1261157,
+  "hits": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "misses": [],
+  "extras": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceParentChildrenSqlDao.sql.stg"
+  ]
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.1115691,
+  "hits": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.050663299999999994,
+  "hits": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1884",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0796389,
+  "hits": [
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceItemSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoicePaymentSqlDao.sql.stg",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/dao/InvoiceTrackingSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/BundleSqlDao.sql.stg",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/engine/dao/SubscriptionSqlDao.sql.stg"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0254833,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0359247,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0188026,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0172733,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.017166300000000002,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1894",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0376816,
+  "hits": [
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueAsyncBusNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueCheckNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/notification/OverdueNotifier.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/service/DefaultOverdueService.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.013164699999999998,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.013702800000000001,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0201285,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0123383,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0230517,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_1973",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.017423,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5000000000000001,
+   "file_recall": 0.36363636363636365,
+   "file_precision": 0.8
+  },
+  "cost_usd": 0.1201139,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java"
+  ],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceModelDao.java"
+  ]
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.39999999999999997,
+   "file_recall": 0.2727272727272727,
+   "file_precision": 0.75
+  },
+  "cost_usd": 0.0508509,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceModelDao.java"
+  ]
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.5000000000000001,
+   "file_recall": 0.36363636363636365,
+   "file_precision": 0.8
+  },
+  "cost_usd": 0.136906,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java"
+  ],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceModelDao.java"
+  ]
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5333333333333333,
+   "file_recall": 0.36363636363636365,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0574973,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.5000000000000001,
+   "file_recall": 0.36363636363636365,
+   "file_precision": 0.8
+  },
+  "cost_usd": 0.1291887,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java"
+  ],
+  "extras": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceModelDao.java"
+  ]
+ },
+ {
+  "task": "killbill_2055",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5333333333333333,
+   "file_recall": 0.36363636363636365,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0658871,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/dao/InvoiceDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CustomFieldModule.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/java/org/killbill/billing/account/dao/DefaultAccountDao.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/api/InvoiceApiHelper.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/dao/DefaultPaymentDao.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/engine/dao/DefaultSubscriptionDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/api/DefaultCustomFieldUserApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/customfield/dao/DefaultCustomFieldDao.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/SearchQuery.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0553428,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0202527,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0249306,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.011929200000000001,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.0225172,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2158",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.4444444444444445,
+   "file_recall": 0.2857142857142857,
+   "file_precision": 1.0
+  },
+  "cost_usd": 0.026366300000000002,
+  "hits": [
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationSqlDaoHelper.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/entity/dao/EntitySqlDao.java"
+  ],
+  "misses": [
+   "killbill/account/src/main/resources/org/killbill/billing/account/ddl.sql",
+   "killbill/invoice/src/main/resources/org/killbill/billing/invoice/ddl.sql",
+   "killbill/payment/src/main/resources/org/killbill/billing/payment/ddl.sql",
+   "killbill/subscription/src/main/resources/org/killbill/billing/subscription/ddl.sql",
+   "killbill/util/src/main/resources/org/killbill/billing/util/ddl.sql"
+  ],
+  "extras": []
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.3333333333333333,
+   "file_recall": 0.25,
+   "file_precision": 0.5
+  },
+  "cost_usd": 0.0599829,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill/spotbugs-exclude.xml",
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ]
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.36363636363636365,
+   "file_recall": 0.25,
+   "file_precision": 0.6666666666666666
+  },
+  "cost_usd": 0.0242649,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill/spotbugs-exclude.xml"
+  ]
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.36363636363636365,
+   "file_recall": 0.25,
+   "file_precision": 0.6666666666666666
+  },
+  "cost_usd": 0.0791941,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ]
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.36363636363636365,
+   "file_recall": 0.25,
+   "file_precision": 0.6666666666666666
+  },
+  "cost_usd": 0.0489196,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ]
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.36363636363636365,
+   "file_recall": 0.25,
+   "file_precision": 0.6666666666666666
+  },
+  "cost_usd": 0.1051412,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ]
+ },
+ {
+  "task": "killbill_2333",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.36363636363636365,
+   "file_recall": 0.25,
+   "file_precision": 0.6666666666666666
+  },
+  "cost_usd": 0.0549832,
+  "hits": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java"
+  ],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/apache/shiro/guice/web/ShiroWebModuleWith435.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/api/DefaultSecurityApi.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJdbcRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillJndiLdapRealm.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillOktaRealm.java"
+  ],
+  "extras": [
+   "killbill/spotbugs-exclude.xml"
+  ]
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0138687,
+  "hits": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.051124199999999995,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.017414500000000003,
+  "hits": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "source",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.022723800000000002,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0210098,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_failure_retry_max_attempts",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0218182,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.050744500000000005,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0089873,
+  "hits": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0177618,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0134123,
+  "hits": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "graph",
+  "rewards": {
+   "reward": 1.0,
+   "file_recall": 1.0,
+   "file_precision": 1.0,
+   "other_repo_recall": 1.0
+  },
+  "cost_usd": 0.0176918,
+  "hits": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [],
+  "extras": []
+ },
+ {
+  "task": "payment_janitor_pending_retries",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.8,
+   "file_recall": 0.6666666666666666,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0170428,
+  "hits": [
+   "killbill/payment/src/main/java/org/killbill/billing/payment/config/MultiTenantPaymentConfig.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/core/janitor/IncompletePaymentAttemptTask.java"
+  ],
+  "misses": [
+   "killbill-cloud/docker/templates/killbill/latest/setenv2.sh"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.4,
+   "file_recall": 0.25,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.043431,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.375,
+   "file_precision": 0.75,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.05753079999999999,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java"
+  ],
+  "extras": [
+   "killbill/api/src/main/java/org/killbill/billing/invoice/api/formatters/InvoiceFormatterFactory.java"
+  ]
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.375,
+   "file_precision": 0.75,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0322832,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java"
+  ],
+  "extras": [
+   "killbill/api/src/main/java/org/killbill/billing/invoice/api/formatters/InvoiceFormatterFactory.java"
+  ]
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.4,
+   "file_recall": 0.25,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0152056,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.375,
+   "file_precision": 0.75,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0386881,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java"
+  ],
+  "extras": [
+   "killbill/api/src/main/java/org/killbill/billing/invoice/api/formatters/InvoiceFormatterFactory.java"
+  ]
+ },
+ {
+  "task": "x01_invoice_formatter_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.5,
+   "file_recall": 0.375,
+   "file_precision": 0.75,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0312338,
+  "hits": [
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/HtmlInvoiceGenerator.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceFormatterFactory.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/template/formatters/DefaultInvoiceItemFormatter.java"
+  ],
+  "misses": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/KillbillActivator.java",
+   "killbill/api/src/main/java/org/killbill/billing/util/template/translation/TranslatorConfig.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceProviderPluginRegistryProvider.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/provider/DefaultInvoiceProviderPluginRegistry.java"
+  ],
+  "extras": [
+   "killbill/api/src/main/java/org/killbill/billing/invoice/api/formatters/InvoiceFormatterFactory.java"
+  ]
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.32258064516129037,
+   "file_recall": 0.19230769230769232,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.049455,
+  "hits": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.2666666666666667,
+   "file_recall": 0.15384615384615385,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0302328,
+  "hits": [
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.32258064516129037,
+   "file_recall": 0.19230769230769232,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0327215,
+  "hits": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.07142857142857144,
+   "file_recall": 0.038461538461538464,
+   "file_precision": 0.5,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.062240800000000006,
+  "hits": [
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": [
+   "killbill-platform/platform-test/src/main/java/org/killbill/billing/platform/test/glue/TestPlatformModule.java"
+  ]
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.2666666666666667,
+   "file_recall": 0.15384615384615385,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.1111111111111111
+  },
+  "cost_usd": 0.041583999999999996,
+  "hits": [
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x02_augmented_config_factory",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.20689655172413793,
+   "file_recall": 0.11538461538461539,
+   "file_precision": 1.0,
+   "other_repo_recall": 0.1111111111111111
+  },
+  "cost_usd": 0.0549738,
+  "hits": [
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/listeners/KillbillPlatformGuiceListener.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillbillServerModule.java",
+   "killbill/profiles/killpay/src/main/java/org/killbill/billing/server/modules/KillpayServerModule.java"
+  ],
+  "misses": [
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/config/DefaultKillbillConfigSource.java",
+   "killbill-platform/base/src/main/java/org/killbill/billing/platform/glue/NotificationQueueModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/bus/ExternalPersistentBusConfig.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/BusModule.java",
+   "killbill-platform/lifecycle/src/main/java/org/killbill/billing/lifecycle/glue/LifecycleModule.java",
+   "killbill-platform/osgi/src/main/java/org/killbill/billing/osgi/glue/DefaultOSGIModule.java",
+   "killbill-platform/server/src/main/java/org/killbill/billing/server/updatechecker/UpdateChecker.java",
+   "killbill/catalog/src/main/java/org/killbill/billing/catalog/glue/CatalogModule.java",
+   "killbill/currency/src/main/java/org/killbill/billing/currency/glue/CurrencyModule.java",
+   "killbill/invoice/src/main/java/org/killbill/billing/invoice/glue/DefaultInvoiceModule.java",
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/glue/DefaultJaxrsModule.java",
+   "killbill/overdue/src/main/java/org/killbill/billing/overdue/glue/DefaultOverdueModule.java",
+   "killbill/payment/src/main/java/org/killbill/billing/payment/glue/PaymentModule.java",
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/modules/KillBillShiroWebModule.java",
+   "killbill/subscription/src/main/java/org/killbill/billing/subscription/glue/DefaultSubscriptionModule.java",
+   "killbill/tenant/src/main/java/org/killbill/billing/tenant/glue/DefaultTenantModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/BroadcastModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/CacheModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/EventModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/ExportModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/KillBillShiroModule.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/RealmsFromShiroIniProvider.java",
+   "killbill/util/src/main/java/org/killbill/billing/util/glue/SecurityModule.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0197237,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.10255790000000001,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": [
+   "killbill/jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/PluginResource.java"
+  ]
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.030783700000000004,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0169468,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "source",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.0212582,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": []
+ },
+ {
+  "task": "x04_sse_stream",
+  "arm": "graph",
+  "rewards": {
+   "reward": 0.0,
+   "file_recall": 0.0,
+   "file_precision": 0.0,
+   "other_repo_recall": 0.0
+  },
+  "cost_usd": 0.049296400000000004,
+  "hits": [],
+  "misses": [
+   "killbill/profiles/killbill/src/main/java/org/killbill/billing/server/listeners/KillbillGuiceListener.java"
+  ],
+  "extras": [
+   "killbill-platform/osgi-bundles/bundles/logger/src/main/java/org/killbill/billing/osgi/bundles/logger/LogEntriesManager.java"
+  ]
+ }
+]

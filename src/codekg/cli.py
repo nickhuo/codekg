@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -8,13 +9,22 @@ from dotenv import load_dotenv
 
 from codekg.agent.orchestrator import enrich_graph
 from codekg.agent.runner import recorded_runner
+from codekg.evaluation.harbor_summary import load_trials, summarize_trials
 from codekg.evaluation.harbor_tasks import (
+    build_files_image,
     build_image,
+    load_pull_request_tasks,
     load_tasks,
     save_tasks,
     write_job,
     write_tasks,
 )
+from codekg.evaluation.link_check import (
+    expected_reads,
+    expected_writes,
+    summarize_links,
+)
+from codekg.evaluation.qa import load_questions, render_graph, write_qa_tasks
 from codekg.evaluation.setting_tasks import draw_setting_tasks
 from codekg.extractors.skeleton import extract_skeleton, render_skeleton_index
 from codekg.graph.impact import ImpactAnalyzer
@@ -25,6 +35,10 @@ from codekg.report.renderer import render_html_report
 CONFIG = Path("repos.yaml")
 RECORDINGS = Path("recordings")
 TASKS = Path("eval/impact_tasks.json")
+PR_TASKS = Path("eval/history/pr_impact_tasks.json")
+COMPILER_TRUTH = Path("eval/history/compiler_truth_tasks.json")
+LINK_CHECKLIST = Path("eval/link_checklist.json")
+QUESTIONS = Path("eval/history/fact_questions.json")
 DOCKERFILE = Path("eval/harbor/Dockerfile")
 Live = Annotated[bool, typer.Option(help="Call the model for tasks whose recording is missing or out of date")]
 
@@ -102,9 +116,66 @@ def tasks() -> None:
 
 
 @app.command()
-def harbor(samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1) -> None:
-    """Build the task image and write the Harbor datasets and job file."""
+def harbor(
+    samples: Annotated[int, typer.Option(help="Attempts per task and arm")] = 1,
+    baseline: Annotated[Path | None, typer.Option(help="An earlier graph.json to add as the graph_before arm")] = None,
+) -> None:
+    """Build the task images and write the impact and Q&A datasets and one Harbor job file."""
     ws = load_workspace(CONFIG)
     out = ws.output_dir / "harbor"
-    datasets = write_tasks(load_tasks(TASKS), read_graph(ws.output_dir / "graph.json"), build_image(ws, DOCKERFILE), out / "tasks")
+    kg = read_graph(ws.output_dir / "graph.json")
+    tasks = [*load_tasks(TASKS), *load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)]
+    built: dict[str, str] = {}
+    images: dict[str, str] = {}
+    for task in tasks:
+        key = json.dumps(task.snapshot, sort_keys=True)
+        if key not in built:
+            built[key] = build_image(ws, DOCKERFILE, task.snapshot)
+        images[task.id] = built[key]
+    qa_images = {
+        "graph": build_files_image(DOCKERFILE, {"graph.md": render_graph(kg)}),
+        "source": build_image(ws, DOCKERFILE, {}),
+        "none": build_files_image(DOCKERFILE, {}),
+    }
+    impact_arms = {"source": None, "graph": kg}
+    if baseline is not None:
+        impact_arms["graph_before"] = read_graph(baseline)
+        qa_images["graph_before"] = build_files_image(DOCKERFILE, {"graph.md": render_graph(impact_arms["graph_before"])})
+    datasets = [
+        *write_tasks(tasks, impact_arms, images, out / "tasks"),
+        *write_qa_tasks(load_questions(QUESTIONS), qa_images, out / "qa_tasks"),
+    ]
     write_job(out, datasets, samples)
+
+
+@app.command()
+def harbor_summary(job_dir: Annotated[Path, typer.Argument(help="One Harbor job folder under jobs/")]) -> None:
+    """Average a Harbor job per task, then over tasks, for each arm."""
+    setting_tasks = [t.id for t in load_tasks(TASKS)]
+    pr_tasks = load_pull_request_tasks(PR_TASKS, COMPILER_TRUTH)
+    cross_repo = [
+        t.id
+        for t in [*load_tasks(TASKS), *pr_tasks]
+        if any(f.split("/")[0] != t.seed_file.split("/")[0] for f in t.affected_files)
+    ]
+    groups = {
+        "all": [*setting_tasks, *(t.id for t in pr_tasks)],
+        "setting deletion": setting_tasks,
+        "merged pull request": [t.id for t in pr_tasks],
+        "needs another repository": cross_repo,
+        "Q&A": [q.id for q in load_questions(QUESTIONS)],
+    }
+    summary = summarize_trials(load_trials(job_dir), groups)
+    (job_dir / "summary.md").write_text(summary, encoding="utf-8")
+    typer.echo(summary)
+
+
+@app.command()
+def links(graphs: Annotated[list[Path], typer.Argument(help="graph.json files to compare")]) -> None:
+    """Count how many setting links found in the source each graph has."""
+    ws = load_workspace(CONFIG)
+    check_pins(ws)
+    reads, writes = expected_reads(ws.root), expected_writes(ws.root)
+    checklist = {"reads": [link.model_dump() for link in reads], "writes": [link.model_dump() for link in writes]}
+    LINK_CHECKLIST.write_text(json.dumps(checklist, indent=1) + "\n", encoding="utf-8")
+    typer.echo(summarize_links({str(path): read_graph(path) for path in graphs}, reads, writes))

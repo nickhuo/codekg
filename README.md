@@ -2,12 +2,14 @@
 
 codekg is an agent that reads three repositories of Kill Bill, an open-source billing and payments platform, and builds
 one knowledge graph of how the system is designed, built and deployed. The repositories are pinned to fixed commits.
-The graph has 838 nodes and 1,332 relations, and each one points back to the file it came from, usually with the line.
+The graph has 836 nodes and 1,336 relations, and each one points back to the file it came from, usually with the line.
 
 What I want from the graph is help with impact analysis: when someone edits one file, a coding agent should be able to
-find every other file that has to change with it, even in another module or repository. So far I've tested this on 5
-config-deletion tasks, and the graph helped the agent find one more file (F1 0.98 vs 0.94), which is too small to count
-as a real gain. The next evaluations are in [Planned evaluation](#planned-evaluation).
+find every other file that has to change with it, even in another module or repository. On 18 impact tasks, 3 runs
+each, the graph helps where a setting crosses repositories (F1 0.98 vs 0.89 on 5 setting deletions; the file in the
+other repository is found in every run instead of about half) and makes no difference for changes inside Java code
+(0.46 vs 0.48 on 13 merged pull requests). Answering 10 architecture questions from the graph alone gets 43.0 of 46
+facts, against 45.7 with the source. Details are in [Evaluation](#evaluation).
 
 - [What it builds](#what-it-builds)
 - [Rules vs agent](#rules-vs-agent)
@@ -20,9 +22,10 @@ as a real gain. The next evaluations are in [Planned evaluation](#planned-evalua
 ```mermaid
 flowchart LR
     A[Check out<br/>pinned commits] --> B[Rules read<br/>standard formats]
-    B --> C[Agent finds the<br/>project's conventions]
+    B --> C[Agent says how the project<br/>writes each relation]
     C --> D[Code applies them<br/>to every file]
-    D --> E[Agent groups modules<br/>into subsystems]
+    D --> R[Code reports gaps,<br/>agent revises once]
+    R --> E[Agent groups modules<br/>into subsystems]
     E --> F[Agent links code<br/>to images and services]
     F --> G[Merger checks every<br/>edge against the schema]
     G --> H[graph.json<br/>report.html]
@@ -78,6 +81,40 @@ Two things keep this split working:
 - The agent's output goes through the same checks as the rules' output. If an edge connects the wrong kinds of nodes or
   is missing a required property, it's rejected and listed in `run_metrics.rejected_edges`.
 
+### Which conventions the agent looks for
+
+The agent isn't given a list of conventions to find. It is given every relation the edge rules allow (32 pairs of node
+types, such as `CodeModule-ACCESSES->ConfigItem`), with how many edges rules already found for each, and says for every
+one how the project writes it:
+
+| Answer | What happens |
+|---|---|
+| `rules` | The rules already find every instance |
+| `pattern` | The agent describes the convention and code applies it: an event bus, an env var naming rule, a table template, or a general pattern (files, regex, which edge each match becomes) |
+| `one_off` | Only a few instances; the later cross-plane agent reads them one by one |
+| `absent` | The repositories have no such relation |
+| `not_expressible` | It exists, but no file pattern can find it |
+
+So the search is complete with respect to the schema: every relation gets an answer with evidence, and
+`run_metrics.relation_coverage` records them. Code then counts gaps the graph still has, such as properties set but
+never read or events with subscribers but no publisher, and sends them back with any convention that failed. The agent
+revises its answer once, either fixing conventions or saying why a gap is expected (most remaining gaps are read by
+the external killbill-commons library or by plugins outside these repositories).
+
+Gaps in the final graph, before and after this change:
+
+| Gap | Before | After |
+|---|---|---|
+| Property set but never read | 83 | 77 |
+| Event with subscribers but no publisher | 48 | 48 |
+| Table no module reads or writes | 44 | 44 |
+| Env var not mapped to a property | 47 | 48 |
+| Code module with no links | 14 | 14 |
+
+The gap counts only see nodes the rules created. The earlier run found a second env var rule, `ENV KB_x_y=...` lines
+in the beta and cloudsmith Dockerfiles, that this run missed; rules never create those lowercase variables, so no gap
+pointed at them, and 8 correct edges are gone (a ninth, `KB_ADMIN_PASSWORD → ADMIN.PASSWORD`, was wrong).
+
 ## Evaluation
 
 ### Success criteria
@@ -90,40 +127,42 @@ The current evaluation is still a bit rough. PRs and issues are a great data sou
 up first. For example, not all file changes in a PR actually belong to it; sometimes people just casually modify a few
 extra files along the way.
 
-### Current evaluation
+### Results, 2026-12-19
 
-I measure Impact F1 on [5 config-deletion tasks](eval/impact_tasks.json). F1 combines two things: how many of the
-right files the agent found, and how many wrong files it listed.
+Full setup, per-task numbers and raw answers: [docs/evaluation.md](docs/evaluation.md).
 
-- Tasks: I picked 5 settings at random, with a fixed seed. Each task deletes one setting and asks which other files have
-  to change.
-- Answer: every non-test file that sets or reads that setting. I curated the list together with an agent.
-- Setup: two agents answer each task. One has only the source; the other also gets a short note generated from the
-  graph.
-- Result: 0.94 with only the source, 0.98 with the graph note. The difference is a single file
-  ([details](docs/evaluation.md)).
-- Limit: in all 5 tasks, the only file in another repository is the same script, `setenv2.sh`, so this set is too
-  narrow to show whether the graph helps.
+**Impact.** 18 tasks: 5 setting deletions at the pinned commits, and 13 merged pull requests, each checked out just
+before the pull request. One file is shown as already edited; the agent (Claude Code, Sonnet 5.5) names the other files
+that must change. Both arms get the source; `graph` also gets the `codekg impact` notes. 3 runs per task and arm.
 
-### Planned evaluation
+| Tasks | F1 source | F1 graph | Other-repo recall source | Other-repo recall graph |
+|---|---|---|---|---|
+| Setting deletion (5) | 0.89 | **0.98** | 0.53 | **1.00** |
+| Merged pull request (13) | 0.48 | 0.46 | 0.25 | 0.27 |
+| Needs another repository (9) | 0.69 | 0.73 | 0.41 | 0.67 |
 
-- Fact questions: [10 architecture questions with 46 expected facts](eval/history/fact_questions.json). The same model
-  answers each question three times: with only the graph, with only the source, and with nothing. A judge model then
-  marks each expected fact as found, missed or contradicted, so each setup gets a count of facts found and of wrong
-  claims.
-- Impact tasks from merged PRs, starting from [9 issue tasks](eval/history/issue_tasks.json) and
-  [13 PR impact tasks](eval/history/pr_impact_tasks.json):
-  - Task: the agent sees one file from the PR as if it had already been edited, and names the other files that must
-    change.
-  - Answer: only the files that really have to change, meaning files that stop compiling without the PR's version, plus
-    files that set or read a setting the PR removed. The PR's full file list would overcount: killbill#1894 changed 16
-    files, but [only 4 of them fail to compile](eval/history/compiler_truth_tasks.json) without the change.
-  - Setup and score: the same two setups as above, at least 3 runs per task, scored by Impact F1 and by how many files
-    in other repositories the agent finds.
+**Q&A.** 10 architecture questions with 46 expected facts, 3 answers per arm, graded fact by fact by another model.
+Both evaluations are Harbor jobs, so `harbor view jobs` shows every trial.
 
-In practice, I've found that agents tend to search the source directly instead of using the graph. To really test the
-graph, you might need to put some restrictions in place: for instance, only letting the agent see the graph, so it has
-to use the graph to locate code instead of searching the codebase.
+| Arm | Facts found | Contradicted |
+|---|---|---|
+| Nothing | 26.0 | 9.3 |
+| Source only | **45.7** | 0.0 |
+| Graph only | 43.0 | 0.0 |
+| Graph before the conventions change | 43.0 | 0.0 |
+
+What this says:
+
+- The graph's value is the links code search can't see: an environment variable in a deployment script that sets a
+  Java property, or the module that reads a property through a library's config object.
+- Inside Java code it adds nothing measurable. The graph stops at modules, so the agent still searches for files
+  (see [Where it fails](#where-it-fails)).
+- 11 of the 13 pull request answers are the pull request's own file list, which includes optional edits. Turning more
+  of them into "must change" answers (files that stop compiling, settings still set elsewhere) is the next step for the
+  task set.
+
+In practice, I've found that agents tend to search the source directly instead of using the graph. That is why the
+impact arm puts the graph's notes in the prompt instead of handing over the graph file.
 
 ### Cross-repo changes
 
@@ -146,15 +185,17 @@ Two real changes show where the graph helps and where it doesn't:
 
 | Item | Model usage |
 |---|---|
-| Find conventions | $0.65 |
+| Find conventions | $1.65 |
+| Revise conventions after the gap report | $0.62 |
 | Group subsystems | $0.46 |
-| Link code to deployment | $1.42 |
-| **One live run** | **$2.53** |
+| Link code to deployment | $1.23 |
+| **One live run** | **$3.96** |
 | Replay (`codekg run`) | $0 (~2 min) |
-| Evaluation, 5 tasks × 2 arms | $0.34 |
+| Impact evaluation, 18 tasks × 2 arms × 3 runs | $4.63 |
+| Q&A evaluation, 10 questions × 4 arms × 3 runs (grading not counted) | $4.51 |
 
-The graph-building costs are what the Claude Agent SDK reports for Claude Opus 5.5, and the evaluation cost is what
-Claude Code reports for Claude Sonnet 5.5. Both ran at medium effort and are priced at API rates, although I actually
+The graph-building costs are what the Claude Agent SDK reports for Claude Opus 5.5. The evaluation agents run Claude
+Sonnet 5.5, and Q&A grading runs Claude Opus 5.5. Both ran at medium effort and are priced at API rates, although I actually
 ran everything on a Claude subscription.
 
 ## Time spent
@@ -183,7 +224,7 @@ Planning and development took about 4 to 5 hours. Most of it went into these par
   - Why it's good enough: every fact points to a file, rules cost nothing and don't guess, and the agent covers project
     conventions without me writing Kill Bill–specific rules.
   - Evaluation design. Building the eval set from real GitHub issues and PRs. It led to the rounds described
-  in [Planned evaluation](#planned-evaluation).
+  in [Evaluation](#evaluation).
 
 ## Reproduce
 
@@ -230,6 +271,8 @@ uv run codekg impact <repo>/<path> --diff change.diff
 
 # Evaluate (details in docs/evaluation.md)
 uv run codekg tasks           # draw the evaluation tasks into eval/impact_tasks.json
-uv run codekg harbor          # build the task image, write the Harbor job
+uv run codekg harbor --samples 3 --baseline <earlier graph.json>   # build the images, write the impact and Q&A datasets and one job
 uv run --group eval harbor run -c output/harbor/job.yaml --env-file .env
+uv run --group eval harbor view jobs   # browse every trial
+uv run codekg harbor-summary jobs/<job>
 ```
